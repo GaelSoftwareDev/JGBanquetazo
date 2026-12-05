@@ -76,3 +76,16 @@ describe('revista editorial', () => {
     }
   });
 });
+
+describe('ilustraciones genéricas', () => {
+  it('cada producto sin foto oficial tiene ilustración de su tipo; un tipo desconocido detiene el build', async () => {
+    const { tipoDe } = await import('../scripts/revista/ilustraciones.ts');
+    const fichas = JSON.parse(readFileSync('content/fuentes/jg/fichas.json', 'utf8')).productos;
+    const productos = JSON.parse(readFileSync('content/fuentes/jg/productos.json', 'utf8')).productos as { id: string; descripcion: string }[];
+    for (const p of productos.filter((p) => !fichas[p.id].foto)) expect(tipoDe(p.descripcion)).toBeTruthy();
+    expect(tipoDe('CALENTADOR MOVIL FENIX PLEGABLE FNXN TANQUE GAS 9KG')).toBe('calentador');
+    expect(tipoDe('línea Minimalista CUADRATO Sobreponer Para Gabinete Cristal')).toBe('lavabo');
+    expect(tipoDe('TANQUE 120L ESTACIONARIO')).toBe('estacionario');
+    expect(() => tipoDe('ARTÍCULO DESCONOCIDO')).toThrow(/Sin ilustración/);
+  });
+});

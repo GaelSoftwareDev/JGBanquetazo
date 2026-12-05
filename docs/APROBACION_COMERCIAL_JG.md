@@ -59,7 +59,7 @@ La búsqueda en el texto es una red de seguridad: un precio corto (por ejemplo, 
 | Variante por comprobar | 14 | Confirmar que la foto corresponde a la línea que vende JG |
 | Aparecen accesorios u otros productos | 5 | Confirmar qué incluye el precio |
 | Necesitan autorización | 48 (todas) | Ver la sección 3 |
-| Sin fotografía | 71 | Aportar fotos propias o el modelo exacto; mientras tanto, se muestra la marca con "Imagen no disponible" |
+| Sin fotografía | 71 | Aportar fotos propias o el modelo exacto; mientras tanto, la revista muestra una ilustración genérica del tipo de producto, rotulada "Imagen ilustrativa" |
 
 Variantes por comprobar:
 
@@ -75,7 +75,7 @@ Accesorios:
 - **Gabinete Gema (250087):** la foto incluye el lavabo Niza, la mezcladora y decoración.
 - **Gabinete Cristal (250101):** la foto lo muestra con lavabo y mezcladora.
 
-**No se reemplazó ninguna imagen.** Si JG rechaza una foto, se quita y queda "Imagen no disponible". No se cambia por otra parecida.
+**No se reemplazó ninguna imagen.** Si JG rechaza una foto, se quita y queda la ilustración genérica. No se cambia por otra parecida.
 
 ## 3. Derechos de las imágenes
 

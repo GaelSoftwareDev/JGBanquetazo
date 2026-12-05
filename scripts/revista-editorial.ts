@@ -33,6 +33,8 @@ export const CATEGORIAS = ['Tinacos y cisternas', 'Calentadores y boilers', 'Plo
 const LIENZO = { ancho: 1296, alto: 864 };
 const S = 1.5;
 const COLOR = { azul: '#064BA9', marino: '#002E70', amarillo: '#FFDA00', blanco: '#FFFFFF', tinta: '#19283A', tinta2: '#526171', tenue: '#EAF1FA', borde: '#D5DEE9' };
+import { ilustracion } from './revista/ilustraciones.ts';
+
 const FUENTES = 'scripts/revista/fuentes';
 const LETRA = {
   titulo: { familia: 'Barlow Condensed Bold', archivo: `${FUENTES}/BarlowCondensed-Bold.ttf` },
@@ -202,7 +204,10 @@ async function dibujarTarjeta(p: Producto, caja: ReturnType<typeof tarjeta>, cap
   capas.push({
     input: svg(
       `<rect x="1" y="1" width="${ancho - 2}" height="${alto - 2}" rx="12" fill="${COLOR.blanco}" stroke="${COLOR.borde}" stroke-width="2"/>` +
-        (p.ficha.foto ? '' : `<rect x="${m}" y="${m}" width="${ancho - 2 * m}" height="${fotoAlto}" rx="8" fill="${COLOR.tenue}"/>`),
+        (p.ficha.foto
+          ? ''
+          : `<rect x="${m}" y="${m}" width="${ancho - 2 * m}" height="${fotoAlto}" rx="8" fill="${COLOR.tenue}"/>` +
+            `<svg x="${(ancho - (fotoAlto - 36)) / 2}" y="${m + 12}" width="${fotoAlto - 36}" height="${fotoAlto - 36}" viewBox="0 0 120 120">${ilustracion(p.descripcion)}</svg>`),
       ancho,
       alto,
     ),
@@ -210,7 +215,7 @@ async function dibujarTarjeta(p: Producto, caja: ReturnType<typeof tarjeta>, cap
     top: px(y),
   });
 
-  // Foto (o, sin foto, la marca: nunca una imagen de otro producto)
+  // Foto oficial; sin ella, ilustración genérica del tipo de producto (nunca la foto de otro modelo)
   const ruta = join(DIR, 'fotos', `${p.id}.webp`);
   if (p.ficha.foto) {
     if (!existsSync(ruta)) throw new Error(`Falta la foto ${ruta}: ejecuta con --descargar`);
@@ -219,10 +224,8 @@ async function dibujarTarjeta(p: Producto, caja: ReturnType<typeof tarjeta>, cap
       .toBuffer();
     capas.push({ input: img, left: px(x + m), top: px(y + m) });
   } else {
-    const marca = await texto(escapar(p.ficha.marca ?? 'JG Ferretería'), LETRA.titulo, 30, COLOR.azul, { ancho: ancho - 4 * m, alinear: 'centre' });
-    const aviso = await texto('Imagen no disponible', LETRA.normal, 13, COLOR.tinta2);
-    capas.push({ input: marca.data, left: px(x + (ancho - marca.ancho) / 2), top: px(y + m + fotoAlto / 2 - marca.alto + 4) });
-    capas.push({ input: aviso.data, left: px(x + (ancho - aviso.ancho) / 2), top: px(y + m + fotoAlto / 2 + 10) });
+    const aviso = await texto('Imagen ilustrativa', LETRA.normal, 13, COLOR.tinta2);
+    capas.push({ input: aviso.data, left: px(x + (ancho - aviso.ancho) / 2), top: px(y + m + fotoAlto - 22) });
   }
 
   let cy = y + m + fotoAlto + 10;
@@ -272,7 +275,7 @@ async function dibujarPagina(pagina: ReturnType<typeof paginar>[number], vigenci
 
   for (const [i, p] of pagina.productos.entries()) await dibujarTarjeta(p, tarjeta(i), capas);
 
-  const pie = await texto('Precios en pesos mexicanos. Existencias sujetas a cambio. Fotos de los sitios oficiales de cada marca; sin foto se muestra la marca.', LETRA.normal, 12, COLOR.tinta2);
+  const pie = await texto('Precios en pesos mexicanos. Existencias sujetas a cambio. Fotos de los sitios oficiales de cada marca; sin foto oficial, imagen ilustrativa.', LETRA.normal, 12, COLOR.tinta2);
   capas.push({ input: pie.data, left: px(32), top: px(alto - 30) });
 
   return sharp({ create: { width: px(ancho), height: px(alto), channels: 3, background: '#F4F7FB' } })
@@ -382,7 +385,7 @@ function informe(productos: Producto[], paginas: ReturnType<typeof paginar>, vig
     '',
     '## Productos sin fotografía',
     '',
-    'En la revista muestran la marca (o "JG Ferretería") sobre fondo azul tenue y la leyenda "Imagen no disponible". Nunca se usa la foto de un producto parecido.',
+    'En la revista muestran una ilustración genérica de su tipo de producto (dibujo propio con los colores JG, rotulado "Imagen ilustrativa"). Nunca se usa la foto de un producto parecido.',
     '',
     '| SKU | Producto | Marca · modelo | Motivo |',
     '|---|---|---|---|',

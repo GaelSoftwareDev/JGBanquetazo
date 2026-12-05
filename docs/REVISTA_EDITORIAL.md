@@ -201,7 +201,7 @@ Precio de oferta y precio anterior tal como los imprime el tabloide. "Pág. tabl
 
 ## Productos sin fotografía
 
-En la revista muestran la marca (o "JG Ferretería") sobre fondo azul tenue y la leyenda "Imagen no disponible". Nunca se usa la foto de un producto parecido.
+En la revista muestran una ilustración genérica de su tipo de producto (dibujo propio con los colores JG, rotulado "Imagen ilustrativa"). Nunca se usa la foto de un producto parecido.
 
 | SKU | Producto | Marca · modelo | Motivo |
 |---|---|---|---|
