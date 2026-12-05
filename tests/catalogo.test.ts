@@ -1,66 +1,177 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { generar } from '../scripts/catalogo.ts';
+import sharp from 'sharp';
+import { ANCHO_ZOOM, areaEncajada, generar, zonaEnLienzo } from '../scripts/catalogo.ts';
+import { crearPdf, type PaginaPdf } from '../scripts/qa/pdf-prueba.ts';
 
-let raiz: string;
-afterEach(() => rm(raiz, { recursive: true, force: true }));
+const HOY = '2026-12-04';
+const VIGENTE = { inicio: '2026-12-01', fin: '2026-12-31', confirmada: true };
+let raiz = '';
+afterEach(async () => {
+  await rm(raiz, { recursive: true, force: true });
+  raiz = '';
+});
 
-async function proyecto(secciones: unknown[], archivos: string[] = []) {
-  raiz = await mkdtemp(join(tmpdir(), 'banquetazo-'));
+/** Escribe catalogo.json y fuentes; una segunda llamada en la misma prueba reutiliza la carpeta. */
+async function proyecto(secciones: unknown[], archivos: Record<string, Buffer> = {}, revista: Record<string, unknown> = {}) {
+  raiz ||= await mkdtemp(join(tmpdir(), 'banquetazo-'));
   await mkdir(join(raiz, 'content/fuentes'), { recursive: true });
-  for (const a of archivos) {
-    await mkdir(join(raiz, 'content/fuentes', a, '..'), { recursive: true });
-    await writeFile(join(raiz, 'content/fuentes', a), '');
+  for (const [ruta, datos] of Object.entries(archivos)) {
+    await mkdir(join(raiz, 'content/fuentes', ruta, '..'), { recursive: true });
+    await writeFile(join(raiz, 'content/fuentes', ruta), datos);
   }
   await writeFile(
     join(raiz, 'content/catalogo.json'),
     JSON.stringify({
       evento: { nombre: 'Banquetazo', edicion: '2026', descripcion: 'Prueba.' },
-      revista: { titulo: 'Catálogo', lienzo: { ancho: 1296, alto: 864 }, fondo: '#FFFFFF' },
+      revista: { titulo: 'Catálogo', lienzo: { ancho: 1296, alto: 864 }, fondo: '#FFFFFF', ...revista },
       secciones,
     }),
   );
 }
 
-const seccion = (id: string, vigencia: { inicio: string; fin: string; confirmada: boolean }) => ({
+const seccion = (id: string, vigencia: { inicio: string; fin: string; confirmada: boolean }, extra: Record<string, unknown> = {}) => ({
   id,
   propietario: { tipo: 'evento' },
   fuente: { tipo: 'imagenes', archivos: [`${id}/p1.png`] },
   vigencia,
   zonas: [],
+  ...extra,
+});
+const comercio = { tipo: 'comercio', nombre: 'Comercio de prueba', whatsapp: '528610000000' };
+const roja = (ancho: number, alto: number) => sharp({ create: { width: ancho, height: alto, channels: 3, background: '#d40526' } }).png().toBuffer();
+const pdf = (n: number, ancho = 1296, alto = 864) =>
+  crearPdf(Array.from({ length: n }, (): PaginaPdf => ({ ancho, alto, ops: [{ tipo: 'rect', x: 0, y: 0, ancho, alto, relleno: [0.2, 0.22, 0.62] }] })));
+const pixel = async (ruta: string, x: number, y: number) => {
+  const { data, info } = await sharp(ruta).raw().toBuffer({ resolveWithObject: true });
+  const i = (y * info.width + x) * info.channels;
+  return [data[i]!, data[i + 1]!, data[i + 2]!];
+};
+const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
+
+describe('geometría del lienzo', () => {
+  it('una página vertical queda centrada y completa (sin recortar) en el lienzo 3:2', () => {
+    const area = areaEncajada({ ancho: 600, alto: 1800 }, { ancho: 1296, alto: 864 });
+    expect(area).toMatchObject({ y: 0, alto: 100 });
+    expect(area.ancho).toBeCloseTo((288 / 1296) * 100);
+    expect(area.x).toBeCloseTo((100 - area.ancho) / 2);
+  });
+
+  it('traslada una zona de la página original al lienzo', () => {
+    expect(zonaEnLienzo({ x: 0, y: 10, ancho: 100, alto: 20 }, { x: 25, y: 0, ancho: 50, alto: 100 })).toEqual({ x: 25, y: 10, ancho: 50, alto: 20 });
+  });
 });
 
-describe('pipeline del catálogo (Fase 1)', () => {
+describe('pipeline del catálogo', () => {
   it('sin secciones genera un manifiesto vacío con el lienzo 3:2', async () => {
     await proyecto([]);
-    const m = await generar(raiz, '2026-12-04');
-    expect(m).toMatchObject({ paginas: [], lienzo: { ancho: 1296, alto: 864 } });
-    expect(JSON.parse(await readFile(join(raiz, 'public/catalogo/paginas.json'), 'utf8')).generado).toBe('2026-12-04');
+    const m = await generar({ raiz, hoy: HOY });
+    expect(m).toMatchObject({ paginas: [], zonas: [], lienzo: { ancho: 1296, alto: 864 } });
+    expect(m.og).toBeUndefined();
+    expect(JSON.parse(await readFile(join(raiz, 'public/catalogo/paginas.json'), 'utf8')).generado).toBe(HOY);
   });
 
   it('falla si un archivo referenciado no existe', async () => {
-    await proyecto([seccion('a', { inicio: '2026-01-01', fin: '2026-01-02', confirmada: true })]);
-    await expect(generar(raiz, '2026-12-04')).rejects.toThrow(/Faltan archivos[\s\S]*a\/p1\.png/);
-  });
-
-  it('omite secciones vencidas o sin confirmar e informa el motivo', async () => {
-    await proyecto(
-      [seccion('vencida', { inicio: '2026-11-13', fin: '2026-11-17', confirmada: true }), seccion('pendiente', { inicio: '2026-12-01', fin: '2026-12-31', confirmada: false })],
-      ['vencida/p1.png', 'pendiente/p1.png'],
-    );
-    const m = await generar(raiz, '2026-12-04');
-    expect(m.omitidas.map((o) => o.motivo)).toEqual(['fuera de vigencia (2026-11-13 a 2026-11-17)', 'vigencia sin confirmar']);
-  });
-
-  it('detiene el build si hay secciones vigentes antes de que exista la conversión (Fase 2)', async () => {
-    await proyecto([seccion('vigente', { inicio: '2026-12-01', fin: '2026-12-31', confirmada: true })], ['vigente/p1.png']);
-    await expect(generar(raiz, '2026-12-04')).rejects.toThrow(/Fase 2/);
+    await proyecto([seccion('a', VIGENTE)]);
+    await expect(generar({ raiz, hoy: HOY })).rejects.toThrow(/Faltan archivos[\s\S]*a\/p1\.png/);
   });
 
   it('un catálogo inválido detiene el build', async () => {
     await proyecto([{ id: 'MAL ID' }]);
-    await expect(generar(raiz, '2026-12-04')).rejects.toThrow(/no es válido/);
+    await expect(generar({ raiz, hoy: HOY })).rejects.toThrow(/no es válido/);
+  });
+
+  it('omite secciones vencidas o sin confirmar: sus precios no se publican', async () => {
+    await proyecto(
+      [
+        seccion('vencida', { inicio: '2026-11-13', fin: '2026-11-17', confirmada: true }, {
+          propietario: comercio,
+          zonas: [{ pagina: 1, x: 10, y: 10, ancho: 20, alto: 20, tipo: 'producto', titulo: 'Taladro', precio: 999 }],
+        }),
+        seccion('pendiente', { inicio: '2026-12-01', fin: '2026-12-31', confirmada: false }),
+      ],
+      { 'vencida/p1.png': await roja(300, 200), 'pendiente/p1.png': await roja(300, 200) },
+    );
+    const m = await generar({ raiz, hoy: HOY });
+    expect(m.omitidas.map((o) => o.motivo)).toEqual(['fuera de vigencia (2026-11-13 a 2026-11-17)', 'vigencia sin confirmar']);
+    expect(m.paginas).toEqual([]);
+    expect(JSON.stringify(m)).not.toMatch(/999|Taladro/);
+  });
+
+  it('flujo B: imagen vertical → página, zoom y miniatura del lienzo, con bandas de fondo y zona trasladada', async () => {
+    await proyecto(
+      [
+        seccion('vertical', VIGENTE, {
+          propietario: comercio,
+          zonas: [{ pagina: 1, x: 0, y: 50, ancho: 100, alto: 25, tipo: 'producto', titulo: 'Martillo', precio: 120 }],
+        }),
+      ],
+      { 'vertical/p1.png': await roja(600, 1800) },
+    );
+    const m = await generar({ raiz, hoy: HOY });
+    expect(m.paginas).toHaveLength(1);
+    const p = m.paginas[0]!;
+    expect(p).toMatchObject({ n: 1, propietario: 'Comercio de prueba', origen: { ancho: 600, alto: 1800 } });
+
+    const dir = join(raiz, 'public/catalogo/p');
+    for (const [ancho, alto] of [[1600, 1067], [800, 533], [240, 160]])
+      expect(await sharp(join(dir, `${p.clave}-${ancho}.webp`)).metadata()).toMatchObject({ width: ancho, height: alto, format: 'webp' });
+    // Sin recorte: los costados son fondo blanco y el centro conserva el rojo del original
+    const zoom = join(dir, `${p.clave}-${ANCHO_ZOOM}.webp`);
+    expect((await pixel(zoom, 20, 500)).every((c) => c > 240)).toBe(true);
+    const [r, g] = await pixel(zoom, 800, 500);
+    expect(r).toBeGreaterThan(180);
+    expect(g).toBeLessThan(60);
+
+    const z = m.zonas[0]!;
+    expect(z).toMatchObject({ n: 1, precio: 120, externo: true, caja: { y: 50, alto: 25 } });
+    expect(z.caja.x).toBeCloseTo(38.889, 2);
+    expect(z.href).toBe(`https://wa.me/528610000000?text=${encodeURIComponent('Hola, vi "Martillo" en el catálogo de Banquetazo 2026 y me interesa.')}`);
+    const css = await readFile(join(raiz, 'public/catalogo/catalogo.css'), 'utf8');
+    expect(css).toContain(`.zona--vertical-1 { left: ${z.caja.x}%; top: 50%;`);
+    expect(css).toContain('.hoja { aspect-ratio: 1296 / 864; }');
+    expect(await sharp(join(raiz, 'public/catalogo/og.jpg')).metadata()).toMatchObject({ width: 1200, height: 630 });
+  });
+
+  it('flujo A: un PDF dividido por rangos, copia descargable y original intacto', async () => {
+    const original = pdf(5);
+    await proyecto(
+      [
+        seccion('portada', VIGENTE, { fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [1, 1] } }),
+        seccion('comercio', VIGENTE, { propietario: comercio, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [3, 5] } }),
+      ],
+      { 'revista.pdf': original },
+      { pdfCompleto: 'revista.pdf' },
+    );
+    const m = await generar({ raiz, hoy: HOY });
+    expect(m.paginas.map((p) => `${p.seccion}#${p.origen.pagina}`)).toEqual(['portada#1', 'comercio#3', 'comercio#4', 'comercio#5']);
+    expect(m.secciones).toEqual([
+      { id: 'portada', propietario: null, desde: 1, hasta: 1 },
+      { id: 'comercio', propietario: 'Comercio de prueba', desde: 2, hasta: 4 },
+    ]);
+    expect(m.pdfCompleto).toBe('/pdf/revista.pdf');
+    expect(sha(await readFile(join(raiz, 'public/pdf/revista.pdf')))).toBe(sha(original));
+    expect(sha(await readFile(join(raiz, 'content/fuentes/revista.pdf')))).toBe(sha(original));
+    // La página del PDF (azul, ya 3:2) llena el lienzo de borde a borde
+    const [r, , b] = await pixel(join(raiz, 'public/catalogo/p', `${m.paginas[1]!.clave}-800.webp`), 3, 3);
+    expect(r).toBeLessThan(80);
+    expect(b).toBeGreaterThan(120);
+  });
+
+  it('falla si el rango pide más páginas de las que tiene el PDF', async () => {
+    await proyecto([seccion('c', VIGENTE, { fuente: { tipo: 'pdf', archivo: 'r.pdf', paginas: [2, 9] } })], { 'r.pdf': pdf(3) });
+    await expect(generar({ raiz, hoy: HOY })).rejects.toThrow(/hasta la página 9 pero r\.pdf tiene 3/);
+  });
+
+  it('reutiliza las páginas ya generadas y borra las que dejan de usarse', async () => {
+    await proyecto([seccion('a', VIGENTE), seccion('b', VIGENTE)], { 'a/p1.png': await roja(300, 200), 'b/p1.png': await roja(200, 300) });
+    const clave = (await generar({ raiz, hoy: HOY })).paginas[1]!.clave;
+    expect(await readdir(join(raiz, 'public/catalogo/p'))).toHaveLength(6);
+    await proyecto([seccion('b', VIGENTE)]);
+    expect((await generar({ raiz, hoy: HOY })).paginas[0]!.clave).toBe(clave);
+    expect((await readdir(join(raiz, 'public/catalogo/p'))).sort()).toEqual([1600, 240, 800].map((w) => `${clave}-${w}.webp`));
   });
 });

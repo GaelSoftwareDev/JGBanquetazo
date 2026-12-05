@@ -15,14 +15,19 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run"
+    "test": "vitest run",
+    "qa:escenarios": "node scripts/qa/escenarios.ts"
   },
   "dependencies": {
-    "astro": "7.4.14"
+    "astro": "7.4.14",
+    "page-flip": "2.0.7",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@napi-rs/canvas": "1.2.1",
     "@types/node": "24.19.4",
+    "pdfjs-dist": "6.5.438",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   }

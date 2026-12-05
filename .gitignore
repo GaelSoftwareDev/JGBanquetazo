@@ -13,3 +13,5 @@ Thumbs.db
 *.log
 # Skills de Claude instaladas localmente (copias de ../JG/.claude/skills); 3 de 4 sin licencia declarada: no se redistribuyen
 .claude/skills/
+# Escenarios de QA generados por scripts/qa/escenarios.ts (incluye copias locales de material de JG)
+/qa/

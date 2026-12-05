@@ -28,15 +28,18 @@
 ### Fase 0 — Investigación y planificación ✅ cerrada (2026-12-04)
 Identidad confirmada, alcance de una sola ruta y decisiones D1–D8 aprobadas.
 
-### Fase 1 — Base del proyecto (en ejecución, §3)
+### Fase 1 — Base del proyecto ✅ aprobada (2026-12-04, `docs/VALIDACION_FASE_1.md`)
 Repo, Astro, TS estricto, esquema Zod, CI, Vercel, página `/` mínima con portada del evento y estado vacío.
 
-### Fase 2 — Pipeline de páginas
+### Fase 2 — Motor de revista digital ✅ entregada, en revisión (2026-12-04, `docs/VALIDACION_FASE_2.md`)
+La autorización de Fase 2 unió el pipeline y el visor (antes Fases 2 y 3). Entregado: pipeline de ambos flujos, visor page-flip con miniaturas, lupa, teclado, táctil, reducción de movimiento, zonas por CSS generado y escenarios de QA. Pendiente de la antigua Fase 3: `#p=n`, compartir y prueba en Android real.
+
+#### Plan original — Pipeline de páginas
 - Portar `../JG/scripts/catalogos.mjs` → `scripts/catalogo.ts`: varias secciones (PDF e imágenes), normalización de proporción, WebP 800/1600, miniaturas 200 px, `og.jpg`, `paginas.json`, salto si nada cambió.
 - Pruebas: esquema, vigencia, orden y numeración de páginas, zonas fuera de rango.
 - **Gate:** con el material disponible (JG) se generan las páginas y el build falla ante datos inválidos.
 
-### Fase 3 — Visor
+#### Plan original — Visor
 - Portar el visor de JG: page-flip, flechas, teclado, indicador, zoom, pantalla completa, descarga de PDF, zonas → WhatsApp, lista "En este catálogo", modo sin JS.
 - Nuevo: miniaturas, `#p=n`, compartir, pellizcar en el zoom.
 - **Gate:** probado en Android real desde WhatsApp; JS ≤ 35 KB gzip; teclado y lector de pantalla en zoom y miniaturas.

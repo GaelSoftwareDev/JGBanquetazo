@@ -11,13 +11,16 @@ npm run build      # genera dist/ (valida y procesa el catálogo antes)
 npm run preview    # sirve dist/
 npm run check      # tipos (astro check)
 npm test           # Vitest
-npm run catalogo   # solo validar content/catalogo.json y generar el manifiesto
+npm run catalogo   # validar content/catalogo.json y generar páginas, miniaturas y manifiesto
+npm run qa:escenarios   # material de prueba en qa/escenarios/ (no versionado)
+BANQUETAZO_CONTENIDO=qa/escenarios/multiples npm run build   # construir con un escenario
 ```
 
 ## Contenido
 
 - Todo el contenido está en `content/catalogo.json` (evento, revista, secciones por comercio, vigencias y zonas tocables). El esquema y sus reglas están en `src/lib/esquema.ts`; un dato inválido detiene el build con la lista de errores.
-- El material de cada comercio va en `content/fuentes/<seccion>/` (PDF o imágenes). La conversión a páginas del visor llega en Fase 2.
+- El material de cada comercio va en `content/fuentes/` (PDF o imágenes; los originales no se modifican). `npm run catalogo` genera `public/catalogo/` (páginas WebP 800/1600, miniaturas 240, `og.jpg`, `catalogo.css` con las zonas y `paginas.json`) y copia los PDF descargables a `public/pdf/`. Flujo A: un PDF con `paginas: [desde, hasta]` por sección. Flujo B: PDF o imágenes por comercio.
+- Las zonas se miden en % de la página original (0–100); el pipeline las ajusta al lienzo 3:2.
 - Secciones sin vigencia confirmada o vencidas se omiten automáticamente.
 
 ## Marca

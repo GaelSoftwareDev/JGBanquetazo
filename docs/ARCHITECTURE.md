@@ -95,7 +95,8 @@ Los recursos de un comercio (banners Mega Fin, mascota de JG) **no existen como 
 ## 5. Rendering
 
 - `index.astro` es HTML estático: portada, visor con todas las páginas como `<img>` (lazy), lista "En este catálogo".
-- Un único script (`src/scripts/visor.ts`, empaquetado por Astro) activa page-flip, zoom, miniaturas, teclado, `#p=n` y compartir. Presupuesto ≤ 35 KB gzip (page-flip ≈ la mayor parte).
+- Un único script (`src/scripts/visor.ts`, empaquetado por Astro desde `src/components/Visor.astro`) activa page-flip, lupa, miniaturas, teclado y pantalla completa. Medido: 45 KB, 11 KB gzip (presupuesto ≤ 35 KB gzip). `#p=n` y compartir siguen pendientes.
+- `index.astro` solo lee `public/catalogo/paginas.json`: el pipeline copia ahí el evento ya validado, así los escenarios de QA (`BANQUETAZO_CONTENIDO`) se construyen igual que el contenido real.
 - Sin JS: páginas apiladas y enlaces funcionando.
 - Vigencias se evalúan en build. Un redeploy diario (GitHub Actions `schedule` → Deploy Hook de Vercel guardado como secreto de GitHub) retira secciones vencidas. Si el evento dura pocos días, basta un redeploy manual.
 
@@ -103,7 +104,9 @@ Los recursos de un comercio (banners Mega Fin, mascota de JG) **no existen como 
 
 - Originales de `Recursos/` nunca se modifican; se copian a `content/fuentes/` y el pipeline crea derivados.
 - **page-flip exige que todas las hojas tengan la misma proporción.** El pipeline encaja cada página, sin recortar, en el lienzo común 3:2 horizontal (1296×864, referencia: tabloide de JG; D8) sobre `revista.fondo`. La decisión se revisa al recibir materiales de otros comercios.
-- Página: WebP 800 px (≤ 150 KB) y 1600 px (solo zoom); miniatura 200 px (≤ 15 KB); `width`/`height` siempre declarados.
+- Página: WebP 800 px (≤ 150 KB) y 1600 px (solo zoom); miniatura 240 px (≤ 15 KB); `width`/`height` siempre declarados. Nombres por hash del origen (`<clave>-<ancho>.webp`): se reutilizan entre builds y se sirven con caché inmutable.
+- PDF: pdf.js (`pdfjs-dist`) + `@napi-rs/canvas` rasterizan a 1600 px; sharp encaja en el lienzo, genera los tres tamaños y `og.jpg`. Imágenes: sharp respeta la orientación EXIF.
+- Zonas: se definen en % de la página **original**; el pipeline las traslada al lienzo y escribe `public/catalogo/catalogo.css` (una clase por zona).
 - Banners verticales 1134×3402 de JG: entran como páginas de su sección solo si el cliente lo pide; se ajustan proporcionalmente dentro del lienzo 3:2 sin recortar (D8).
 - Solo se usan los 14 banners únicos.
 
@@ -113,7 +116,7 @@ Los recursos de un comercio (banners Mega Fin, mascota de JG) **no existen como 
 - **CI (`ci.yml`):** `npm ci` → `npm run catalogo` → `astro check` → `vitest run` → `astro build` → verificación de que solo existen `/` y `404`.
 - **Actualización programada (`actualizar-vigencias.yml`):** diaria a las 00:15 de Sabinas y manual; reconstruye para validar y, si el build pasa, llama al Deploy Hook de Vercel (secreto `VERCEL_DEPLOY_HOOK`). Sin el secreto avisa y no publica.
 - **Vercel (`vercel.json`):** CSP `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; form-action 'none'; frame-ancestors 'none'`, HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`; caché inmutable para `/_astro/*` y `/fonts/*`. Astro genera el CSS siempre como archivo (`inlineStylesheets: 'never'`) para cumplir `style-src 'self'`.
-- **Nota para Fase 3:** las zonas de JG usan atributos `style="left:…"`, que esta CSP bloquea. Se posicionarán con CSS generado en archivo o con propiedades asignadas desde el script del visor (CSSOM, permitido por la CSP); no se relajará la política.
+- **CSP y visor (resuelto en Fase 2):** las zonas se posicionan con `catalogo.css` generado (sin `style=`). page-flip 2.0.7 inyecta un `<style>` al cargarse: un plugin de Vite en `astro.config.mjs` elimina esa inyección (y rompe el build si cambia el código de la librería) y sus estilos se cargan desde `src/styles/page-flip.css`. El resto de estilos de page-flip y del visor se asignan por CSSOM, que la CSP permite. `assetsInlineLimit: 0` evita scripts en línea. Verificado en navegador con las cabeceras de `vercel.json`: 0 violaciones.
 - En este equipo: Node 24 y git; **sin `gh` ni CLI de Vercel** (se usa la interfaz web).
 
 ## 8. Seguridad y privacidad
