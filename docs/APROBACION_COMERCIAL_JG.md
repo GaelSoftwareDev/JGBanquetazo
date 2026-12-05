@@ -33,6 +33,8 @@ El tabloide revisado es `Recursos/tabloides.pdf`. Es idéntico a la copia de tra
 | Duplicados accidentales | ✅ Ninguno. El SKU 182026 se repite a propósito: el PDF lo usa para el protector de 2" ($114.99) y el de 1¼" ($69.99); en la revista son dos productos |
 | Precio anterior solo cuando está confirmado | ✅ 81 productos con precio anterior: todas sus etiquetas imprimen el mismo "DE:" y es mayor que la oferta. 38 sin precio anterior: su etiqueta no imprime "DE:" o, en el caso de 192557, dos etiquetas imprimen 1,949 y 1,950 |
 
+**Revisión de centavos (2026-12-05):** una revisión externa sugirió otros centavos en 10 productos (181081, 181072, 181075, 192557, 181074, 117774, 489646, 250080, 179588, 328147). En `Recursos/tabloides.pdf` el texto de cada etiqueta y su imagen ampliada a 5x imprimen los centavos publicados (.09, .59, .09, .06, .11, .23, .94, .76, .39, .63). La evidencia está en `docs/capturas/revision-centavos/etiquetas-ampliadas.jpg`. No se cambió ningún precio. Si JG cobrará otro importe, debe indicarlo por escrito y se corrige en `correcciones.json`.
+
 La búsqueda en el texto es una red de seguridad: un precio corto (por ejemplo, $24.99) puede coincidir con otro número de la misma página. Por eso la prueba que cuenta es la revisión visual de los recortes.
 
 **Para que JG confirme (19 productos, detalle en `OBSERVACIONES.md`):**
