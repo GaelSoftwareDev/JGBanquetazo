@@ -22,6 +22,7 @@
     "revista": "node --use-system-ca scripts/revista-editorial.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "astro": "7.4.14",
     "page-flip": "2.0.7",
     "sharp": "0.35.6"
