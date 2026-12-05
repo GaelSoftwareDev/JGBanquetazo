@@ -1,13 +1,203 @@
 {
+  "sitio": {
+    "titulo": "JG Ferretería — Especial Banquetazo 2026",
+    "descripcion": "JG Ferretería participa en el Banquetazo Comercial 2026 en Sabinas, Coahuila: promociones Mega Fin y revista de productos. Pide por WhatsApp."
+  },
+  "tienda": {
+    "nombre": "JG Ferretería",
+    "ciudad": "Sabinas, Coahuila",
+    "lema": "Hazlo fácil, nosotros te ayudamos",
+    "whatsapp": "528616130062",
+    "redes": [
+      {
+        "nombre": "Facebook",
+        "url": "https://www.facebook.com/JGFERRETERIAS"
+      },
+      {
+        "nombre": "Instagram",
+        "url": "https://www.instagram.com/jg.ferreterias/"
+      }
+    ]
+  },
   "evento": {
-    "nombre": "El Banquetazo Comercial",
+    "nombre": "Banquetazo Comercial",
     "edicion": "2026",
-    "descripcion": "Catálogo digital de El Banquetazo Comercial 2026 en Sabinas, Coahuila: hojea las ofertas de los comercios participantes."
+    "selloAutorizado": false
   },
   "revista": {
-    "titulo": "Catálogo del Banquetazo Comercial 2026",
-    "lienzo": { "ancho": 1296, "alto": 864 },
+    "titulo": "Especial Banquetazo 2026",
+    "lienzo": {
+      "ancho": 1296,
+      "alto": 864
+    },
     "fondo": "#FFFFFF"
   },
-  "secciones": []
+  "secciones": [],
+  "promociones": [
+    {
+      "id": "mega-fin-1",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 30% OFF en sanitarios y gabinetes seleccionados",
+      "archivo": "megafin/1.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-3",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 30% OFF en ventiladores para techo seleccionados",
+      "archivo": "megafin/3.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-5",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 30% OFF en tinacos y cisternas seleccionadas",
+      "archivo": "megafin/5.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-7",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 15% OFF en Rugo Premium",
+      "archivo": "megafin/7.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-9",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 10% OFF en termos y hieleras NYC",
+      "archivo": "megafin/9.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-11",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 15% OFF en variedad de extensiones seleccionadas",
+      "archivo": "megafin/11.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-13",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 15% OFF en todas las coladeras y resumideros",
+      "archivo": "megafin/13.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-15",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 15% OFF en Rugo Black",
+      "archivo": "megafin/15.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-17",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 10% OFF en botes de basura",
+      "archivo": "megafin/17.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-19",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 10% OFF en todas las puertas",
+      "archivo": "megafin/19.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-21",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 10% OFF en todo en línea Dexter",
+      "archivo": "megafin/21.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-23",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 10% OFF en mangueras para boiler y gas seleccionadas",
+      "archivo": "megafin/23.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-25",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 20% OFF en boilers y calentadores seleccionados",
+      "archivo": "megafin/25.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-27",
+      "campana": "Mega Fin",
+      "titulo": "Hasta 20% OFF en bombas y sistemas integrales seleccionados",
+      "archivo": "megafin/27.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    },
+    {
+      "id": "mega-fin-60",
+      "campana": "Mega Fin",
+      "titulo": "15% en todo en la línea Rugo Premium",
+      "archivo": "megafin/60.png",
+      "vigencia": {
+        "inicio": "2026-12-04",
+        "fin": "2026-12-07",
+        "confirmada": true
+      }
+    }
+  ]
 }

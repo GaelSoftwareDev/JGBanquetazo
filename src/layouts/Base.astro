@@ -21,22 +21,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#32399d" />
+    <meta name="theme-color" content="#002e70" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-condensed-latin-700.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {/* Imagen propia del evento (scripts/og.ts): nunca la página de un comercio */}
-    <meta property="og:image" content={new URL("/og-banquetazo.jpg", Astro.site)} />
+    {/* Imagen propia de JG para esta campaña (scripts/og.ts) */}
+    <meta property="og:image" content={new URL("/og-jg-banquetazo.jpg", Astro.site)} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="El Banquetazo Comercial 2026, catálogo digital de ofertas, Sabinas, Coahuila" />
+    <meta property="og:image:alt" content="JG Ferretería, Especial Banquetazo 2026: promociones y revista de productos, Sabinas, Coahuila" />
     <meta name="twitter:card" content="summary_large_image" />
     {estilos.map((href) => <link rel="stylesheet" href={href} />)}
   </head>

@@ -20,8 +20,6 @@ const { paginas, zonas, secciones, lienzo } = manifiesto;
 const total = paginas.length;
 const img = (clave: string, ancho: number) => `/catalogo/p/${clave}-${ancho}.webp`;
 const alto = (ancho: number) => Math.round((ancho * lienzo.alto) / lienzo.ancho);
-const ORGANIZADOR = 'El Banquetazo Comercial';
-const nombre = (p: { propietario: string | null }) => p.propietario ?? ORGANIZADOR;
 const pesos = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
 type Zona = Manifiesto['zonas'][number];
 const etiquetaZona = (z: Zona) =>
@@ -29,25 +27,50 @@ const etiquetaZona = (z: Zona) =>
     z.titulo,
     z.precio !== undefined && `${pesos.format(z.precio)}${z.precioAntes !== undefined ? ` (antes ${pesos.format(z.precioAntes)})` : ''}`,
     z.descuento !== undefined && `${z.descuento} % de descuento`,
-    z.propietario && `en ${z.propietario}`,
   ]
     .filter(Boolean)
     .join(', ');
 const destino = (z: Zona) => (z.href.startsWith('https://wa.me/') ? 'abre WhatsApp' : 'abre en otra pestaña');
 const externo = (z: Zona) => (z.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 const rango = (d: number, h: number) => (d === h ? `Página ${d}` : `Páginas ${d}–${h}`);
-// "En este catálogo" agrupado por comercio (DESIGN.md §6): solo secciones con productos o PDF propio
-const grupos = secciones
-  .map((s) => ({ ...s, zonas: zonas.filter((z) => z.seccion === s.id) }))
-  .filter((g) => g.zonas.length > 0 || g.pdf);
+// Categorías en el orden de la revista; una categoría puede tener varios rangos (secciones no contiguas del PDF)
+const categorias = [...new Set(secciones.map((s) => s.categoria))].map((categoria) => {
+  const propias = secciones.filter((s) => s.categoria === categoria);
+  return {
+    categoria,
+    id: propias[0]!.id,
+    desde: propias[0]!.desde,
+    rangos: propias.map((s) => rango(s.desde, s.hasta)).join(' y '),
+    zonas: zonas.filter((z) => z.categoria === categoria),
+    pdfs: propias.flatMap((s) => (s.pdf ? [s.pdf] : [])),
+  };
+});
+// "En esta revista" (DESIGN.md §6): solo categorías con productos o PDF propio
+const grupos = categorias.filter((g) => g.zonas.length > 0 || g.pdfs.length > 0);
 ---
+
+{
+  categorias.length > 1 && (
+    <nav class="wrap categorias" aria-label="Categorías de la revista">
+      <ul>
+        {categorias.map((c) => (
+          <li>
+            <a class="categoria" href={c.desde > 1 ? `?p=${c.desde}#revista` : '#revista'} data-ir={c.desde}>
+              {c.categoria}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
 
 <section id="revista" class="visor" data-visor data-ancho={lienzo.ancho} data-alto={lienzo.alto} aria-labelledby="revista-titulo">
   <h2 id="revista-titulo" class="visor__titulo">{titulo}</h2>
   <p class="visor__indicador" data-indicador aria-live="polite">
     <span class="visor__pagina" data-indicador-pagina>Página 1 de {total}</span>
     <span class="sr-only">, </span>
-    <span class="visor__comercio" data-indicador-comercio>{nombre(paginas[0]!)}</span>
+    <span class="visor__categoria" data-indicador-categoria>{paginas[0]!.categoria}</span>
   </p>
 
   <div class="visor__herramientas" role="group" aria-label="Herramientas de la revista">
@@ -59,7 +82,7 @@ const grupos = secciones
     </button>
     {
       manifiesto.pdfCompleto && (
-        <a class="herramienta" href={manifiesto.pdfCompleto} download aria-label="Descargar el catálogo completo (PDF)">
+        <a class="herramienta" href={manifiesto.pdfCompleto} download aria-label="Descargar la revista completa (PDF)">
           <Icono nombre="descargar" />
           <span>PDF</span>
         </a>
@@ -76,14 +99,14 @@ const grupos = secciones
   <div class="visor__libro" data-libro>
     {
       paginas.map((p, i) => (
-        <div class="hoja" data-n={p.n} data-comercio={nombre(p)} data-density={i === 0 || i === total - 1 ? 'hard' : 'soft'}>
+        <div class="hoja" data-n={p.n} data-categoria={p.categoria} data-density={i === 0 || i === total - 1 ? 'hard' : 'soft'}>
           <img
             src={img(p.clave, ANCHO_PAGINA)}
             srcset={`${img(p.clave, ANCHO_PAGINA)} ${ANCHO_PAGINA}w, ${img(p.clave, ANCHO_ZOOM)} ${ANCHO_ZOOM}w`}
             sizes="(min-width: 532px) 50vw, 100vw"
             width={ANCHO_PAGINA}
             height={alto(ANCHO_PAGINA)}
-            alt={`Página ${p.n} de ${total}, ${nombre(p)}`}
+            alt={`Página ${p.n} de ${total}, ${p.categoria}`}
             loading={i < 2 ? 'eager' : 'lazy'}
             fetchpriority={i === 0 ? 'high' : 'auto'}
             decoding="async"
@@ -112,12 +135,12 @@ const grupos = secciones
       {
         paginas.map((p, i) => (
           <li>
-            <button type="button" class="miniatura" data-ir={p.n} aria-current={i === 0 ? 'page' : undefined} title={nombre(p)}>
+            <button type="button" class="miniatura" data-ir={p.n} aria-current={i === 0 ? 'page' : undefined} title={p.categoria}>
               <img src={img(p.clave, ANCHO_MINIATURA)} width={ANCHO_MINIATURA} height={alto(ANCHO_MINIATURA)} alt="" loading="lazy" decoding="async" />
               <span class="miniatura__n">
                 <span class="sr-only">Ir a la página </span>
                 {p.n}
-                <span class="sr-only">, {nombre(p)}</span>
+                <span class="sr-only">, {p.categoria}</span>
               </span>
             </button>
           </li>
@@ -147,12 +170,12 @@ const grupos = secciones
 {
   (grupos.length > 0 || manifiesto.pdfCompleto) && (
     <section class="wrap en-catalogo" aria-labelledby="en-catalogo-titulo">
-      <h2 id="en-catalogo-titulo">En este catálogo</h2>
+      <h2 id="en-catalogo-titulo">En esta revista</h2>
       {grupos.map((g) => (
         <section class="grupo" aria-labelledby={`grupo-${g.id}`}>
           <div class="grupo__cabecera">
-            <h3 id={`grupo-${g.id}`}>{g.propietario ?? ORGANIZADOR}</h3>
-            <p>{rango(g.desde, g.hasta)}</p>
+            <h3 id={`grupo-${g.id}`}>{g.categoria}</h3>
+            <p>{g.rangos}</p>
           </div>
           {g.zonas.length > 0 && (
             <ul class="grupo__lista">
@@ -185,18 +208,18 @@ const grupos = secciones
               ))}
             </ul>
           )}
-          {g.pdf && (
-            <a class="boton boton--claro" href={g.pdf} download>
+          {g.pdfs.map((pdf) => (
+            <a class="boton boton--claro" href={pdf} download>
               <Icono nombre="descargar" />
-              Descargar PDF de {g.propietario ?? ORGANIZADOR}
+              Descargar PDF de {g.categoria}
             </a>
-          )}
+          ))}
         </section>
       ))}
       {manifiesto.pdfCompleto && (
         <a class="boton boton--primario en-catalogo__pdf" href={manifiesto.pdfCompleto} download>
           <Icono nombre="descargar" />
-          Descargar el catálogo completo (PDF)
+          Descargar la revista completa (PDF)
         </a>
       )}
     </section>
@@ -209,6 +232,36 @@ const grupos = secciones
 </script>
 
 <style>
+  /* ── Accesos rápidos por categoría (enlaces: sin JavaScript llevan a ?p=n) ── */
+  .categorias ul {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-4) 0 var(--space-3);
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: thin;
+  }
+
+  .categoria {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-white);
+    color: var(--color-primary-deep);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .categoria:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+
   /* ── Escenario: una rejilla que se reacomoda. Celular: libro arriba y controles al alcance del pulgar ── */
   .visor {
     --alto-libro: calc((100vw - 2 * var(--space-2)) / var(--proporcion, 1.5));
@@ -312,7 +365,7 @@ const grupos = secciones
       text-align: left;
     }
 
-    .visor__comercio::before {
+    .visor__categoria::before {
       content: '·';
       margin-right: var(--space-2);
       color: rgb(255 255 255 / 0.6);
@@ -320,18 +373,18 @@ const grupos = secciones
   }
 
   .visor__pagina {
-    font-weight: 800;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
 
-  .visor__comercio {
+  .visor__categoria {
     color: rgb(255 255 255 / 0.82);
     font-size: var(--text-sm);
     font-weight: 600;
   }
 
   @media (min-width: 752px) {
-    .visor__comercio {
+    .visor__categoria {
       font-size: inherit;
     }
   }
@@ -424,14 +477,16 @@ const grupos = secciones
     }
   }
 
+  /* Cerrar: amarillo JG con texto marino (9.40:1) */
   .herramienta--cerrar {
-    border-color: var(--color-accent-strong);
-    background: var(--color-accent-strong);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   .herramienta--cerrar:hover {
     border-color: var(--color-white);
-    background: var(--color-accent-strong);
+    background: var(--color-accent-hover);
   }
 
   /* ── Libro ── */
@@ -631,7 +686,7 @@ const grupos = secciones
     border-color: var(--color-white);
     background: rgb(255 255 255 / 0.14);
     color: var(--color-white);
-    font-weight: 800;
+    font-weight: 700;
   }
 
   /* ── Aviso (enlace copiado, etc.) ── */
@@ -689,16 +744,18 @@ const grupos = secciones
     border-radius: 999px;
     background: var(--color-primary);
     color: var(--color-white);
-    font: 800 clamp(0.6875rem, 0.6rem + 0.35vw, 0.875rem) / 1 var(--font-sans);
+    font: 700 clamp(0.6875rem, 0.6rem + 0.35vw, 0.875rem) / 1 var(--font-sans);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    box-shadow: 0 2px 6px rgb(26 31 94 / 0.35);
+    box-shadow: 0 2px 6px rgb(0 46 112 / 0.35);
     /* page-flip solo deja pasar el clic si el destino es el <a>: el pin no debe capturarlo */
     pointer-events: none;
   }
 
+  /* Precio: amarillo JG con texto marino (9.40:1) */
   .zona__pin--precio {
-    background: var(--color-accent-strong);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   .zona__pin :global(.icono) {
@@ -908,9 +965,8 @@ const grupos = secciones
   }
 
   .producto__precio {
-    color: var(--color-accent-strong);
-    font-size: 1.25rem;
-    font-weight: 800;
+    color: var(--color-primary-deep);
+    font: 700 1.5rem / 1.1 var(--font-display);
     font-variant-numeric: tabular-nums;
   }
 

@@ -1,6 +1,7 @@
 /**
- * Imagen para compartir (Open Graph) del Banquetazo: public/og-banquetazo.jpg, 1200×630.
- * Solo identidad del evento (logo oficial, azul, rojo, blanco, Figtree); nada de un comercio ni datos sin confirmar.
+ * Imagen para compartir (Open Graph): public/og-jg-banquetazo.jpg, 1200×630.
+ * Marca JG (logo blanco, mascota, marino, amarillo, Barlow). Sin fechas ni precios: la imagen queda en caché
+ * de WhatsApp y Facebook más tiempo que cualquier promoción. Sin logo del evento mientras no se autorice.
  * Uso: npm run og   (el resultado se versiona; regenerar solo si cambia la identidad)
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -9,56 +10,48 @@ import sharp from 'sharp';
 
 const ANCHO = 1200;
 const ALTO = 630;
-const AZUL_PROFUNDO = '#1a1f5e';
-const ROJO = '#d40526';
-const ROJO_FUERTE = '#b0041f';
+const MARINO = '#002e70';
+const AMARILLO = '#ffda00';
+const TEXTO_2 = '#c9d6ea';
 
-if (!GlobalFonts.registerFromPath('public/fonts/figtree-latin-wght.woff2', 'Figtree')) {
-  throw new Error('No se pudo registrar Figtree (public/fonts/figtree-latin-wght.woff2)');
+for (const [archivo, familia] of [
+  ['barlow-latin-600.woff2', 'Barlow'],
+  ['barlow-condensed-latin-700.woff2', 'Barlow Condensed'],
+] as const) {
+  if (!GlobalFonts.registerFromPath(`public/fonts/${archivo}`, familia)) throw new Error(`No se pudo registrar ${archivo}`);
 }
 
 const lienzo = createCanvas(ANCHO, ALTO);
 const c = lienzo.getContext('2d');
-
-c.fillStyle = AZUL_PROFUNDO;
+c.fillStyle = MARINO;
 c.fillRect(0, 0, ANCHO, ALTO);
-c.fillStyle = ROJO;
-c.fillRect(0, ALTO - 14, ANCHO, 14);
+c.fillStyle = AMARILLO;
+c.fillRect(0, ALTO - 16, ANCHO, 16);
 
-// Logo oficial a la izquierda, centrado en vertical sobre el área azul
-const logo = await loadImage(readFileSync('src/assets/evento/logo-banquetazo.png'));
-const altoLogo = 400;
-const anchoLogo = Math.round((logo.width / logo.height) * altoLogo);
-const yLogo = Math.round((ALTO - 14 - altoLogo) / 2);
-c.drawImage(logo, 72, yLogo, anchoLogo, altoLogo);
+// PNG → buffer con sharp: @napi-rs/canvas no lee algunos PNG de Canva directamente
+const imagen = async (ruta: string, alto: number) => loadImage(await sharp(readFileSync(ruta)).resize({ height: alto }).png().toBuffer());
 
-// Texto a la derecha
-const x = 72 + anchoLogo + 56;
-c.fillStyle = '#ffffff';
-c.textBaseline = 'alphabetic';
-c.font = '800 66px Figtree';
-c.fillText('El Banquetazo', x, 214);
-c.fillText('Comercial', x, 290);
+const logo = await imagen('src/assets/jg/logo-jg-blanco.png', 96);
+c.drawImage(logo, 72, 72);
 
-// Edición como sello: blanco sobre rojo fuerte, como en la portada
-c.font = '800 66px Figtree';
-const edicion = '2026';
-const anchoSello = c.measureText(edicion).width + 36;
-c.fillStyle = ROJO_FUERTE;
-c.beginPath();
-c.roundRect(x, 316, anchoSello, 84, 12);
-c.fill();
-c.fillStyle = '#ffffff';
-c.fillText(edicion, x + 18, 381);
+const mascota = await imagen('src/assets/jg/mascota-jg.png', 560);
+c.drawImage(mascota, ANCHO - mascota.width + 20, ALTO - 16 - mascota.height + 10);
 
-c.font = '600 34px Figtree';
-c.fillStyle = 'rgba(255,255,255,0.92)';
-c.fillText('Catálogo digital de ofertas', x, 466);
-const ancho = c.measureText('Catálogo digital de ofertas').width;
-if (x + ancho > ANCHO - 40) throw new Error(`El texto se sale de la imagen (${Math.round(x + ancho)} px)`);
-c.font = '500 28px Figtree';
-c.fillText('Sabinas, Coahuila', x, 512);
+const x = 72; // alineado con el logo
+const limite = ANCHO - 470; // el texto no pisa a la mascota
+const linea = (texto: string, fuente: string, color: string, y: number) => {
+  c.font = fuente;
+  c.fillStyle = color;
+  c.fillText(texto, x, y);
+  const fin = x + c.measureText(texto).width;
+  if (fin > limite) throw new Error(`"${texto}" pisa a la mascota (${Math.round(fin)} > ${limite} px)`);
+};
+
+linea('ESPECIAL', '700 64px "Barlow Condensed"', AMARILLO, 320);
+linea('BANQUETAZO 2026', '700 96px "Barlow Condensed"', '#ffffff', 408);
+linea('Promociones y revista de productos', '600 32px Barlow', TEXTO_2, 470);
+linea('Sabinas, Coahuila · Pide por WhatsApp', '600 28px Barlow', TEXTO_2, 520);
 
 const jpg = await sharp(lienzo.toBuffer('image/png')).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
-writeFileSync('public/og-banquetazo.jpg', jpg);
-console.log(`og: public/og-banquetazo.jpg ${ANCHO}×${ALTO}, ${Math.round(jpg.length / 1024)} KB`);
+writeFileSync('public/og-jg-banquetazo.jpg', jpg);
+console.log(`og: public/og-jg-banquetazo.jpg ${ANCHO}×${ALTO}, ${Math.round(jpg.length / 1024)} KB`);

@@ -1,4 +1,6 @@
-# Implementation Plan — Catálogo digital de El Banquetazo Comercial 2026
+# Implementation Plan — JG Ferretería · Especial Banquetazo 2026
+
+> **Cambio de enfoque (2026-12-04):** el producto pasó de catálogo general del evento (CANACO) a página de **JG Ferretería**. Ver `PROPUESTA_JG_ESPECIAL.md` y §2bis. Las Fases 0–4 se conservan abajo como historia; la versión CANACO queda en `main` y en la etiqueta `banquetazo-canaco-fase4`. D3 y D4 quedan reemplazadas: cuentas a nombre de JG, y tipografía Barlow y Barlow Condensed.
 
 **Regla:** ninguna fase arranca sin aprobación explícita de la anterior. Cada fase termina con build verde, revisión en celular real y entrega al cliente. Alcance: una sola ruta `/` con portada + visor de revista (`PRODUCT_BRIEF.md`).
 
@@ -54,6 +56,17 @@ Impeccable doctor, inspección de contenido (sin contenido confirmado: candidato
 ### Plan original — Diseño e identidad
 - Tokens del Banquetazo (`DESIGN.md`), portada del evento, barra del visor, estados vacío/carga/error, favicons y Open Graph derivados del logo.
 - **Gate:** revisión visual del cliente en celular y escritorio; contrastes verificados.
+
+## 2bis. Etapas JG (rama `jg-especial`)
+
+| Etapa | Contenido | Estado |
+|---|---|---|
+| JG-0 | Auditoría y propuesta (`PROPUESTA_JG_ESPECIAL.md`) | ✅ aprobada (commit `d31c7fd`) |
+| JG-1 | Identidad JG, portada, promociones Mega Fin con vigencia y caducidad, categorías en el visor, revista en espera, OG, documentación y capturas | ✅ entregada, **en revisión** (`VALIDACION_JG_1.md`) |
+| JG-2 | Integrar el PDF actualizado de JG: secciones por categoría en el orden del PDF, zonas y precios con vigencia confirmada | ⏸ espera el PDF |
+| JG-3 | Cuentas de GitHub y Vercel de JG, dominio, Deploy Hook, prueba en Android real y lanzamiento | ⏸ espera aprobación y cuentas |
+
+Las Fases 5–7 de abajo corresponden al plan CANACO y quedan sustituidas por JG-2 y JG-3.
 
 ### Fase 5 — Contenido real
 - Integrar el material confirmado de cada comercio, zonas y números de WhatsApp; páginas del organizador si las entrega.

@@ -17,7 +17,7 @@ afterEach(async () => {
 });
 
 /** Escribe catalogo.json y fuentes; una segunda llamada en la misma prueba reutiliza la carpeta. */
-async function proyecto(secciones: unknown[], archivos: Record<string, Buffer> = {}, revista: Record<string, unknown> = {}) {
+async function proyecto(secciones: unknown[], archivos: Record<string, Buffer> = {}, revista: Record<string, unknown> = {}, promociones: unknown[] = []) {
   raiz ||= await mkdtemp(join(tmpdir(), 'banquetazo-'));
   await mkdir(join(raiz, 'content/fuentes'), { recursive: true });
   for (const [ruta, datos] of Object.entries(archivos)) {
@@ -27,22 +27,24 @@ async function proyecto(secciones: unknown[], archivos: Record<string, Buffer> =
   await writeFile(
     join(raiz, 'content/catalogo.json'),
     JSON.stringify({
-      evento: { nombre: 'Banquetazo', edicion: '2026', descripcion: 'Prueba.' },
-      revista: { titulo: 'Catálogo', lienzo: { ancho: 1296, alto: 864 }, fondo: '#FFFFFF', ...revista },
+      sitio: { titulo: 'Tienda — Especial', descripcion: 'Prueba.' },
+      tienda: { nombre: 'Tienda de prueba', ciudad: 'Sabinas, Coahuila', whatsapp: '528610000000' },
+      evento: { nombre: 'Banquetazo', edicion: '2026', selloAutorizado: false },
+      revista: { titulo: 'Especial 2026', lienzo: { ancho: 1296, alto: 864 }, fondo: '#FFFFFF', ...revista },
       secciones,
+      promociones,
     }),
   );
 }
 
 const seccion = (id: string, vigencia: { inicio: string; fin: string; confirmada: boolean }, extra: Record<string, unknown> = {}) => ({
   id,
-  propietario: { tipo: 'evento' },
+  categoria: 'Portada',
   fuente: { tipo: 'imagenes', archivos: [`${id}/p1.png`] },
   vigencia,
   zonas: [],
   ...extra,
 });
-const comercio = { tipo: 'comercio', nombre: 'Comercio de prueba', whatsapp: '528610000000' };
 const roja = (ancho: number, alto: number) => sharp({ create: { width: ancho, height: alto, channels: 3, background: '#d40526' } }).png().toBuffer();
 const pdf = (n: number, ancho = 1296, alto = 864) =>
   crearPdf(Array.from({ length: n }, (): PaginaPdf => ({ ancho, alto, ops: [{ tipo: 'rect', x: 0, y: 0, ancho, alto, relleno: [0.2, 0.22, 0.62] }] })));
@@ -88,7 +90,7 @@ describe('pipeline del catálogo', () => {
     await proyecto(
       [
         seccion('vencida', { inicio: '2026-11-13', fin: '2026-11-17', confirmada: true }, {
-          propietario: comercio,
+          categoria: 'Herramientas',
           zonas: [{ pagina: 1, x: 10, y: 10, ancho: 20, alto: 20, tipo: 'producto', titulo: 'Taladro', precio: 999 }],
         }),
         seccion('pendiente', { inicio: '2026-12-01', fin: '2026-12-31', confirmada: false }),
@@ -105,7 +107,7 @@ describe('pipeline del catálogo', () => {
     await proyecto(
       [
         seccion('vertical', VIGENTE, {
-          propietario: comercio,
+          categoria: 'Herramientas',
           zonas: [{ pagina: 1, x: 0, y: 50, ancho: 100, alto: 25, tipo: 'producto', titulo: 'Martillo', precio: 120 }],
         }),
       ],
@@ -114,7 +116,7 @@ describe('pipeline del catálogo', () => {
     const m = await generar({ raiz, hoy: HOY });
     expect(m.paginas).toHaveLength(1);
     const p = m.paginas[0]!;
-    expect(p).toMatchObject({ n: 1, propietario: 'Comercio de prueba', origen: { ancho: 600, alto: 1800 } });
+    expect(p).toMatchObject({ n: 1, categoria: 'Herramientas', origen: { ancho: 600, alto: 1800 } });
 
     const dir = join(raiz, 'public/catalogo/p');
     for (const [ancho, alto] of [[1600, 1067], [800, 533], [240, 160]])
@@ -129,11 +131,11 @@ describe('pipeline del catálogo', () => {
     const z = m.zonas[0]!;
     expect(z).toMatchObject({ n: 1, precio: 120, externo: true, caja: { y: 50, alto: 25 } });
     expect(z.caja.x).toBeCloseTo(38.889, 2);
-    expect(z.href).toBe(`https://wa.me/528610000000?text=${encodeURIComponent('Hola, vi "Martillo" en el catálogo de Banquetazo 2026 y me interesa.')}`);
+    expect(z.href).toBe(`https://wa.me/528610000000?text=${encodeURIComponent('Hola, vi "Martillo" en la revista Especial 2026 (pág. 1) y me interesa.')}`);
     const css = await readFile(join(raiz, 'public/catalogo/catalogo.css'), 'utf8');
     expect(css).toContain(`.zona--vertical-1 { left: ${z.caja.x}%; top: 50%;`);
     expect(css).toContain('.hoja { aspect-ratio: 1296 / 864; }');
-    expect(existsSync(join(raiz, 'public/catalogo/og.jpg'))).toBe(false); // la vista previa es la del evento (scripts/og.ts)
+    expect(existsSync(join(raiz, 'public/catalogo/og.jpg'))).toBe(false); // la vista previa es fija de la marca (scripts/og.ts)
   });
 
   it('flujo A: un PDF dividido por rangos, copia descargable y original intacto', async () => {
@@ -141,16 +143,16 @@ describe('pipeline del catálogo', () => {
     await proyecto(
       [
         seccion('portada', VIGENTE, { fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [1, 1] } }),
-        seccion('comercio', VIGENTE, { propietario: comercio, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [3, 5] } }),
+        seccion('tinacos', VIGENTE, { categoria: 'Tinacos', fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [3, 5] } }),
       ],
       { 'revista.pdf': original },
       { pdfCompleto: 'revista.pdf' },
     );
     const m = await generar({ raiz, hoy: HOY });
-    expect(m.paginas.map((p) => `${p.seccion}#${p.origen.pagina}`)).toEqual(['portada#1', 'comercio#3', 'comercio#4', 'comercio#5']);
+    expect(m.paginas.map((p) => `${p.seccion}#${p.origen.pagina}`)).toEqual(['portada#1', 'tinacos#3', 'tinacos#4', 'tinacos#5']);
     expect(m.secciones).toEqual([
-      { id: 'portada', propietario: null, desde: 1, hasta: 1 },
-      { id: 'comercio', propietario: 'Comercio de prueba', desde: 2, hasta: 4 },
+      { id: 'portada', categoria: 'Portada', desde: 1, hasta: 1 },
+      { id: 'tinacos', categoria: 'Tinacos', desde: 2, hasta: 4 },
     ]);
     expect(m.pdfCompleto).toBe('/pdf/revista.pdf');
     expect(sha(await readFile(join(raiz, 'public/pdf/revista.pdf')))).toBe(sha(original));
@@ -164,6 +166,31 @@ describe('pipeline del catálogo', () => {
   it('falla si el rango pide más páginas de las que tiene el PDF', async () => {
     await proyecto([seccion('c', VIGENTE, { fuente: { tipo: 'pdf', archivo: 'r.pdf', paginas: [2, 9] } })], { 'r.pdf': pdf(3) });
     await expect(generar({ raiz, hoy: HOY })).rejects.toThrow(/hasta la página 9 pero r\.pdf tiene 3/);
+  });
+
+  it('promociones: banner vertical entero en WebP 360/720 con WhatsApp; vencidas y sin confirmar no se publican', async () => {
+    const vencida = { inicio: '2026-11-13', fin: '2026-11-17', confirmada: true };
+    await proyecto([], { 'promo/v.png': await roja(378, 1134), 'promo/h.png': await roja(1134, 378) }, {}, [
+      { id: 'vertical', campana: 'Mega Fin', titulo: 'Hasta 30% OFF', archivo: 'promo/v.png', vigencia: { inicio: '2026-12-04', fin: '2026-12-07', confirmada: true } },
+      { id: 'horizontal', campana: 'Mega Fin', titulo: '15% Rugo', archivo: 'promo/h.png', vigencia: VIGENTE },
+      { id: 'vencida', campana: 'Mega Fin', titulo: 'Vieja 999', archivo: 'promo/v.png', vigencia: vencida },
+      { id: 'pendiente', campana: 'Mega Fin', titulo: 'Pendiente 888', archivo: 'promo/v.png', vigencia: { ...VIGENTE, confirmada: false } },
+    ]);
+    const m = await generar({ raiz, hoy: HOY });
+    expect(m.promociones.map((p) => p.id)).toEqual(['vertical', 'horizontal']);
+    expect(m.omitidas.map((o) => o.seccion)).toEqual(['vencida', 'pendiente']);
+    expect(JSON.stringify(m.promociones)).not.toMatch(/999|888/);
+    const [v, h] = m.promociones;
+    expect(v).toMatchObject({ desde: '2026-12-04', hasta: '2026-12-07', ancho: 378, alto: 1134 });
+    expect(Object.keys(v!.src)).toEqual(['360']); // el original (378 px) no alcanza para 720
+    expect(Object.keys(h!.src)).toEqual(['800']);
+    // Se reduce sin recortar
+    expect(await sharp(join(raiz, 'public', v!.src[360]!)).metadata()).toMatchObject({ width: 360, height: 1080, format: 'webp' });
+    expect(v!.href).toBe(`https://wa.me/528610000000?text=${encodeURIComponent('Hola, me interesa la promoción Mega Fin: Hasta 30% OFF.')}`);
+    // Al vencer, su archivo desaparece de public/
+    await proyecto([], {}, {}, []);
+    await generar({ raiz, hoy: HOY });
+    expect(await readdir(join(raiz, 'public/catalogo/promo'))).toEqual([]);
   });
 
   it('reutiliza las páginas ya generadas y borra las que dejan de usarse', async () => {

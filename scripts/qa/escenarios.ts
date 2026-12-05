@@ -85,10 +85,11 @@ const Z1: ZonaPrueba[] = [
 ];
 const Z2: ZonaPrueba[] = [{ x: 20, y: 40, ancho: 60, alto: 25 }];
 
-const evento = (nombre: string) => ({
-  nombre: 'El Banquetazo Comercial',
-  edicion: '2026',
-  descripcion: `Escenario de QA "${nombre}": material de prueba, no es contenido real.`,
+/** sitio, tienda y evento de un escenario: la tienda de prueba usa un WhatsApp inexistente. */
+const datosBase = (nombre: string, descripcion = `Escenario de QA "${nombre}": material de prueba, no es contenido real.`) => ({
+  sitio: { titulo: `QA: ${nombre}`, descripcion },
+  tienda: { nombre: 'Tienda de prueba', ciudad: 'Sabinas, Coahuila', whatsapp: WHATSAPP_PRUEBA(1) },
+  evento: { nombre: 'Banquetazo Comercial', edicion: '2026', selloAutorizado: false },
 });
 const revista = (extra: Record<string, unknown> = {}) => ({
   titulo: 'Catálogo de prueba (QA)',
@@ -111,36 +112,62 @@ const H = { ancho: 1296, alto: 864 }; // tabloide 3:2
 const pdfPaginas = (n: number, ancho: number, alto: number, prefijo: string, zonas = Z1) =>
   Array.from({ length: n }, (_, i) => paginaPrueba(ancho, alto, `${prefijo} - PAGINA ${i + 1}`, zonas, COLORES[i % COLORES.length]!));
 
+/** Categorías del tabloide de JG: [id, nombre, desde, hasta]. Las no contiguas se repiten con otro id. */
+export const CATEGORIAS_JG: [string, string, number, number][] = [
+  ['destacados', 'Destacados', 1, 2],
+  ['tinacos', 'Tinacos y cisternas', 3, 15],
+  ['plomeria', 'Plomería', 16, 18],
+  ['calentadores', 'Calentadores y boilers', 19, 28],
+  ['bano-espejos', 'Baño', 29, 29],
+  ['construccion-impermeabilizantes', 'Construcción', 30, 34],
+  ['bano-gabinetes', 'Baño', 35, 36],
+  ['hogar', 'Hogar', 37, 38],
+  ['construccion-herramienta', 'Construcción', 39, 42],
+  ['puertas-sanitarios', 'Puertas y sanitarios', 43, 46],
+  ['tanques-gas', 'Tanques de gas', 47, 48],
+];
+
 export async function generarEscenarios(base = 'qa/escenarios', recursosJG = '../JGCatalogo/Recursos') {
   // A. Un solo PDF completo, dividido en secciones por rango
   await escribir(
     join(base, 'pdf-unico'),
     {
-      evento: evento('PDF único'),
+      ...datosBase('PDF único'),
       revista: revista({ pdfCompleto: 'revista.pdf' }),
       secciones: [
-        { id: 'portada', propietario: { tipo: 'evento' }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [1, 1] }, vigencia: VIGENCIA, zonas: [] },
-        { id: 'comercio-prueba-a', propietario: { tipo: 'comercio', nombre: 'Comercio de prueba A', whatsapp: WHATSAPP_PRUEBA(1) }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [2, 5] }, vigencia: VIGENCIA, zonas: [...zonasCatalogo(1, Z1, (i) => (i === 0 ? { precio: 1299, precioAntes: 1499 } : { descuento: 15 })), ...zonasCatalogo(3, Z1)] },
-        { id: 'comercio-prueba-b', propietario: { tipo: 'comercio', nombre: 'Comercio de prueba B', whatsapp: WHATSAPP_PRUEBA(2) }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [6, 9] }, vigencia: VIGENCIA, zonas: zonasCatalogo(2, Z1) },
-        { id: 'organizador', propietario: { tipo: 'evento' }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [10, 12] }, vigencia: VIGENCIA, zonas: [] },
+        { id: 'portada', categoria: 'Portada', fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [1, 1] }, vigencia: VIGENCIA, zonas: [] },
+        { id: 'comercio-prueba-a', categoria: 'Categoría de prueba A', fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [2, 5] }, vigencia: VIGENCIA, zonas: [...zonasCatalogo(1, Z1, (i) => (i === 0 ? { precio: 1299, precioAntes: 1499 } : { descuento: 15 })), ...zonasCatalogo(3, Z1)] },
+        { id: 'comercio-prueba-b', categoria: 'Categoría de prueba B', fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [6, 9] }, vigencia: VIGENCIA, zonas: zonasCatalogo(2, Z1) },
+        { id: 'cierre', categoria: 'Cierre', fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [10, 12] }, vigencia: VIGENCIA, zonas: [] },
         // Vencida y con precio: el build debe omitirla (no publicar precios vencidos)
-        { id: 'comercio-vencido', propietario: { tipo: 'comercio', nombre: 'Comercio vencido', whatsapp: WHATSAPP_PRUEBA(3) }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [1, 2] }, vigencia: { inicio: '2026-11-13', fin: '2026-11-17', confirmada: true }, zonas: zonasCatalogo(1, Z2, () => ({ precio: 999 })) },
+        { id: 'seccion-vencida', categoria: 'Sección vencida', fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [1, 2] }, vigencia: { inicio: '2026-11-13', fin: '2026-11-17', confirmada: true }, zonas: zonasCatalogo(1, Z2, () => ({ precio: 999 })) },
+      ],
+      // Banners de prueba: verticales 1:3 como Mega Fin, uno horizontal 3:1, uno vencido y uno sin confirmar
+      promociones: [
+        ...[1, 2, 3, 4, 5].map((n) => ({ id: `promo-${n}`, campana: 'Campaña de prueba', titulo: `Promoción de prueba ${n}`, archivo: `promo/vertical-${n}.png`, vigencia: VIGENCIA })),
+        { id: 'promo-horizontal', campana: 'Campaña de prueba', titulo: 'Promoción horizontal de prueba', archivo: 'promo/horizontal.png', vigencia: VIGENCIA },
+        { id: 'promo-vencida', campana: 'Campaña de prueba', titulo: 'Promoción vencida 999', archivo: 'promo/vertical-1.png', vigencia: { inicio: '2026-11-13', fin: '2026-11-17', confirmada: true } },
+        { id: 'promo-sin-confirmar', campana: 'Campaña de prueba', titulo: 'Promoción sin confirmar 888', archivo: 'promo/vertical-1.png', vigencia: { ...VIGENCIA, confirmada: false } },
       ],
     },
-    { 'revista.pdf': crearPdf(pdfPaginas(12, H.ancho, H.alto, 'REVISTA')) },
+    {
+      'revista.pdf': crearPdf(pdfPaginas(12, H.ancho, H.alto, 'REVISTA')),
+      ...Object.fromEntries(await Promise.all([1, 2, 3, 4, 5].map(async (n) => [`promo/vertical-${n}.png`, await imagenPrueba(378, 1134, `PROMO ${n}`, [], 'png')]))),
+      'promo/horizontal.png': await imagenPrueba(1134, 378, 'PROMO HORIZONTAL', [], 'png'),
+    },
   );
 
   // B. Varios PDF (vertical y horizontal) e imágenes sueltas por comercio
   await escribir(
     join(base, 'multiples'),
     {
-      evento: evento('Múltiples PDF e imágenes'),
+      ...datosBase('Múltiples PDF e imágenes'),
       revista: revista(),
       secciones: [
-        { id: 'comercio-vertical', propietario: { tipo: 'comercio', nombre: 'Comercio vertical (carta)', whatsapp: WHATSAPP_PRUEBA(4) }, fuente: { tipo: 'pdf', archivo: 'vertical/carta.pdf' }, pdfDescargable: 'vertical/carta.pdf', vigencia: VIGENCIA, zonas: [...zonasCatalogo(1, Z1, (i) => (i === 0 ? { precio: 349.5 } : {})), ...zonasCatalogo(3, Z2)] },
-        { id: 'comercio-horizontal', propietario: { tipo: 'comercio', nombre: 'Comercio horizontal', whatsapp: WHATSAPP_PRUEBA(5) }, fuente: { tipo: 'pdf', archivo: 'horizontal/folleto.pdf' }, pdfDescargable: 'horizontal/folleto.pdf', vigencia: VIGENCIA, zonas: zonasCatalogo(2, Z1) },
-        { id: 'comercio-imagenes', propietario: { tipo: 'comercio', nombre: 'Comercio con imágenes', whatsapp: WHATSAPP_PRUEBA(6) }, fuente: { tipo: 'imagenes', archivos: ['imagenes/banner-vertical.png', 'imagenes/horizontal.jpg', 'imagenes/cuadrada.png'] }, vigencia: VIGENCIA, zonas: [...zonasCatalogo(1, Z2), ...zonasCatalogo(2, Z1), ...zonasCatalogo(3, Z2, () => ({ enlace: 'whatsapp:Hola, quiero información del artículo de prueba' }))] },
-        { id: 'comercio-sin-confirmar', propietario: { tipo: 'comercio', nombre: 'Comercio sin confirmar' }, fuente: { tipo: 'imagenes', archivos: ['imagenes/cuadrada.png'] }, vigencia: { inicio: '2026-01-01', fin: '2026-12-31', confirmada: false } },
+        { id: 'comercio-vertical', categoria: 'Vertical (carta)', fuente: { tipo: 'pdf', archivo: 'vertical/carta.pdf' }, pdfDescargable: 'vertical/carta.pdf', vigencia: VIGENCIA, zonas: [...zonasCatalogo(1, Z1, (i) => (i === 0 ? { precio: 349.5 } : {})), ...zonasCatalogo(3, Z2)] },
+        { id: 'comercio-horizontal', categoria: 'Horizontal', fuente: { tipo: 'pdf', archivo: 'horizontal/folleto.pdf' }, pdfDescargable: 'horizontal/folleto.pdf', vigencia: VIGENCIA, zonas: zonasCatalogo(2, Z1) },
+        { id: 'comercio-imagenes', categoria: 'Imágenes', fuente: { tipo: 'imagenes', archivos: ['imagenes/banner-vertical.png', 'imagenes/horizontal.jpg', 'imagenes/cuadrada.png'] }, vigencia: VIGENCIA, zonas: [...zonasCatalogo(1, Z2), ...zonasCatalogo(2, Z1), ...zonasCatalogo(3, Z2, () => ({ enlace: 'whatsapp:Hola, quiero información del artículo de prueba' }))] },
+        { id: 'comercio-sin-confirmar', categoria: 'Sin confirmar', fuente: { tipo: 'imagenes', archivos: ['imagenes/cuadrada.png'] }, vigencia: { inicio: '2026-01-01', fin: '2026-12-31', confirmada: false } },
       ],
     },
     {
@@ -156,9 +183,9 @@ export async function generarEscenarios(base = 'qa/escenarios', recursosJG = '..
   await escribir(
     join(base, 'extenso'),
     {
-      evento: evento('Catálogo extenso'),
+      ...datosBase('Catálogo extenso'),
       revista: revista({ pdfCompleto: 'extenso.pdf' }),
-      secciones: [{ id: 'comercio-extenso', propietario: { tipo: 'comercio', nombre: 'Comercio con catálogo extenso', whatsapp: WHATSAPP_PRUEBA(7) }, fuente: { tipo: 'pdf', archivo: 'extenso.pdf' }, vigencia: VIGENCIA, zonas: [1, 60, 120].flatMap((p) => zonasCatalogo(p, Z1)) }],
+      secciones: [{ id: 'comercio-extenso', categoria: 'Catálogo extenso', fuente: { tipo: 'pdf', archivo: 'extenso.pdf' }, vigencia: VIGENCIA, zonas: [1, 60, 120].flatMap((p) => zonasCatalogo(p, Z1)) }],
     },
     { 'extenso.pdf': crearPdf(pdfPaginas(120, H.ancho, H.alto, 'EXTENSO')) },
   );
@@ -170,11 +197,14 @@ export async function generarEscenarios(base = 'qa/escenarios', recursosJG = '..
     await escribir(
       dir,
       {
-        evento: { ...evento('Material real de JG (solo local)'), descripcion: 'Escenario local de QA con material real de JG Ferretería; no se publica.' },
+        ...datosBase('Material real de JG (solo local)', 'Escenario local de QA con material real de JG Ferretería; no se publica.'),
         revista: revista({ titulo: 'QA con material real de JG (no publicar)' }),
-        secciones: [
-          { id: 'jg-tabloide', propietario: { tipo: 'comercio', nombre: 'JG Ferretería' }, fuente: { tipo: 'pdf', archivo: 'jg/tabloides.pdf' }, vigencia: { ...VIGENCIA }, zonas: [] },
-          { id: 'jg-banners', propietario: { tipo: 'comercio', nombre: 'JG Ferretería' }, fuente: { tipo: 'imagenes', archivos: ['jg/banner-1.png', 'jg/banner-3.png', 'jg/horizontal-60.png'] }, vigencia: { ...VIGENCIA }, zonas: [] },
+        // Categorías del tabloide en el orden original del PDF (docs/PROPUESTA_JG_ESPECIAL.md §5)
+        secciones: CATEGORIAS_JG.map(([id, categoria, desde, hasta]) => ({ id, categoria, fuente: { tipo: 'pdf', archivo: 'jg/tabloides.pdf', paginas: [desde, hasta] }, vigencia: { ...VIGENCIA }, zonas: [] })),
+        promociones: [
+          { id: 'banner-1', campana: 'Mega Fin', titulo: 'Hasta 30% OFF en sanitarios y gabinetes seleccionados', archivo: 'jg/banner-1.png', vigencia: { ...VIGENCIA } },
+          { id: 'banner-3', campana: 'Mega Fin', titulo: 'Hasta 30% OFF en ventiladores para techo seleccionados', archivo: 'jg/banner-3.png', vigencia: { ...VIGENCIA } },
+          { id: 'horizontal-60', campana: 'Mega Fin', titulo: '15% en todo en la línea Rugo Premium', archivo: 'jg/horizontal-60.png', vigencia: { ...VIGENCIA } },
         ],
       },
       {},

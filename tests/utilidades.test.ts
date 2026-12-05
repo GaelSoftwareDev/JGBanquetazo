@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { estaVigente, hoyEnSabinas } from '../src/lib/vigencia.ts';
-import { destinoZona, enlaceWhatsApp } from '../src/lib/whatsapp.ts';
+import { destinoZona, enlaceWhatsApp, mensajePromocion, telefonoLegible } from '../src/lib/whatsapp.ts';
 import { nivelAjustado, paginaDeUrl, urlDePagina } from '../src/lib/enlace.ts';
 
 describe('vigencia', () => {
@@ -34,13 +34,21 @@ describe('WhatsApp', () => {
     expect(() => enlaceWhatsApp('8611234567', 'x')).toThrow();
   });
 
-  it('zona sin enlace usa el WhatsApp del comercio con el producto en el mensaje', () => {
-    const url = destinoZona({ titulo: 'Tinaco 1,100 L' }, '528611234567', 'catálogo del Banquetazo Comercial 2026');
-    expect(decodeURIComponent(url)).toContain('Hola, vi "Tinaco 1,100 L" en el catálogo del Banquetazo Comercial 2026');
+  it('zona sin enlace usa el WhatsApp de la tienda con el producto y la página en el mensaje', () => {
+    const url = destinoZona({ titulo: 'Tinaco 1,100 L' }, '528616130062', 'la revista Especial Banquetazo 2026 (pág. 4)');
+    expect(url.startsWith('https://wa.me/528616130062?text=')).toBe(true);
+    expect(decodeURIComponent(url)).toContain('Hola, vi "Tinaco 1,100 L" en la revista Especial Banquetazo 2026 (pág. 4) y me interesa.');
+  });
+
+  it('promoción: mensaje con campaña y texto del banner, codificado (%, acentos)', () => {
+    const url = enlaceWhatsApp('528616130062', mensajePromocion('Mega Fin', 'Hasta 30% OFF en tinacos'));
+    expect(url).toBe('https://wa.me/528616130062?text=Hola%2C%20me%20interesa%20la%20promoci%C3%B3n%20Mega%20Fin%3A%20Hasta%2030%25%20OFF%20en%20tinacos.');
+    expect(telefonoLegible('528616130062')).toBe('861 613 0062');
+    expect(enlaceWhatsApp('528616130062')).toBe('https://wa.me/528616130062');
   });
 
   it('respeta enlaces https y mensajes propios', () => {
-    expect(destinoZona({ titulo: 'x', enlace: 'https://ejemplo.mx/' }, undefined, 'c')).toBe('https://ejemplo.mx/');
+    expect(destinoZona({ titulo: 'x', enlace: 'https://ejemplo.mx/' }, '528611234567', 'c')).toBe('https://ejemplo.mx/');
     expect(destinoZona({ titulo: 'x', enlace: 'whatsapp:Quiero info' }, '528611234567', 'c')).toBe(
       'https://wa.me/528611234567?text=Quiero%20info',
     );

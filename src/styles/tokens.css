@@ -1,28 +1,33 @@
-/* Tokens de El Banquetazo Comercial 2026. Fuente: docs/DESIGN.md §3–5 (contrastes verificados ahí). */
+/* Tokens de JG Ferretería — Especial Banquetazo 2026.
+   Fuente: sistema "Azul JG" (../JG/src/styles/tokens.css, solo lectura). Contrastes WCAG 2.x verificados en docs/DESIGN.md. */
 :root {
-  /* Marca (logo oficial) y derivados */
-  --color-primary: #32399d; /* Azul índigo — blanco encima 9.51:1 */
-  --color-primary-strong: #252b7a; /* Hover/activo — blanco encima 12.31:1 */
-  --color-primary-deep: #1a1f5e; /* Superficies oscuras — blanco encima 14.98:1 */
-  --color-primary-soft: #ecedf8; /* Bloques destacados — azul encima 8.17:1 */
-  --color-accent: #d40526; /* Rojo del logo — texto blanco solo ≥ 18.66px bold (5.46:1) */
-  --color-accent-strong: #b0041f; /* Rojo para texto y precios — 7.28:1 sobre blanco */
+  /* Marca: azul, marino, amarillo y blanco. Nada más compite */
+  --color-primary: #064ba9; /* Azul JG — acciones y enlaces. Blanco encima 8.12:1 */
+  --color-primary-strong: #003a80; /* Hover/activo del azul. Blanco encima 10.96:1 */
+  --color-primary-deep: #002e70; /* Marino — encabezado, bandas, visor, pie. Blanco encima 12.92:1 */
+  --color-primary-deeper: #00225a; /* Capas sobre marino */
+  --color-primary-soft: #eaf1fa; /* Bloques destacados — azul encima 7.14:1 */
+  --color-accent: #ffda00; /* Amarillo industrial — solo sobre oscuro o con texto marino (9.40:1). Nunca texto sobre blanco */
+  --color-accent-hover: #f2c900;
+  --color-on-accent: #002e70;
   --color-white: #ffffff;
 
   /* Funcionales */
-  --color-bg: #f5f6fb;
-  --color-ink: #151838; /* 15.95:1 sobre fondo */
-  --color-ink-2: #4e5370; /* 6.96:1 sobre fondo */
-  --color-border: #7a7f99; /* solo controles, no texto */
-  --color-success: #1f6b3a;
-  --color-warning: #7a4d00;
+  --color-bg: #f4f7fb;
+  --color-ink: #19283a; /* 13.90:1 sobre fondo */
+  --color-ink-2: #526171; /* 5.91:1 sobre fondo, 6.35:1 sobre blanco */
+  --color-ink-on-dark-2: #c9d6ea; /* Texto secundario sobre marino 8.80:1 */
+  --color-border: #788493; /* solo límites de controles, no texto */
+  --color-success: #2f6b3a;
+  --color-warning: #805000;
 
-  /* Tipografía: Figtree variable autoalojada (OFL, public/fonts/Figtree-OFL.txt) */
-  --font-sans: 'Figtree', system-ui, sans-serif;
+  /* Tipografía: Barlow (texto) y Barlow Condensed (títulos, cifras y precios), autoalojadas (OFL, public/fonts/) */
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --text-sm: 0.875rem;
   --text-md: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  --h1: clamp(2rem, 1.6rem + 2vw, 3rem);
-  --h2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --h1: clamp(2.25rem, 1.6rem + 3.2vw, 4rem);
+  --h2: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
 
   /* Espaciado base 4px */
   --space-1: 0.25rem;
@@ -35,15 +40,15 @@
   --space-16: 4rem;
 
   /* Forma */
-  --radius-btn: 12px;
-  --radius-card: 16px;
-  --radius-box: 24px;
-  --brand-rule: 3px solid var(--color-accent);
-  --shadow-1: 0 2px 8px rgb(26 31 94 / 0.1);
-  --shadow-2: 0 8px 24px rgb(26 31 94 / 0.18);
+  --radius-btn: 8px;
+  --radius-card: 12px;
+  --radius-box: 16px;
+  --brand-rule: 4px solid var(--color-accent);
+  --shadow-1: 0 2px 8px rgb(0 46 112 / 0.1);
+  --shadow-2: 0 8px 24px rgb(0 46 112 / 0.18);
 
   --touch-min: 44px;
   --touch-comodo: 48px; /* objetivo táctil de Android (48 dp): controles principales en celular */
   --dur-fast: 150ms;
-  --dur-base: 250ms;
+  --dur-base: 200ms;
 }

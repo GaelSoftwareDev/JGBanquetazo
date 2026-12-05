@@ -49,12 +49,12 @@ export function iniciarVisor() {
   const libro = $<HTMLElement>(visor, '[data-libro]');
   const hojas = [...libro.querySelectorAll<HTMLElement>('.hoja')];
   const indicadorPagina = $<HTMLElement>(visor, '[data-indicador-pagina]');
-  const indicadorComercio = $<HTMLElement>(visor, '[data-indicador-comercio]');
+  const indicadorCategoria = $<HTMLElement>(visor, '[data-indicador-categoria]');
   const ant = $<HTMLButtonElement>(visor, '[data-ant]');
   const sig = $<HTMLButtonElement>(visor, '[data-sig]');
   const aviso = $<HTMLElement>(visor, '[data-aviso]');
   const miniaturas = [...visor.querySelectorAll<HTMLButtonElement>('.miniatura')];
-  const titulo = $<HTMLElement>(visor, '#revista-titulo').textContent ?? document.title;
+  const titulo = document.title; // "JG Ferretería — Especial Banquetazo 2026": la marca va en lo que se comparte
   const total = hojas.length;
   const proporcion = Number(visor.dataset.ancho) / Number(visor.dataset.alto);
   const movimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -94,13 +94,13 @@ export function iniciarVisor() {
     const [a, b] = [v[0]!, v[v.length - 1]!];
     return `${a === b ? `Página ${a + 1}` : `Páginas ${a + 1}–${b + 1}`} de ${total}`;
   };
-  const comercios = (v: number[]) => [...new Set(v.map((k) => hojas[k]?.dataset.comercio ?? ''))].join(' / ');
+  const categorias = (v: number[]) => [...new Set(v.map((k) => hojas[k]?.dataset.categoria ?? ''))].join(' / ');
 
   function actualizar() {
     const v = visibles();
     const [a, b] = [v[0]!, v[v.length - 1]!];
     indicadorPagina.textContent = etiquetaPaginas(v);
-    indicadorComercio.textContent = comercios(v);
+    indicadorCategoria.textContent = categorias(v);
     ant.disabled = a === 0;
     sig.disabled = b >= total - 1;
     // replaceState: el botón Atrás sale del catálogo en vez de recorrerlo página por página
@@ -130,8 +130,10 @@ export function iniciarVisor() {
   const ir = (n: number) => (movimiento.matches ? flip.turnToPage(n - 1) : flip.flip(n - 1));
   ant.addEventListener('click', () => flip.flipPrev());
   sig.addEventListener('click', () => flip.flipNext());
-  document.querySelectorAll<HTMLButtonElement>('[data-ir]').forEach((btn) =>
-    btn.addEventListener('click', () => {
+  // Botones de la lista y accesos por categoría (enlaces ?p=n: con JavaScript se hojea sin recargar)
+  document.querySelectorAll<HTMLElement>('[data-ir]').forEach((btn) =>
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
       ir(Number(btn.dataset.ir));
       if (!visor.contains(btn)) visor.scrollIntoView({ behavior: movimiento.matches ? 'auto' : 'smooth' });
     }),
@@ -149,7 +151,7 @@ export function iniciarVisor() {
   $<HTMLButtonElement>(visor, '[data-compartir]').addEventListener('click', async () => {
     const v = visibles();
     const url = urlDePagina(location.href, v[0]! + 1);
-    const datos = { title: titulo, text: `${titulo} · ${etiquetaPaginas(v)} (${comercios(v)})`, url };
+    const datos = { title: titulo, text: `${titulo} · ${etiquetaPaginas(v)} (${categorias(v)})`, url };
     if (navigator.share && (!navigator.canShare || navigator.canShare(datos))) {
       try {
         await navigator.share(datos);
@@ -196,7 +198,7 @@ export function iniciarVisor() {
     });
     lienzo.replaceChildren(...copias);
     lienzo.style.setProperty('--hojas', String(copias.length));
-    $<HTMLElement>(lupa, '[data-lupa-titulo]').textContent = `${etiquetaPaginas(v)} · ${comercios(v)}`;
+    $<HTMLElement>(lupa, '[data-lupa-titulo]').textContent = `${etiquetaPaginas(v)} · ${categorias(v)}`;
     lupa.showModal();
     // Abre a la medida que llena el alto disponible (en celular vertical: la página a lo alto, se desplaza a lo ancho)
     nivel = nivelAjustado(lienzo.clientWidth, lienzo.clientHeight - 16, copias.length, proporcion);

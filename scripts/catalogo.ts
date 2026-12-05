@@ -4,12 +4,14 @@
  *   <contenido>/catalogo.json         → se valida con Zod (un error detiene el build)
  *   <contenido>/fuentes/<archivos>    → PDF e imágenes originales (solo lectura, nunca se modifican)
  *   public/catalogo/p/<clave>-{800,1600,240}.webp   páginas normalizadas al lienzo y miniaturas
+ *   public/catalogo/promo/<clave>-<ancho>.webp      promociones vigentes (banners), en su proporción original
  *   public/catalogo/catalogo.css      proporción de hoja y posición de cada zona (sin estilos en línea: CSP)
  *   public/catalogo/paginas.json      manifiesto que lee src/pages/index.astro
  *   public/pdf/<ruta>                 copias de los PDF descargables
  *
  * <contenido> es `content/` o la carpeta de la variable BANQUETAZO_CONTENIDO (escenarios de QA).
- * Flujo A: varias secciones apuntan al mismo PDF con rangos. Flujo B: PDF e imágenes por comercio.
+ * Flujo A: varias secciones apuntan al mismo PDF con rangos. Flujo B: PDF o imágenes por sección.
+ * Todo pertenece a una sola tienda (catalogo.tienda); cada sección es una categoría de la revista.
  * Cada página se encaja sin recortar en el lienzo (D8) sobre revista.fondo. Las zonas se definen sobre la
  * página original y aquí se trasladan al lienzo. Las páginas se nombran por el hash de su origen: una
  * página ya generada se reutiliza aunque cambie el orden, y el navegador puede guardarla en caché indefinida.
@@ -21,7 +23,7 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { validarCatalogo, type Catalogo, type Seccion } from '../src/lib/esquema.ts';
 import { estaVigente, hoyEnSabinas } from '../src/lib/vigencia.ts';
-import { destinoZona } from '../src/lib/whatsapp.ts';
+import { destinoZona, enlaceWhatsApp, mensajePromocion } from '../src/lib/whatsapp.ts';
 
 // Sin caché de archivos: en Windows sharp mantiene abiertos los archivos leídos y no se pueden borrar ni reemplazar
 sharp.cache(false);
@@ -34,7 +36,7 @@ export const ANCHO_MINIATURA = 240;
 export interface PaginaManifiesto {
   n: number;
   seccion: string;
-  propietario: string | null; // nombre del comercio; null = páginas del organizador
+  categoria: string;
   clave: string;
   origen: { archivo: string; pagina: number; ancho: number; alto: number };
   bytes: { pagina: number; zoom: number; miniatura: number };
@@ -44,7 +46,7 @@ export interface ZonaManifiesto {
   id: string;
   n: number;
   seccion: string;
-  propietario: string | null;
+  categoria: string;
   tipo: 'producto' | 'promocion';
   titulo: string;
   precio?: number;
@@ -56,18 +58,37 @@ export interface ZonaManifiesto {
   caja: { x: number; y: number; ancho: number; alto: number };
 }
 
+export interface PromocionManifiesto {
+  id: string;
+  campana: string;
+  titulo: string;
+  desde: string;
+  hasta: string;
+  ancho: number;
+  alto: number;
+  /** Ruta por ancho (px) del WebP generado. */
+  src: Record<number, string>;
+  href: string;
+}
+
 export interface Manifiesto {
   generado: string;
+  sitio: Catalogo['sitio'];
+  tienda: Catalogo['tienda'];
   evento: Catalogo['evento'];
   revista: { titulo: string };
   lienzo: { ancho: number; alto: number };
   paginas: PaginaManifiesto[];
-  secciones: { id: string; propietario: string | null; desde: number; hasta: number; pdf?: string }[];
+  secciones: { id: string; categoria: string; desde: number; hasta: number; pdf?: string }[];
   zonas: ZonaManifiesto[];
+  promociones: PromocionManifiesto[];
   pdfCompleto?: string;
   css: string; // ruta con ?v=<hash> para invalidar caché
   omitidas: { seccion: string; motivo: string }[];
 }
+
+/** Anchos de los banners: verticales (1:3) en tarjeta; horizontales a lo ancho. */
+export const anchosPromocion = (ancho: number, alto: number) => (ancho < alto ? [360, 720] : [800, 1600]);
 
 const sha = (datos: string | Buffer) => createHash('sha256').update(datos).digest('hex');
 const existe = (ruta: string) => stat(ruta).then(() => true, () => false);
@@ -79,6 +100,7 @@ export function archivosReferenciados(c: Catalogo): string[] {
     ...(s.fuente.tipo === 'pdf' ? [s.fuente.archivo] : s.fuente.archivos),
     ...(s.pdfDescargable ? [s.pdfDescargable] : []),
   ]);
+  lista.push(...c.promociones.map((p) => p.archivo));
   if (c.revista.pdfCompleto) lista.push(c.revista.pdfCompleto);
   return [...new Set(lista)];
 }
@@ -242,7 +264,7 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
   for (const a of archivosReferenciados(catalogo)) if (!(await existe(join(dirFuentes, a)))) faltantes.push(a);
   if (faltantes.length) throw new Error(`Faltan archivos en ${dirFuentes}:\n${faltantes.map((f) => `  - ${f}`).join('\n')}`);
 
-  const omitidas = catalogo.secciones
+  const omitidas = [...catalogo.secciones, ...catalogo.promociones]
     .filter((s) => !estaVigente(s.vigencia, hoy))
     .map((s) => ({ seccion: s.id, motivo: s.vigencia.confirmada ? `fuera de vigencia (${s.vigencia.inicio} a ${s.vigencia.fin})` : 'vigencia sin confirmar' }));
   const vigentes = catalogo.secciones.filter((s) => estaVigente(s.vigencia, hoy));
@@ -272,8 +294,7 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
       for (const zn of s.zonas)
         if (zn.pagina > origenes.length) throw new Error(`Sección "${s.id}": hay una zona en la página ${zn.pagina} y la sección tiene ${origenes.length}`);
 
-      const propietario = s.propietario.tipo === 'comercio' ? s.propietario.nombre : null;
-      const whatsapp = s.propietario.tipo === 'comercio' ? s.propietario.whatsapp : undefined;
+      const { categoria } = s;
       const desde = paginas.length + 1;
 
       for (const [i, origen] of origenes.entries()) {
@@ -286,7 +307,7 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
         paginas.push({
           n,
           seccion: s.id,
-          propietario,
+          categoria,
           clave,
           origen: { archivo: origen.archivo, pagina: origen.pagina, ancho: Math.round(origen.ancho), alto: Math.round(origen.alto) },
           bytes,
@@ -297,12 +318,12 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
           .map((zn, j) => ({ zn, j }))
           .filter(({ zn }) => zn.pagina === i + 1)
           .forEach(({ zn, j }) => {
-            const href = destinoZona(zn, whatsapp, `catálogo de ${catalogo.evento.nombre} ${catalogo.evento.edicion}`);
+            const href = destinoZona(zn, catalogo.tienda.whatsapp, `la revista ${catalogo.revista.titulo} (pág. ${n})`);
             zonas.push({
               id: `${s.id}-${j + 1}`,
               n,
               seccion: s.id,
-              propietario,
+              categoria,
               tipo: zn.tipo,
               titulo: zn.titulo,
               ...(zn.precio !== undefined && { precio: zn.precio }),
@@ -316,7 +337,7 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
       }
       secciones.push({
         id: s.id,
-        propietario,
+        categoria,
         desde,
         hasta: paginas.length,
         ...(s.pdfDescargable && { pdf: await copiarPdf(s.pdfDescargable) }),
@@ -324,6 +345,37 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
     }
   } finally {
     await Promise.all([...pdfs.values()].map((p) => p.tarea.destroy()));
+  }
+
+  // Promociones vigentes: el banner se conserva entero, solo se reduce y pasa a WebP
+  const dirPromo = join(dirSalida, 'promo');
+  await mkdir(dirPromo, { recursive: true });
+  const promociones: PromocionManifiesto[] = [];
+  for (const p of catalogo.promociones.filter((p) => estaVigente(p.vigencia, hoy))) {
+    const original = await readFile(join(dirFuentes, p.archivo));
+    const { width, height } = await sharp(original).metadata();
+    if (!width || !height) throw new Error(`Promoción "${p.id}": no se pudo leer ${p.archivo}`);
+    const clave = sha(`${VERSION}|${sha(original)}`).slice(0, 16);
+    const src: Record<number, string> = {};
+    // Nunca se agranda: un ancho mayor que el original no se genera (el srcset mentiría)
+    const anchos = anchosPromocion(width, height).filter((w) => w <= width);
+    for (const w of anchos.length ? anchos : [width]) {
+      const ruta = join(dirPromo, `${clave}-${w}.webp`);
+      if (!(await existe(ruta))) await sharp(original).resize({ width: w }).webp({ quality: 80 }).toFile(ruta);
+      conservar.add(resolve(ruta));
+      src[w] = `/catalogo/promo/${clave}-${w}.webp`;
+    }
+    promociones.push({
+      id: p.id,
+      campana: p.campana,
+      titulo: p.titulo,
+      desde: p.vigencia.inicio,
+      hasta: p.vigencia.fin,
+      ancho: width,
+      alto: height,
+      src,
+      href: enlaceWhatsApp(catalogo.tienda.whatsapp, mensajePromocion(p.campana, p.titulo)),
+    });
   }
 
   const pdfCompleto = catalogo.revista.pdfCompleto && vigentes.length ? await copiarPdf(catalogo.revista.pdfCompleto) : undefined;
@@ -341,12 +393,15 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
 
   const manifiesto: Manifiesto = {
     generado: hoy,
+    sitio: catalogo.sitio,
+    tienda: catalogo.tienda,
     evento: catalogo.evento,
     revista: { titulo: catalogo.revista.titulo },
     lienzo,
     paginas,
     secciones,
     zonas,
+    promociones,
     ...(pdfCompleto && { pdfCompleto }),
     css: `/catalogo/catalogo.css?v=${sha(css).slice(0, 10)}`,
     omitidas,
@@ -372,7 +427,7 @@ if (import.meta.main) {
     for (const o of m.omitidas) console.warn(`catalogo: se omite "${o.seccion}": ${o.motivo}`);
     const kb = (k: keyof PaginaManifiesto['bytes']) => Math.round(m.paginas.reduce((t, p) => t + p.bytes[k], 0) / 1024);
     console.log(
-      `catalogo: ${contenido} → ${m.paginas.length} página(s), ${m.zonas.length} zona(s) para el ${m.generado} ` +
+      `catalogo: ${contenido} → ${m.paginas.length} página(s), ${m.zonas.length} zona(s), ${m.promociones.length} promoción(es) para el ${m.generado} ` +
         `[${kb('pagina')} KB páginas, ${kb('zoom')} KB zoom, ${kb('miniatura')} KB miniaturas] en ${Math.round(performance.now() - t0)} ms`,
     );
   } catch (e) {

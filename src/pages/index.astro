@@ -1,6 +1,7 @@
 ---
 /**
- * Única ruta del sitio: portada del evento + visor de la revista (o estado vacío si no hay páginas vigentes).
+ * Única ruta del sitio: JG Ferretería — Especial Banquetazo 2026.
+ * Marca, portada, promociones vigentes (banners) y revista de productos (o su estado de espera).
  * Todo sale del manifiesto que genera scripts/catalogo.ts antes del build.
  */
 import { readFileSync } from 'node:fs';
@@ -8,9 +9,11 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Visor from '../components/Visor.astro';
 import Icono from '../components/Icono.astro';
-import logo from '../assets/evento/logo-banquetazo.png';
-import type { Manifiesto } from '../../scripts/catalogo.ts';
-import { ANCHO_PAGINA } from '../../scripts/catalogo.ts';
+import logoJg from '../assets/jg/logo-jg-blanco.png';
+import mascota from '../assets/jg/mascota-jg.png';
+import logoEvento from '../assets/evento/logo-banquetazo.png';
+import type { Manifiesto, PromocionManifiesto } from '../../scripts/catalogo.ts';
+import { enlaceWhatsApp, telefonoLegible } from '../lib/whatsapp.ts';
 
 let manifiesto: Manifiesto;
 try {
@@ -19,165 +22,296 @@ try {
   throw new Error('Falta public/catalogo/paginas.json: corre "npm run catalogo".');
 }
 // Datos ya validados con Zod por scripts/catalogo.ts (content/catalogo.json o el escenario de BANQUETAZO_CONTENIDO)
-const { evento, revista, paginas, lienzo } = manifiesto;
+const { sitio, tienda, evento, revista, paginas, promociones } = manifiesto;
 
-const fechaLarga = (iso: string) =>
-  new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
-const fechas = evento.fechas ? `Del ${fechaLarga(evento.fechas.inicio)} al ${fechaLarga(evento.fechas.fin)}` : 'Fechas por confirmar';
-const titulo = `${evento.nombre} ${evento.edicion}`;
-const comercios = new Set(paginas.flatMap((p) => (p.propietario ? [p.propietario] : []))).size;
-const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
-// La portada de la revista solo se muestra si es del organizador: nunca la página de un solo comercio (DESIGN.md §6)
-const portadaRevista = paginas[0] && paginas[0].propietario === null ? paginas[0] : undefined;
+const dia = (iso: string, conMes = true) =>
+  new Intl.DateTimeFormat('es-MX', { day: 'numeric', ...(conMes && { month: 'long' }), timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+const periodo = (desde: string, hasta: string) =>
+  desde.slice(0, 7) === hasta.slice(0, 7) ? `del ${dia(desde, false)} al ${dia(hasta)}` : `del ${dia(desde)} al ${dia(hasta)}`;
+const participacion = `${evento.nombre} ${evento.edicion}`;
+const whatsapp = enlaceWhatsApp(tienda.whatsapp, `Hola ${tienda.nombre}, vi su página del ${participacion} y quiero información.`);
+const telefono = telefonoLegible(tienda.whatsapp);
+
+// Promociones agrupadas por campaña y vigencia (p. ej. "Mega Fin, del 4 al 7 de diciembre")
+const campanas = [...new Set(promociones.map((p) => `${p.campana}|${p.desde}|${p.hasta}`))].map((clave, i) => {
+  const [campana, desde, hasta] = clave.split('|') as [string, string, string];
+  const lista = promociones.filter((p) => p.campana === campana && p.desde === desde && p.hasta === hasta);
+  return {
+    campana,
+    vigencia: periodo(desde, hasta),
+    ancla: i === 0 ? 'promociones' : `promociones-${i + 1}`,
+    verticales: lista.filter((p) => p.alto > p.ancho),
+    horizontales: lista.filter((p) => p.alto <= p.ancho),
+  };
+});
+const srcset = (p: PromocionManifiesto) =>
+  Object.entries(p.src)
+    .map(([w, url]) => `${url} ${w}w`)
+    .join(', ');
+const anchoMenor = (p: PromocionManifiesto) => Math.min(...Object.keys(p.src).map(Number));
+const altoDe = (p: PromocionManifiesto, ancho: number) => Math.round((ancho * p.alto) / p.ancho);
 ---
 
-<Base
-  title={`${revista.titulo} | Sabinas, Coahuila`}
-  description={evento.descripcion}
-  estilos={paginas.length ? [manifiesto.css] : []}
->
-  <header class="portada">
-    <div class:list={['wrap', 'portada__rejilla', { 'portada__rejilla--revista': portadaRevista }]}>
-      <Image
-        src={logo}
-        alt="El Banquetazo Comercial, Sabinas"
-        width={200}
-        densities={[1, 2]}
-        loading="eager"
-        fetchpriority="high"
-        class="portada__logo"
-      />
-      <div class="portada__texto">
-        <h1>
-          {evento.nombre} <span class="portada__edicion">{evento.edicion}</span>
-        </h1>
-        {paginas.length > 0 && <p class="portada__entrada">Hojea las ofertas de los comercios participantes y escríbeles por WhatsApp desde cada página.</p>}
-        <ul class="portada__datos">
-          <li><Icono nombre="calendario" />{fechas}</li>
-          <li><Icono nombre="ubicacion" />Sabinas, Coahuila</li>
-          {
-            paginas.length > 0 && (
-              <li>
-                <Icono nombre="revista" />
-                {plural(paginas.length, 'página', 'páginas')}
-                {comercios > 0 && ` · ${plural(comercios, 'comercio', 'comercios')}`}
-              </li>
-            )
-          }
-          {
-            evento.organizador && (
-              <li>
-                <Icono nombre="organiza" />
-                Organiza: {evento.organizador}
-              </li>
-            )
-          }
-        </ul>
-        {
-          paginas.length > 0 && (
-            <div class="portada__acciones">
-              <a class="boton boton--promo" href="#revista">
-                <Icono nombre="revista" />
-                Hojear catálogo
-              </a>
-              {manifiesto.pdfCompleto && (
-                <a class="boton boton--contorno" href={manifiesto.pdfCompleto} download>
-                  <Icono nombre="descargar" />
-                  Descargar PDF
-                </a>
-              )}
-            </div>
-          )
-        }
-      </div>
+<Base title={sitio.titulo} description={sitio.descripcion} estilos={paginas.length ? [manifiesto.css] : []}>
+  <header class="marca">
+    <div class="wrap marca__barra">
+      <Image src={logoJg} alt={tienda.nombre} height={48} densities={[1, 2]} loading="eager" class="marca__logo" />
       {
-        portadaRevista && (
-          <a class="portada__revista" href="#revista" aria-label="Abrir la revista en la portada">
-            <img
-              src={`/catalogo/p/${portadaRevista.clave}-${ANCHO_PAGINA}.webp`}
-              width={ANCHO_PAGINA}
-              height={Math.round((ANCHO_PAGINA * lienzo.alto) / lienzo.ancho)}
-              alt=""
-              loading="eager"
-              decoding="async"
-            />
-          </a>
+        evento.selloAutorizado && (
+          <Image src={logoEvento} alt={`Participante del ${participacion}`} height={48} densities={[1, 2]} class="marca__evento" />
         )
       }
     </div>
   </header>
 
-  <main id="catalogo">
+  <section class="portada" aria-labelledby="portada-titulo">
+    <div class="wrap portada__rejilla">
+      <div class="portada__texto">
+        <p class="portada__antetitulo">{revista.titulo}</p>
+        <h1 id="portada-titulo">
+          {tienda.nombre} participa en el <span class="portada__evento">{participacion}</span>
+        </h1>
+        <p class="portada__entrada">
+          {promociones.length > 0 && paginas.length > 0 && 'Conoce nuestras promociones, hojea la revista y pide por WhatsApp.'}
+          {promociones.length > 0 && paginas.length === 0 && 'Conoce nuestras promociones y pídelas por WhatsApp.'}
+          {promociones.length === 0 && paginas.length > 0 && 'Hojea nuestra revista de productos y pide por WhatsApp.'}
+          {promociones.length === 0 && paginas.length === 0 && 'Escríbenos por WhatsApp para pedir o consultar precios.'}
+        </p>
+        <ul class="portada__datos">
+          <li><Icono nombre="ubicacion" />{tienda.ciudad}</li>
+          {
+            evento.fechas && (
+              <li>
+                <Icono nombre="calendario" />
+                {evento.nombre}: {periodo(evento.fechas.inicio, evento.fechas.fin)}
+              </li>
+            )
+          }
+        </ul>
+        <div class="portada__acciones">
+          {
+            promociones.length > 0 && (
+              <a class="boton boton--promo" href="#promociones">
+                Ver promociones
+              </a>
+            )
+          }
+          {
+            paginas.length > 0 && (
+              <a class:list={['boton', promociones.length > 0 ? 'boton--contorno' : 'boton--promo']} href="#revista">
+                <Icono nombre="revista" />
+                Hojear revista
+              </a>
+            )
+          }
+          <a class="boton boton--contorno" href={whatsapp} target="_blank" rel="noopener noreferrer">
+            <Icono nombre="whatsapp" />
+            <span><span class="sr-only">WhatsApp </span>{telefono}</span>
+          </a>
+        </div>
+      </div>
+      <Image
+        src={mascota}
+        alt={`Mascota de ${tienda.nombre}`}
+        widths={[264, 400, 720]}
+        quality={75}
+        sizes="(min-width: 1200px) 360px, (min-width: 640px) 30vw, 132px"
+        loading="eager"
+        fetchpriority="high"
+        class="portada__mascota"
+      />
+    </div>
+  </section>
+
+  <main id="contenido">
     {
-      paginas.length === 0 ? (
-        <section class="wrap vacio" aria-labelledby="vacio-titulo">
-          <h2 id="vacio-titulo">{revista.titulo}</h2>
-          <div class="vacio__caja" role="status">
+      campanas.map((c) => (
+        <section id={c.ancla} class="promos" aria-labelledby={`${c.ancla}-titulo`} data-carrusel>
+          <div class="wrap promos__cabecera">
+            <h2 id={`${c.ancla}-titulo`}>Promociones {c.campana}</h2>
+            <p class="promos__vigencia">
+              <Icono nombre="calendario" />
+              Válidas {c.vigencia}
+            </p>
+            {c.verticales.length > 0 && (
+              <div class="promos__controles" data-carrusel-controles hidden>
+                <button type="button" class="promos__flecha" data-carrusel-ant aria-label="Promociones anteriores">
+                  <Icono nombre="anterior" />
+                </button>
+                <button type="button" class="promos__flecha" data-carrusel-sig aria-label="Más promociones">
+                  <Icono nombre="siguiente" />
+                </button>
+              </div>
+            )}
+          </div>
+          {c.verticales.length > 0 && (
+            <div class="promos__carrusel">
+              <ul class="promos__lista" data-carrusel-lista tabindex="0" aria-label={`Promociones ${c.campana}: desliza para ver más`}>
+                {c.verticales.map((p) => (
+                  <li class="promo">
+                    <img
+                      src={p.src[anchoMenor(p)]}
+                      srcset={srcset(p)}
+                      sizes="(min-width: 752px) 200px, 42vw"
+                      width={anchoMenor(p)}
+                      height={altoDe(p, anchoMenor(p))}
+                      alt={p.titulo}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <a class="boton boton--whatsapp" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Preguntar por WhatsApp: ${p.titulo}`}>
+                      <Icono nombre="whatsapp" />
+                      Preguntar
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {c.horizontales.map((p) => (
+            <div class="wrap promo promo--horizontal">
+              <img
+                src={p.src[anchoMenor(p)]}
+                srcset={srcset(p)}
+                sizes="(min-width: 992px) 960px, calc(100vw - 2rem)"
+                width={anchoMenor(p)}
+                height={altoDe(p, anchoMenor(p))}
+                alt={p.titulo}
+                loading="lazy"
+                decoding="async"
+              />
+              <a class="boton boton--whatsapp" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Preguntar por WhatsApp: ${p.titulo}`}>
+                <Icono nombre="whatsapp" />
+                Preguntar por WhatsApp
+              </a>
+            </div>
+          ))}
+        </section>
+      ))
+    }
+
+    {
+      paginas.length > 0 ? (
+        <Visor manifiesto={manifiesto} titulo={revista.titulo} />
+      ) : (
+        <section class="wrap espera" aria-labelledby="espera-titulo">
+          <div class="espera__caja" role="status">
             <Icono nombre="revista" />
-            <p class="vacio__titulo">El catálogo se publicará pronto</p>
-            <p>Aquí podrás hojear las ofertas de los comercios participantes y escribirles por WhatsApp.</p>
+            <h2 id="espera-titulo">Revista de productos</h2>
+            <p>Estamos actualizando la revista con los precios del {participacion}. Mientras tanto, pregúntanos por WhatsApp.</p>
+            <a class="boton boton--primario" href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <Icono nombre="whatsapp" />
+              Escribir al {telefono}
+            </a>
           </div>
         </section>
-      ) : (
-        <Visor manifiesto={manifiesto} titulo={revista.titulo} />
       )
     }
   </main>
 
   <footer class="pie">
     <div class="wrap pie__contenido">
-      <p>Precios y existencias sujetos a cambio; confirma con cada comercio.</p>
-      <p>{titulo} · Sabinas, Coahuila</p>
+      <div class="pie__marca">
+        <Image src={logoJg} alt={tienda.nombre} height={36} densities={[1, 2]} class="pie__logo" />
+        {tienda.lema && <p>{tienda.lema}</p>}
+        <p>{tienda.ciudad}</p>
+      </div>
+      <ul class="pie__enlaces">
+        <li>
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" />WhatsApp {telefono}</a>
+        </li>
+        {
+          tienda.redes.map((r) => (
+            <li>
+              <a href={r.url} target="_blank" rel="noopener noreferrer">
+                {r.nombre}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="pie__aviso">Precios y existencias sujetos a cambio. Cada promoción es válida solo en las fechas indicadas.</p>
     </div>
   </footer>
 </Base>
 
+<script>
+  import { iniciarCarruseles } from '../scripts/carrusel.ts';
+  iniciarCarruseles();
+</script>
+
 <style>
+  /* ── Barra de marca ── */
+  .marca {
+    background: var(--color-primary-deep);
+    color: var(--color-white);
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  .marca__barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding-block: var(--space-4);
+  }
+
+  .marca__logo {
+    width: auto;
+    height: clamp(36px, 30px + 1.5vw, 48px);
+  }
+
+  .marca__evento {
+    width: auto;
+    height: 48px;
+  }
+
+  /* ── Portada ── */
   .portada {
     border-bottom: var(--brand-rule);
     background: var(--color-primary-deep);
     color: var(--color-white);
-    padding-block: var(--space-6) var(--space-8);
+    overflow: hidden;
   }
 
   .portada__rejilla {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-4) var(--space-8);
-  }
-
-  .portada__logo {
-    width: clamp(76px, 20vw, 200px);
-    height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
   }
 
   .portada__texto {
     display: grid;
     gap: var(--space-4);
+    padding-bottom: var(--space-8);
+  }
+
+  .portada__antetitulo {
+    margin: 0;
+    color: var(--color-accent);
+    font: 700 var(--text-md) / 1 var(--font-display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .portada h1 {
+    max-width: 22ch;
     margin: 0;
-    font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem);
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+    font-size: var(--h1);
     text-wrap: balance;
   }
 
-  /* Edición como sello: blanco sobre rojo fuerte (7.28:1) */
-  .portada__edicion {
-    display: inline-block;
-    padding: 0.02em 0.28em;
-    border-radius: 0.18em;
-    background: var(--color-accent-strong);
-    font-variant-numeric: tabular-nums;
+  .portada__evento {
+    color: var(--color-accent);
   }
 
   .portada__entrada {
-    max-width: 46ch;
+    max-width: 44ch;
     margin: 0;
-    color: rgb(255 255 255 / 0.9);
+    color: var(--color-ink-on-dark-2);
   }
 
   .portada__datos {
@@ -187,8 +321,7 @@ const portadaRevista = paginas[0] && paginas[0].propietario === null ? paginas[0
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: var(--text-sm);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .portada__datos li {
@@ -201,13 +334,34 @@ const portadaRevista = paginas[0] && paginas[0].propietario === null ? paginas[0
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-top: var(--space-2);
   }
 
-  /* Celular: logo y título en una fila; entrada, datos y acciones a todo el ancho debajo */
+  .portada__mascota {
+    align-self: end;
+    width: clamp(132px, 30vw, 360px);
+    height: auto;
+  }
+
+  /* Celular: la mascota acompaña al título; entrada, datos y acciones a todo el ancho */
   @media (max-width: 639.98px) {
+    .portada__rejilla {
+      grid-template-columns: minmax(0, 1fr) 132px;
+      align-items: start;
+    }
+
     .portada__texto {
       display: contents;
+    }
+
+    .portada__antetitulo,
+    .portada h1 {
+      grid-column: 1;
+    }
+
+    .portada__mascota {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      width: 132px;
     }
 
     .portada__entrada,
@@ -217,7 +371,7 @@ const portadaRevista = paginas[0] && paginas[0].propietario === null ? paginas[0
     }
 
     .portada__acciones {
-      margin-top: 0;
+      padding-bottom: var(--space-6);
     }
 
     .portada__acciones .boton {
@@ -226,94 +380,222 @@ const portadaRevista = paginas[0] && paginas[0].propietario === null ? paginas[0
   }
 
   @media (min-width: 640px) {
-    .portada {
-      padding-block: var(--space-12);
+    .portada__rejilla {
+      padding-top: var(--space-12);
+    }
+
+    .portada__texto {
+      padding-bottom: var(--space-12);
     }
   }
 
-  .portada__revista {
+  /* ── Promociones ── */
+  .promos {
+    padding-block: var(--space-8) var(--space-4);
+    scroll-margin-top: var(--space-4);
+  }
+
+  .promos__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+    margin-bottom: var(--space-2);
+  }
+
+  .promos h2 {
+    margin: 0;
+    color: var(--color-primary-deep);
+    font-size: var(--h2);
+  }
+
+  .promos__vigencia {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-1) var(--space-3);
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+  }
+
+  /* Desplazamiento nativo con imán; sin carrusel automático (DESIGN.md) */
+  .promos__lista {
+    --margen: max(var(--space-4), calc((100vw - 1200px) / 2));
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(42vw, 200px); /* celular: dos banners y el borde del tercero; el botón queda a la vista */
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-3) var(--margen) var(--space-4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margen);
+    list-style: none;
+  }
+
+  .promos__lista:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .promo {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    scroll-snap-align: start;
+  }
+
+  .promo img {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-1);
+  }
+
+  /* El banner 3:1 no domina la página: hasta 960 px de ancho */
+  .promo--horizontal {
+    width: min(100% - 2 * var(--space-4), 960px);
+    margin-top: var(--space-4);
+  }
+
+  .boton--whatsapp {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .boton--whatsapp:hover {
+    background: var(--color-primary-strong);
+  }
+
+  .promos__controles {
+    display: flex;
+    gap: var(--space-2);
+    margin-left: auto;
+  }
+
+  /* En celular se desliza con el dedo: las flechas solo en pantallas de escritorio */
+  .promos__controles[hidden] {
     display: none;
   }
 
-  @media (min-width: 1024px) {
-    .portada__rejilla--revista {
-      grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.85fr);
-    }
-
-    .portada__revista {
-      display: block;
-      border-radius: 6px;
-      box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
-      overflow: hidden;
-      transition: transform var(--dur-base) ease-out;
-    }
-
-    .portada__revista:hover {
-      transform: translateY(-4px);
-    }
-
-    .portada__revista img {
-      display: block;
-      width: 100%;
+  @media (max-width: 751.98px) {
+    .promos__controles {
+      display: none;
     }
   }
 
-  .vacio {
-    padding-block: var(--space-12) var(--space-16);
+  .promos__flecha {
+    display: grid;
+    place-items: center;
+    width: var(--touch-comodo);
+    height: var(--touch-comodo);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--color-primary-deep);
+    cursor: pointer;
   }
 
-  .vacio h2 {
-    margin: 0 0 var(--space-4);
-    font-size: var(--h2);
-    color: var(--color-primary);
+  .promos__flecha:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
   }
 
-  .vacio__caja {
+  .promos__flecha:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* ── Revista en espera ── */
+  .espera {
+    padding-block: var(--space-6) var(--space-12);
+  }
+
+  .espera__caja {
     display: grid;
     justify-items: center;
-    gap: var(--space-2);
-    padding: var(--space-12) var(--space-6);
+    gap: var(--space-3);
+    padding: var(--space-8) var(--space-6);
     border: 1px solid var(--color-primary-soft);
     border-radius: var(--radius-box);
     background: var(--color-white);
     text-align: center;
   }
 
-  .vacio__caja :global(svg) {
+  .espera__caja > :global(svg) {
     width: 2.5rem;
     height: 2.5rem;
-    color: var(--color-accent);
-  }
-
-  .vacio__titulo {
-    margin: 0;
-    font-size: var(--h2);
-    font-weight: 800;
     color: var(--color-primary);
   }
 
-  .vacio__caja p:last-child {
-    max-width: 44ch;
+  .espera h2 {
+    margin: 0;
+    color: var(--color-primary-deep);
+    font-size: var(--h2);
+  }
+
+  .espera p {
+    max-width: 46ch;
     margin: 0;
     color: var(--color-ink-2);
   }
 
+  /* ── Pie ── */
   .pie {
     border-top: var(--brand-rule);
     background: var(--color-primary-deep);
-    color: rgb(255 255 255 / 0.9);
-    padding-block: var(--space-6);
+    color: var(--color-ink-on-dark-2);
+    padding-block: var(--space-8);
     font-size: var(--text-sm);
   }
 
   .pie__contenido {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-2) var(--space-6);
+    display: grid;
+    gap: var(--space-6);
   }
 
-  .pie p {
+  @media (min-width: 752px) {
+    .pie__contenido {
+      grid-template-columns: 1fr auto;
+      align-items: start;
+    }
+  }
+
+  .pie__marca p,
+  .pie__aviso {
+    margin: var(--space-1) 0 0;
+  }
+
+  .pie__logo {
+    width: auto;
+    height: 36px;
+    margin-bottom: var(--space-2);
+  }
+
+  .pie__enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
     margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pie__enlaces a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--touch-min);
+    color: var(--color-white);
+    font-weight: 600;
+  }
+
+  .pie__aviso {
+    grid-column: 1 / -1;
+    padding-top: var(--space-4);
+    border-top: 1px solid rgb(255 255 255 / 0.16);
   }
 </style>

@@ -42,7 +42,7 @@ const zona = z
     precio: z.number().positive().optional(),
     precioAntes: z.number().positive().optional(),
     descuento: z.int().min(1).max(100).optional(),
-    /** https://… o "whatsapp:<mensaje>". Sin enlace: WhatsApp del comercio con mensaje prellenado. */
+    /** https://… o "whatsapp:<mensaje>". Sin enlace: WhatsApp de la tienda con mensaje prellenado. */
     enlace: z
       .string()
       .refine((e) => e.startsWith('https://') || e.startsWith('whatsapp:'), { message: 'El enlace debe empezar con https:// o whatsapp:' })
@@ -54,10 +54,6 @@ const zona = z
     path: ['precioAntes'],
   });
 
-const propietario = z.discriminatedUnion('tipo', [
-  z.object({ tipo: z.literal('comercio'), nombre: z.string().trim().min(1), whatsapp: whatsapp.optional() }),
-  z.object({ tipo: z.literal('evento') }), // páginas del organizador
-]);
 
 const fuente = z.discriminatedUnion('tipo', [
   z.object({
@@ -75,7 +71,8 @@ const fuente = z.discriminatedUnion('tipo', [
 const seccion = z
   .object({
     id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'id en minúsculas-con-guiones'),
-    propietario,
+    /** Categoría de la revista (Tinacos, Calentadores…): acceso rápido y agrupación. */
+    categoria: z.string().trim().min(1),
     fuente,
     /** PDF original que se ofrece para descarga mientras se ve esta sección. */
     pdfDescargable: archivoPdf.optional(),
@@ -86,9 +83,6 @@ const seccion = z
     s.zonas.forEach((zn, i) => {
       if ((zn.precio !== undefined || zn.precioAntes !== undefined) && !s.vigencia.confirmada)
         ctx.addIssue({ code: 'custom', path: ['zonas', i, 'precio'], message: 'Solo se publican precios con vigencia confirmada' });
-      const sinWhatsapp = s.propietario.tipo !== 'comercio' || !s.propietario.whatsapp;
-      if (!zn.enlace && sinWhatsapp)
-        ctx.addIssue({ code: 'custom', path: ['zonas', i, 'enlace'], message: 'Zona sin enlace: el propietario necesita WhatsApp confirmado' });
     });
     // Páginas conocidas sin leer el PDF: imágenes = una por archivo; PDF con rango = tamaño del rango.
     const total =
@@ -99,18 +93,43 @@ const seccion = z
       });
   });
 
+/** Promoción destacada (banner) con su propia vigencia: fuera de ella no se publica. */
+const promocion = z.object({
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'id en minúsculas-con-guiones'),
+  /** Campaña de la tienda (p. ej. "Mega Fin"); no son las fechas del evento. */
+  campana: z.string().trim().min(1),
+  /** Texto del banner, tal cual: se usa como texto alternativo y en el mensaje de WhatsApp. */
+  titulo: z.string().trim().min(1),
+  archivo: archivoImagen,
+  vigencia,
+});
+
 export const catalogoSchema = z
   .object({
+    sitio: z.object({
+      titulo: z.string().trim().min(1),
+      descripcion: z.string().trim().min(1).max(200),
+    }),
+    /** La única marca del sitio: todas las páginas, zonas y promociones son suyas. */
+    tienda: z.object({
+      nombre: z.string().trim().min(1),
+      ciudad: z.string().trim().min(1),
+      lema: z.string().trim().min(1).optional(),
+      whatsapp,
+      /** Perfiles oficiales de la tienda (https). */
+      redes: z.array(z.object({ nombre: z.string().trim().min(1), url: z.url({ protocol: /^https$/ }) })).default([]),
+    }),
+    /** Contexto comercial: el evento en el que participa la tienda. */
     evento: z.object({
       nombre: z.string().trim().min(1),
       edicion: z.string().trim().min(1),
-      /** Opcional mientras el organizador no confirme las fechas: la portada muestra "Fechas por confirmar". */
+      /** Fechas oficiales del evento; opcionales mientras no se confirmen (no son la vigencia de una campaña). */
       fechas: z
         .object({ inicio: fecha, fin: fecha })
         .refine((f) => f.fin >= f.inicio, { message: 'El evento termina antes de iniciar', path: ['fin'] })
         .optional(),
-      organizador: z.string().trim().min(1).optional(),
-      descripcion: z.string().trim().min(1).max(200),
+      /** Uso del logo del evento como sello secundario: solo con autorización confirmada. */
+      selloAutorizado: z.boolean(),
     }),
     revista: z.object({
       titulo: z.string().trim().min(1),
@@ -121,18 +140,22 @@ export const catalogoSchema = z
       pdfCompleto: archivoPdf.optional(),
     }),
     secciones: z.array(seccion),
+    promociones: z.array(promocion).default([]),
   })
   .superRefine((c, ctx) => {
-    const ids = new Set<string>();
-    c.secciones.forEach((s, i) => {
-      if (ids.has(s.id)) ctx.addIssue({ code: 'custom', path: ['secciones', i, 'id'], message: `id repetido: ${s.id}` });
-      ids.add(s.id);
-    });
+    for (const lista of ['secciones', 'promociones'] as const) {
+      const ids = new Set<string>();
+      c[lista].forEach((s, i) => {
+        if (ids.has(s.id)) ctx.addIssue({ code: 'custom', path: [lista, i, 'id'], message: `id repetido: ${s.id}` });
+        ids.add(s.id);
+      });
+    }
   });
 
 export type Catalogo = z.infer<typeof catalogoSchema>;
 export type Seccion = Catalogo['secciones'][number];
 export type Zona = Seccion['zonas'][number];
+export type Promocion = Catalogo['promociones'][number];
 
 /** Valida y devuelve el catálogo; el mensaje de error lista cada problema con su ruta. */
 export function validarCatalogo(datos: unknown): Catalogo {

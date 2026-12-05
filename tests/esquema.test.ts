@@ -3,14 +3,26 @@ import { readFileSync } from 'node:fs';
 import { catalogoSchema, validarCatalogo } from '../src/lib/esquema.ts';
 
 const base = () => ({
-  evento: { nombre: 'El Banquetazo Comercial', edicion: '2026', descripcion: 'Catálogo de prueba.' },
+  sitio: { titulo: 'Tienda — Especial', descripcion: 'Prueba.' },
+  tienda: { nombre: 'Tienda de prueba', ciudad: 'Sabinas, Coahuila', whatsapp: '528611234567' },
+  evento: { nombre: 'Banquetazo Comercial', edicion: '2026', selloAutorizado: false },
   revista: { titulo: 'Catálogo', lienzo: { ancho: 1296, alto: 864 }, fondo: '#FFFFFF' },
   secciones: [] as unknown[],
+  promociones: [] as unknown[],
+});
+
+const promo = (extra: Record<string, unknown> = {}) => ({
+  id: 'promo-1',
+  campana: 'Mega Fin',
+  titulo: 'Hasta 30% OFF',
+  archivo: 'megafin/1.png',
+  vigencia: { inicio: '2026-12-04', fin: '2026-12-07', confirmada: true },
+  ...extra,
 });
 
 const seccion = (extra: Record<string, unknown> = {}) => ({
-  id: 'comercio-prueba',
-  propietario: { tipo: 'comercio', nombre: 'Comercio de prueba', whatsapp: '528611234567' },
+  id: 'tinacos',
+  categoria: 'Tinacos y cisternas',
   fuente: { tipo: 'imagenes', archivos: ['comercio-prueba/p1.png', 'comercio-prueba/p2.png'] },
   vigencia: { inicio: '2026-12-01', fin: '2026-12-31', confirmada: true },
   zonas: [{ pagina: 1, x: 10, y: 10, ancho: 30, alto: 30, tipo: 'producto', titulo: 'Producto', precio: 100, precioAntes: 120 }],
@@ -36,9 +48,18 @@ describe('esquema del catálogo', () => {
     expect(e.join()).toMatch(/vigencia confirmada/);
   });
 
-  it('rechaza una zona sin enlace cuando el comercio no tiene WhatsApp', () => {
-    const e = errores({ ...base(), secciones: [seccion({ propietario: { tipo: 'comercio', nombre: 'Sin WhatsApp' } })] });
-    expect(e.join()).toMatch(/WhatsApp confirmado/);
+  it('exige categoría en cada sección', () => {
+    expect(errores({ ...base(), secciones: [seccion({ categoria: ' ' })] }).join()).toMatch(/categoria/);
+  });
+
+  it('valida promociones: imagen, ids únicos, vigencia y redes https', () => {
+    expect(errores({ ...base(), promociones: [promo()] })).toEqual([]);
+    expect(errores({ ...base(), promociones: [promo({ archivo: 'megafin/1.pdf' })] }).join()).toMatch(/Extensión/);
+    expect(errores({ ...base(), promociones: [promo(), promo()] }).join()).toMatch(/id repetido/);
+    expect(errores({ ...base(), promociones: [promo({ vigencia: { inicio: '2026-12-07', fin: '2026-12-04', confirmada: true } })] }).join()).toMatch(/termina antes/);
+    const conRed = (url: string) => errores({ ...base(), tienda: { ...base().tienda, redes: [{ nombre: 'Facebook', url }] } });
+    expect(conRed('https://www.facebook.com/x')).toEqual([]);
+    expect(conRed('javascript:alert(1)').length).toBeGreaterThan(0);
   });
 
   it('rechaza zonas en páginas que la sección no tiene', () => {
@@ -59,7 +80,7 @@ describe('esquema del catálogo', () => {
   });
 
   it('rechaza WhatsApp mal formado, ids repetidos y vigencias invertidas', () => {
-    expect(errores({ ...base(), secciones: [seccion({ propietario: { tipo: 'comercio', nombre: 'X', whatsapp: '+52 861 123 4567' } })] }).join()).toMatch(/52 seguido/);
+    expect(errores({ ...base(), tienda: { ...base().tienda, whatsapp: '+52 861 123 4567' } }).join()).toMatch(/52 seguido/);
     expect(errores({ ...base(), secciones: [seccion(), seccion()] }).join()).toMatch(/id repetido/);
     expect(errores({ ...base(), secciones: [seccion({ vigencia: { inicio: '2026-12-31', fin: '2026-12-01', confirmada: true } })] }).join()).toMatch(/termina antes/);
   });
