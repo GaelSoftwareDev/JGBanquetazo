@@ -63,7 +63,7 @@ Impeccable doctor, inspección de contenido (sin contenido confirmado: candidato
 |---|---|---|
 | JG-0 | Auditoría y propuesta (`PROPUESTA_JG_ESPECIAL.md`) | ✅ aprobada (commit `d31c7fd`) |
 | JG-1 | Identidad JG, portada, promociones Mega Fin con vigencia y caducidad, categorías en el visor, revista en espera, OG, documentación y capturas | ✅ entregada, **en revisión** (`VALIDACION_JG_1.md`) |
-| JG-2 | Integrar el PDF actualizado de JG: secciones por categoría en el orden del PDF, zonas y precios con vigencia confirmada | ⏸ espera el PDF |
+| JG-2 | Extractor del tabloide (`npm run extraer`), 17 secciones y 141 zonas del PDF de noviembre (vencidas, no se publican), SKU y destacados en el visor. Ver `VALIDACION_JG_2.md` | ✅ en revisión; falta el PDF vigente |
 | JG-3 | Cuentas de GitHub y Vercel de JG, dominio, Deploy Hook, prueba en Android real y lanzamiento | ⏸ espera aprobación y cuentas |
 
 Las Fases 5–7 de abajo corresponden al plan CANACO y quedan sustituidas por JG-2 y JG-3.

@@ -81,6 +81,21 @@ describe('pipeline del catálogo', () => {
     await expect(generar({ raiz, hoy: HOY })).rejects.toThrow(/Faltan archivos[\s\S]*a\/p1\.png/);
   });
 
+  it('no exige los archivos de lo vencido (el PDF vencido puede quedar fuera del repositorio)', async () => {
+    await proyecto([seccion('vencida', { inicio: '2026-11-13', fin: '2026-11-17', confirmada: true })], {}, { pdfCompleto: 'jg/revista.pdf' });
+    const m = await generar({ raiz, hoy: HOY });
+    expect(m.paginas).toEqual([]);
+    expect(m.omitidas).toEqual([{ seccion: 'vencida', motivo: 'fuera de vigencia (2026-11-13 a 2026-11-17)' }]);
+  });
+
+  it('SKU y destacado pasan al manifiesto; el SKU va en el mensaje de WhatsApp', async () => {
+    const zona = { pagina: 1, x: 0, y: 0, ancho: 10, alto: 10, tipo: 'producto', titulo: 'TINACO 600L', sku: '224823', destacado: true };
+    await proyecto([seccion('a', VIGENTE, { zonas: [zona] })], { 'a/p1.png': await roja(1296, 864) });
+    const [z] = (await generar({ raiz, hoy: HOY })).zonas;
+    expect(z).toMatchObject({ sku: '224823', destacado: true });
+    expect(decodeURIComponent(z!.href)).toContain('Hola, vi "TINACO 600L" (SKU 224823) en la revista Especial 2026 (pág. 1)');
+  });
+
   it('un catálogo inválido detiene el build', async () => {
     await proyecto([{ id: 'MAL ID' }]);
     await expect(generar({ raiz, hoy: HOY })).rejects.toThrow(/no es válido/);

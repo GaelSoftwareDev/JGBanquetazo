@@ -91,7 +91,7 @@ Todo vive en la única ruta `/`.
 | Visor | page-flip sobre marino. Contiene: indicador "Página n de N · Categoría"; herramientas Ampliar, Compartir, PDF y Pantalla completa; flechas blancas; miniaturas en tira. Celular: flechas e indicador debajo del libro y barra táctil de 56 px |
 | Zona tocable | Pin azul "Pedir", o pin **amarillo con el precio en marino**, con ícono de WhatsApp |
 | Lupa | `<dialog>` marino, de 100 a 400 % con el nivel visible y Cerrar en amarillo |
-| "En esta revista" | Agrupada por categoría con su rango de páginas. Precio en marino condensado, solo si está confirmado |
+| "En esta revista" | Grupo "Destacados" primero (8 de mayor descuento), luego por categoría con su rango de páginas. SKU en texto secundario. Precio en marino condensado, solo si está confirmado |
 | Pie | Marino con filete amarillo. Contiene logo, lema, ciudad, enlaces a WhatsApp, Facebook e Instagram, y la leyenda de precios y vigencia |
 | Estados | Revista en espera; carga (hoja tenue con indicador); error de imagen con `role=alert` y Reintentar; 404 con H1 y regreso a la página principal |
 
@@ -111,5 +111,5 @@ Todo vive en la única ruta `/`.
 
 ## 8. Pendientes de diseño
 
-1. Revisar las categorías del PDF nuevo cuando llegue.
+1. Revisar las categorías del PDF nuevo cuando llegue (el extractor las propone por palabras clave).
 2. Activar el sello del Banquetazo si se autoriza, y revisar el encabezado con él.

@@ -17,7 +17,8 @@
     "check": "astro check",
     "test": "vitest run",
     "qa:escenarios": "node scripts/qa/escenarios.ts",
-    "og": "node scripts/og.ts"
+    "og": "node scripts/og.ts",
+    "extraer": "node scripts/extraer-tabloide.ts"
   },
   "dependencies": {
     "astro": "7.4.14",

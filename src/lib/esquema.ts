@@ -39,6 +39,10 @@ const zona = z
     alto: porcentaje.positive(),
     tipo: z.enum(['producto', 'promocion']),
     titulo: z.string().trim().min(1),
+    /** Clave del producto en la tienda; va en el mensaje de WhatsApp para identificarlo. */
+    sku: z.string().regex(/^\d{3,8}$/, 'El SKU son de 3 a 8 dígitos').optional(),
+    /** Aparece primero en "En esta revista". */
+    destacado: z.boolean().optional(),
     precio: z.number().positive().optional(),
     precioAntes: z.number().positive().optional(),
     descuento: z.int().min(1).max(100).optional(),

@@ -45,8 +45,12 @@ const categorias = [...new Set(secciones.map((s) => s.categoria))].map((categori
     pdfs: propias.flatMap((s) => (s.pdf ? [s.pdf] : [])),
   };
 });
-// "En esta revista" (DESIGN.md §6): solo categorías con productos o PDF propio
-const grupos = categorias.filter((g) => g.zonas.length > 0 || g.pdfs.length > 0);
+// "En esta revista" (DESIGN.md §6): destacados primero, luego las categorías con productos o PDF propio
+const destacados = zonas.filter((z) => z.destacado);
+const grupos = [
+  ...(destacados.length ? [{ categoria: 'Destacados', id: 'destacados', rangos: 'Mayor descuento de la revista', zonas: destacados, pdfs: [] }] : []),
+  ...categorias.filter((g) => g.zonas.length > 0 || g.pdfs.length > 0),
+];
 ---
 
 {
@@ -183,6 +187,7 @@ const grupos = categorias.filter((g) => g.zonas.length > 0 || g.pdfs.length > 0)
                 <li class="producto">
                   <a class="producto__enlace" href={z.href} {...externo(z)}>
                     <span class="producto__titulo">{z.titulo}</span>
+                    {z.sku && <span class="producto__sku">SKU {z.sku}</span>}
                     {z.precio !== undefined && (
                       <span class="producto__precio">
                         {pesos.format(z.precio)}
@@ -962,6 +967,12 @@ const grupos = categorias.filter((g) => g.zonas.length > 0 || g.pdfs.length > 0)
   .producto__titulo {
     font-weight: 700;
     line-height: 1.3;
+  }
+
+  .producto__sku {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
   }
 
   .producto__precio {

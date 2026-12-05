@@ -14,11 +14,11 @@ export function telefonoLegible(numero: string): string {
  * Destino de una zona: su enlace propio (https:// o whatsapp:<mensaje>) o, si no tiene,
  * el WhatsApp de la tienda con un mensaje que nombra el producto y dónde lo vio.
  */
-export function destinoZona(zona: { titulo: string; enlace?: string | undefined }, whatsapp: string, dondeLoVio: string): string {
+export function destinoZona(zona: { titulo: string; sku?: string | undefined; enlace?: string | undefined }, whatsapp: string, dondeLoVio: string): string {
   if (zona.enlace?.startsWith('https://')) return zona.enlace;
   const texto = zona.enlace?.startsWith('whatsapp:')
     ? zona.enlace.slice('whatsapp:'.length)
-    : `Hola, vi "${zona.titulo}" en ${dondeLoVio} y me interesa.`;
+    : `Hola, vi "${zona.titulo}"${zona.sku ? ` (SKU ${zona.sku})` : ''} en ${dondeLoVio} y me interesa.`;
   return enlaceWhatsApp(whatsapp, texto);
 }
 

@@ -67,6 +67,12 @@ describe('esquema del catálogo', () => {
     expect(errores({ ...base(), secciones: [seccion({ zonas })] }).join()).toMatch(/solo tiene 2 página/);
   });
 
+  it('el SKU son solo dígitos', () => {
+    const zona = (sku: string) => ({ pagina: 1, x: 0, y: 0, ancho: 10, alto: 10, tipo: 'producto', titulo: 'Tinaco', sku });
+    expect(errores({ ...base(), secciones: [seccion({ zonas: [zona('224823'), zona('006399')] })] })).toEqual([]);
+    expect(errores({ ...base(), secciones: [seccion({ zonas: [zona('SKU:12')] })] }).join()).toMatch(/SKU son de 3 a 8 dígitos/);
+  });
+
   it('rechaza zonas que se salen de la página', () => {
     const zonas = [{ pagina: 1, x: 80, y: 0, ancho: 30, alto: 10, tipo: 'producto', titulo: 'Fuera' }];
     expect(errores({ ...base(), secciones: [seccion({ zonas })] }).join()).toMatch(/se sale de la página/);

@@ -37,15 +37,31 @@ El esquema está en `src/lib/esquema.ts`. Un dato inválido detiene el build con
 
 - Una sección o promoción sin `vigencia.confirmada`, o fuera de sus fechas (hora de Sabinas), **no se publica** y sus archivos se borran de `public/`. El cron diario (`actualizar-vigencias.yml`) reconstruye el sitio para que Mega Fin desaparezca solo el 8 de diciembre.
 - **No hay precios sin vigencia confirmada.** El esquema rechaza `precio` en zonas de secciones sin confirmar.
-- Las zonas se miden en % de la página original. Sin `enlace` abren WhatsApp con: *Hola, vi "producto" en la revista Especial Banquetazo 2026 (pág. n) y me interesa.*
+- Las zonas se miden en % de la página original. Sin `enlace` abren WhatsApp con: *Hola, vi "producto" (SKU n) en la revista Especial Banquetazo 2026 (pág. n) y me interesa.*
 - Los originales van en `content/fuentes/` y nunca se modifican. Mega Fin usa un banner de cada par idéntico (`1, 3, …, 27`) y el horizontal `60`.
+
+### Revista: el tabloide de JG
+
+`content/catalogo.json` ya trae las 17 secciones del tabloide `Recursos/tabloides.pdf` (48 páginas, 141 productos), con su vigencia impresa del 13 al 17 de noviembre de 2026: **vencidas, no se publican**. El PDF (7.4 MB) no se versiona: para generarlas localmente, cópialo a `content/fuentes/jg/revista.pdf`. Fuera de su vigencia el build no lo exige.
+
+Vista previa local con una fecha simulada (bloqueada en Vercel y en CI):
+
+```bash
+BANQUETAZO_HOY=2026-11-15 npm run build   # muestra el tabloide de noviembre; nunca publicar este build
+```
 
 ### Cuando llegue el PDF actualizado de JG
 
-1. Copiar el PDF a `content/fuentes/jg/revista.pdf`.
-2. Agregar una sección por categoría, en el orden del PDF, con su rango de páginas y la vigencia confirmada. La tabla de categorías del tabloide anterior está en `scripts/qa/escenarios.ts` (`CATEGORIAS_JG`); hay que revisarla contra el PDF nuevo.
-3. Opcional: definir `revista.pdfCompleto` para ofrecer la descarga.
-4. Ejecutar `npm run build`.
+1. Copiar el PDF a `content/fuentes/jg/revista.pdf`, reemplazando el anterior.
+2. Extraer productos, SKU, precios, categorías y zonas con la vigencia que confirme JG:
+   ```bash
+   npm run extraer -- content/fuentes/jg/revista.pdf --vigencia AAAA-MM-DD:AAAA-MM-DD --informe docs/PRODUCTOS.md
+   ```
+   Sin `--escribir` solo informa. Revisar en el informe la columna "Revisar" contra las páginas (capas ocultas, combos, precios sin centavos). Lo que haya que arreglar va en un `correcciones.json` nuevo, ligado al SHA-256 del PDF (`--correcciones`); las del tabloide anterior no se aplican a otro PDF.
+3. Repetir con `--escribir` para reemplazar `secciones` en `content/catalogo.json`. Si la vigencia aún no está confirmada, `--sin-confirmar` (las zonas quedan sin precio).
+4. Versionar el PDF mientras esté vigente (el build de Vercel lo necesita): quitarlo de `.gitignore` o usar Git LFS.
+5. Opcional: `revista.pdfCompleto` para ofrecer la descarga.
+6. `npm run build`. El motor del visor no cambia.
 
 El visor, las miniaturas, la lupa, los accesos por categoría, `?p=n` y compartir se activan solos cuando hay páginas vigentes.
 

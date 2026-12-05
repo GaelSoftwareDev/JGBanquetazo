@@ -52,13 +52,13 @@ Seccion = {
   fuente: { tipo: 'pdf', archivo, paginas?: [desde, hasta] } | { tipo: 'imagenes', archivos: [...] },
   pdfDescargable?,
   vigencia: { inicio, fin, confirmada },
-  zonas: { pagina, x, y, ancho, alto, tipo: 'producto'|'promocion', titulo,
+  zonas: { pagina, x, y, ancho, alto, tipo: 'producto'|'promocion', titulo, sku?, destacado?,
            precio?, precioAntes?, descuento?, enlace?: 'https://…'|'whatsapp:…' }[]
 }
 Promocion = { id, campana, titulo, archivo, vigencia: { inicio, fin, confirmada } }
 ```
 
-Reglas que detienen el build: fechas invertidas; rutas de archivo fuera de `content/fuentes/` (`..`, absolutas, ``) o con extensión no permitida; WhatsApp que no sea 52 + 10 dígitos; redes que no sean https; ids repetidos entre secciones o entre promociones; zona fuera de la página o en una página que la sección no tiene; precio con vigencia sin confirmar; archivo referenciado inexistente (lo verifica el pipeline). Secciones y promociones vencidas o sin confirmar se omiten, se informa el motivo y sus archivos se borran de `public/`.
+Reglas que detienen el build: fechas invertidas; rutas de archivo fuera de `content/fuentes/` (`..`, absolutas, ``) o con extensión no permitida; WhatsApp que no sea 52 + 10 dígitos; redes que no sean https; ids repetidos entre secciones o entre promociones; zona fuera de la página o en una página que la sección no tiene; precio con vigencia sin confirmar; archivo referenciado inexistente de algo que se publica (lo verifica el pipeline; lo vencido no lo exige, así el PDF vencido puede quedar fuera de git). `BANQUETAZO_HOY` (vista previa con fecha simulada) detiene el build en Vercel y en CI. Secciones y promociones vencidas o sin confirmar se omiten, se informa el motivo y sus archivos se borran de `public/`.
 
 **Promociones:** el pipeline genera WebP de 360/720 px (verticales) o 800/1600 px (horizontales) en `public/catalogo/promo/`, sin ampliar nunca el original, y escribe en el manifiesto el enlace a WhatsApp ya armado (`mensajePromocion`).
 
@@ -90,6 +90,7 @@ banquetazo-2026/
 │     ├─ index.astro         # única ruta de contenido
 │     └─ 404.astro           # mínima, enlaza a /
 ├─ scripts/catalogo.ts       # valida + fuentes → páginas (prebuild/predev)
+├─ scripts/extraer-tabloide.ts # PDF de etiquetas "OFERTA" → secciones, zonas, SKU, precios e informe (npm run extraer)
 ├─ scripts/derivar-marca.ts  # uso puntual: logo recortado y favicons desde el original
 ├─ tests/                    # Vitest: esquema, vigencia, WhatsApp, pipeline
 ├─ docs/

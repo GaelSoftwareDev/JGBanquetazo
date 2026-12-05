@@ -49,6 +49,8 @@ export interface ZonaManifiesto {
   categoria: string;
   tipo: 'producto' | 'promocion';
   titulo: string;
+  sku?: string;
+  destacado?: boolean;
   precio?: number;
   precioAntes?: number;
   descuento?: number;
@@ -260,14 +262,21 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
   const catalogo = validarCatalogo(JSON.parse(await readFile(join(dirContenido, 'catalogo.json'), 'utf8')));
   const { lienzo, fondo } = catalogo.revista;
 
-  const faltantes = [];
-  for (const a of archivosReferenciados(catalogo)) if (!(await existe(join(dirFuentes, a)))) faltantes.push(a);
-  if (faltantes.length) throw new Error(`Faltan archivos en ${dirFuentes}:\n${faltantes.map((f) => `  - ${f}`).join('\n')}`);
-
   const omitidas = [...catalogo.secciones, ...catalogo.promociones]
     .filter((s) => !estaVigente(s.vigencia, hoy))
     .map((s) => ({ seccion: s.id, motivo: s.vigencia.confirmada ? `fuera de vigencia (${s.vigencia.inicio} a ${s.vigencia.fin})` : 'vigencia sin confirmar' }));
   const vigentes = catalogo.secciones.filter((s) => estaVigente(s.vigencia, hoy));
+
+  // Solo se exigen los archivos de lo que se publica: el material vencido puede quedar fuera del repositorio
+  const publicable = {
+    ...catalogo,
+    secciones: vigentes,
+    promociones: catalogo.promociones.filter((p) => estaVigente(p.vigencia, hoy)),
+    revista: vigentes.length ? catalogo.revista : { ...catalogo.revista, pdfCompleto: undefined },
+  };
+  const faltantes = [];
+  for (const a of archivosReferenciados(publicable)) if (!(await existe(join(dirFuentes, a)))) faltantes.push(a);
+  if (faltantes.length) throw new Error(`Faltan archivos en ${dirFuentes}:\n${faltantes.map((f) => `  - ${f}`).join('\n')}`);
 
   await mkdir(dirP, { recursive: true });
   const conservar = new Set<string>();
@@ -326,6 +335,8 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
               categoria,
               tipo: zn.tipo,
               titulo: zn.titulo,
+              ...(zn.sku !== undefined && { sku: zn.sku }),
+              ...(zn.destacado && { destacado: true }),
               ...(zn.precio !== undefined && { precio: zn.precio }),
               ...(zn.precioAntes !== undefined && { precioAntes: zn.precioAntes }),
               ...(zn.descuento !== undefined && { descuento: zn.descuento }),
@@ -422,8 +433,15 @@ if (import.meta.main) {
     if (process.env.VERCEL_ENV === 'production' && contenido !== 'content') {
       throw new Error(`BANQUETAZO_CONTENIDO=${contenido} no se permite en producción: el despliegue usa solo content/`);
     }
+    // Vista previa local con otra fecha (p. ej. dentro de la vigencia del tabloide de noviembre). Nunca en producción
+    const hoy = process.env.BANQUETAZO_HOY;
+    if (hoy !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(hoy)) throw new Error(`BANQUETAZO_HOY=${hoy} debe ser AAAA-MM-DD`);
+    // Ni en producción ni en previews de Vercel ni en CI: una vista previa pública mostraría precios vencidos
+    if (hoy !== undefined && (process.env.VERCEL || process.env.CI)) {
+      throw new Error('BANQUETAZO_HOY es solo para vista previa local: en Vercel y en CI se usa la fecha real de Sabinas');
+    }
     const t0 = performance.now();
-    const m = await generar({ contenido, log: (l) => console.log(l) });
+    const m = await generar({ contenido, ...(hoy && { hoy }), log: (l) => console.log(l) });
     for (const o of m.omitidas) console.warn(`catalogo: se omite "${o.seccion}": ${o.motivo}`);
     const kb = (k: keyof PaginaManifiesto['bytes']) => Math.round(m.paginas.reduce((t, p) => t + p.bytes[k], 0) / 1024);
     console.log(

@@ -43,8 +43,8 @@ Reglas transversales:
 | VI-5 | Lupa con niveles de 100 a 400 %, miniaturas, pantalla completa donde exista | P0 |
 | VI-6 | Enlace directo `/?p=n` y Compartir (Web Share, con copia del enlace como respaldo) | P1 |
 | VI-7 | Descarga del PDF completo si existe | P1 |
-| VI-8 | Zonas tocables: sin enlace propio abren WhatsApp con *Hola, vi "{producto}" en la revista {título} (pág. n) y me interesa.* | P0 |
-| VI-9 | Lista "En esta revista" por categoría: producto, precio solo si está confirmado, página y enlace | P0 |
+| VI-8 | Zonas tocables: sin enlace propio abren WhatsApp con *Hola, vi "{producto}" (SKU n) en la revista {título} (pág. n) y me interesa.* | P0 |
+| VI-9 | Lista "En esta revista": primero "Destacados" (mayor descuento impreso), luego por categoría: producto, SKU, precio solo si está confirmado, página y enlace | P0 |
 | VI-10 | Sin JavaScript: las páginas aparecen apiladas y las zonas funcionan | P0 |
 
 ### Pie (PI)

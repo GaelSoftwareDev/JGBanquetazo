@@ -18,3 +18,7 @@ Thumbs.db
 # Configuración local de Claude Code e Impeccable (por desarrollador)
 .claude/settings.local.json
 .impeccable/config.local.json
+
+# PDF del tabloide (7.4 MB, vencido): copia local de ../JGCatalogo/Recursos/tabloides.pdf, fuera de git.
+# Al llegar el PDF vigente se decide si se versiona (lo exige el build en Vercel mientras esté vigente).
+/content/fuentes/jg/*.pdf

@@ -1,0 +1,25 @@
+{
+  "pdf": "44a84aeb857e668d0da87e850b2e7985be4d62c90cfa25a20a29c0df282a1b86",
+  "productos": [
+    { "pagina": 29, "sku": "791098", "motivo": "texto duplicado en dos capas", "cambio": { "descripcion": "IMPERMEABILIZANTE 7 AÑOS IMPERTERMO 19 LTS FIBRATADO BLANCO" } },
+    { "pagina": 30, "sku": "791098", "motivo": "capa oculta: la etiqueta visible es TERMOMAX", "cambio": { "sku": "171162", "descripcion": "IMPERMEABILIZANTE TERMOMAX 5 AÑOS 19 L", "precio": 599.99, "precioAntes": 680 } },
+    { "pagina": 31, "sku": "791098", "motivo": "capa oculta: la etiqueta visible es TERMOMAX", "cambio": { "sku": "171162", "descripcion": "IMPERMEABILIZANTE TERMOMAX 5 AÑOS 19 L", "precio": 599.99, "precioAntes": 680 } },
+    { "pagina": 32, "sku": "791098", "motivo": "capa oculta: la etiqueta visible es IMPAC", "cambio": { "sku": "006399", "descripcion": "IMPERMEABILIZANTE 5 AÑOS IMPAC 19 LTS FIBRATADO BLANCO", "precio": 989.99, "precioAntes": 1115 } },
+    { "pagina": 33, "sku": "791098", "motivo": "capa oculta: la etiqueta visible es IMPAC", "cambio": { "sku": "006399", "descripcion": "IMPERMEABILIZANTE 5 AÑOS IMPAC 19 LTS FIBRATADO BLANCO", "precio": 989.99, "precioAntes": 1115 } },
+    { "pagina": 34, "sku": "791098", "motivo": "texto duplicado en dos capas", "cambio": { "descripcion": "IMPERMEABILIZANTE 7 AÑOS IMPERTERMO 19 LTS FIBRATADO BLANCO" } },
+    { "pagina": 42, "sku": "182025", "motivo": "fracción 1½\" en piezas", "cambio": { "descripcion": "1 1/2\" PROTECTOR P-TUBO 1.83 M" } },
+    { "pagina": 42, "sku": "182026", "motivo": "fracción 1¼\" en piezas; el PDF repite el SKU del protector de 2\"", "cambio": { "descripcion": "1 1/4\" PROTECTOR P-TUBO 1.83 M" } },
+    { "pagina": 19, "sku": "401045", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER DEPOSITO 38 L MOD.268706 ALTA PRESIÓN GAS LP 1 SERV. A LA VEZ" } },
+    { "pagina": 20, "sku": "401045", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER DEPOSITO 38 L MOD.268706 ALTA PRESIÓN GAS LP 1 SERV. A LA VEZ" } },
+    { "pagina": 19, "sku": "401163", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER DEPOSITO 80 L MOD 268710 ALTA PRESIÓN GAS LP 2 SERV. A LA VEZ" } },
+    { "pagina": 21, "sku": "401163", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER DEPOSITO 80 L MOD 268710 ALTA PRESIÓN GAS LP 2 SERV. A LA VEZ" } },
+    { "pagina": 19, "sku": "401000", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER DEPOSITO 38 L MOD. FORTIS G-10 ALTA PRESIÓN GAS LP 1 SERV. A LA VEZ" } },
+    { "pagina": 22, "sku": "401000", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER DEPOSITO 38 L MOD. FORTIS G-10 ALTA PRESIÓN GAS LP 1 SERV. A LA VEZ" } },
+    { "pagina": 19, "sku": "401161", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER DEPOSITO 60 L MOD 268708 ALTA PRESIÓN GAS LP 1 ½ SERV. A LA VEZ" } },
+    { "pagina": 24, "sku": "401160", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER ELECTRICO 60 L MOD. FORTIS E-15 220V ALTA PRESIÓN 1 ½ SERV. A LA VEZ" } },
+    { "pagina": 26, "sku": "101825", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER DE PASO 1 SERV. MOD. CPI06 BAJA PRESIÓN GAS LP 1 SERV. A LA VEZ" } },
+    { "pagina": 28, "sku": "897689", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER DE PASO 1 1/2 SERV. MOD. CPI-08 ALTA PRESIÓN GAS LP 1 ½ SERV. A LA VEZ" } },
+    { "pagina": 28, "sku": "401191", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER DE PASO 2 SERV MOD.CPI-12 ALTA PRESIÓN GAS LP 2 SERV. A LA VEZ" } },
+    { "pagina": 28, "sku": "125132", "motivo": "íconos leídos en desorden", "cambio": { "descripcion": "BOILER DE PASO MOD. FLUX BAJA PRESIÓN GAS LP 1 SERV. A LA VEZ" } }
+  ]
+}
