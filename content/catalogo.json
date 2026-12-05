@@ -1,0 +1,13 @@
+{
+  "evento": {
+    "nombre": "El Banquetazo Comercial",
+    "edicion": "2026",
+    "descripcion": "Catálogo digital de El Banquetazo Comercial 2026 en Sabinas, Coahuila: hojea las ofertas de los comercios participantes."
+  },
+  "revista": {
+    "titulo": "Catálogo del Banquetazo Comercial 2026",
+    "lienzo": { "ancho": 1296, "alto": 864 },
+    "fondo": "#FFFFFF"
+  },
+  "secciones": []
+}

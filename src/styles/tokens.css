@@ -1,0 +1,48 @@
+/* Tokens de El Banquetazo Comercial 2026. Fuente: docs/DESIGN.md §3–5 (contrastes verificados ahí). */
+:root {
+  /* Marca (logo oficial) y derivados */
+  --color-primary: #32399d; /* Azul índigo — blanco encima 9.51:1 */
+  --color-primary-strong: #252b7a; /* Hover/activo — blanco encima 12.31:1 */
+  --color-primary-deep: #1a1f5e; /* Superficies oscuras — blanco encima 14.98:1 */
+  --color-primary-soft: #ecedf8; /* Bloques destacados — azul encima 8.17:1 */
+  --color-accent: #d40526; /* Rojo del logo — texto blanco solo ≥ 18.66px bold (5.46:1) */
+  --color-accent-strong: #b0041f; /* Rojo para texto y precios — 7.28:1 sobre blanco */
+  --color-white: #ffffff;
+
+  /* Funcionales */
+  --color-bg: #f5f6fb;
+  --color-ink: #151838; /* 15.95:1 sobre fondo */
+  --color-ink-2: #4e5370; /* 6.96:1 sobre fondo */
+  --color-border: #7a7f99; /* solo controles, no texto */
+  --color-success: #1f6b3a;
+  --color-warning: #7a4d00;
+
+  /* Tipografía: Figtree variable autoalojada (OFL, public/fonts/Figtree-OFL.txt) */
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --h1: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --h2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+
+  /* Espaciado base 4px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Forma */
+  --radius-btn: 12px;
+  --radius-card: 16px;
+  --radius-box: 24px;
+  --brand-rule: 3px solid var(--color-accent);
+  --shadow-1: 0 2px 8px rgb(26 31 94 / 0.1);
+  --shadow-2: 0 8px 24px rgb(26 31 94 / 0.18);
+
+  --touch-min: 44px;
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+}

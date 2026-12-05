@@ -1,0 +1,37 @@
+name: Actualizar vigencias
+
+# Reconstruye y publica el sitio cada día para retirar promociones vencidas (las vigencias se evalúan en el build).
+# Requiere el secreto VERCEL_DEPLOY_HOOK (Vercel → Settings → Git → Deploy Hooks, rama main).
+# Sin el secreto el trabajo termina sin publicar y lo informa.
+
+on:
+  schedule:
+    - cron: '15 6 * * *' # 00:15 en Sabinas (UTC-6)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-y-publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Valida antes de publicar: un catálogo roto no dispara un despliegue.
+      - run: npm run build
+      - name: Disparar despliegue en Vercel
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::Falta el secreto VERCEL_DEPLOY_HOOK; no se publicó."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK" > /dev/null
+          echo "Despliegue solicitado."

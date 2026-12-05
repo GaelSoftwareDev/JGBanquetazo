@@ -1,0 +1,138 @@
+---
+/**
+ * Única ruta del sitio. Fase 1: portada del evento + estado vacío del visor.
+ * El visor (page-flip, zoom, miniaturas) llega en Fase 3 sobre el manifiesto que genera scripts/catalogo.ts.
+ */
+import { readFileSync } from 'node:fs';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import logo from '../assets/evento/logo-banquetazo.png';
+import datos from '../../content/catalogo.json';
+import { validarCatalogo } from '../lib/esquema.ts';
+import type { Manifiesto } from '../../scripts/catalogo.ts';
+
+const { evento, revista } = validarCatalogo(datos);
+
+let manifiesto: Manifiesto;
+try {
+  manifiesto = JSON.parse(readFileSync('public/catalogo/paginas.json', 'utf8'));
+} catch {
+  throw new Error('Falta public/catalogo/paginas.json: corre "npm run catalogo".');
+}
+
+const fechaLarga = (iso: string) =>
+  new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+const fechas = evento.fechas ? `Del ${fechaLarga(evento.fechas.inicio)} al ${fechaLarga(evento.fechas.fin)}` : 'Fechas por confirmar';
+const titulo = `${evento.nombre} ${evento.edicion}`;
+---
+
+<Base title={`${revista.titulo} | Sabinas, Coahuila`} description={evento.descripcion}>
+  <header class="portada">
+    <div class="wrap portada__contenido">
+      <Image src={logo} alt="El Banquetazo Comercial, Sabinas" width={240} densities={[1, 2]} loading="eager" fetchpriority="high" class="portada__logo" />
+      <div>
+        <h1>{titulo}</h1>
+        <p class="portada__fechas">{fechas}</p>
+        {evento.organizador && <p class="portada__organiza">Organiza: {evento.organizador}</p>}
+      </div>
+    </div>
+  </header>
+
+  <main id="catalogo" class="wrap catalogo" aria-labelledby="catalogo-titulo">
+    <h2 id="catalogo-titulo">{revista.titulo}</h2>
+    {
+      manifiesto.paginas.length === 0 ? (
+        <div class="vacio" role="status">
+          <p class="vacio__titulo">El catálogo se publicará pronto</p>
+          <p>Aquí podrás hojear las ofertas de los comercios participantes y escribirles por WhatsApp.</p>
+        </div>
+      ) : (
+        <p>{manifiesto.paginas.length} páginas listas para el visor.</p>
+      )
+    }
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <p>Precios y existencias sujetos a cambio; confirma con cada comercio.</p>
+      <p>{titulo} · Sabinas, Coahuila</p>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .portada {
+    background: var(--color-primary-deep);
+    border-bottom: var(--brand-rule);
+    color: var(--color-white);
+    padding-block: var(--space-8);
+  }
+
+  .portada__contenido {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .portada__logo {
+    width: clamp(140px, 30vw, 240px);
+    height: auto;
+  }
+
+  .portada h1 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--h1);
+  }
+
+  .portada__fechas {
+    margin: 0;
+    font-size: var(--h2);
+    font-weight: 700;
+  }
+
+  .portada__organiza {
+    margin: var(--space-2) 0 0;
+  }
+
+  .catalogo {
+    padding-block: var(--space-8) var(--space-16);
+  }
+
+  .catalogo h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--h2);
+    color: var(--color-primary);
+  }
+
+  .vacio {
+    padding: var(--space-8) var(--space-6);
+    border-radius: var(--radius-box);
+    background: var(--color-white);
+    box-shadow: var(--shadow-1);
+    text-align: center;
+  }
+
+  .vacio__titulo {
+    margin: 0 0 var(--space-2);
+    font-size: var(--h2);
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .vacio p:last-child {
+    margin: 0;
+    color: var(--color-ink-2);
+  }
+
+  .pie {
+    background: var(--color-primary-deep);
+    color: var(--color-white);
+    padding-block: var(--space-6);
+    font-size: var(--text-sm);
+  }
+
+  .pie p {
+    margin: 0 0 var(--space-1);
+  }
+</style>

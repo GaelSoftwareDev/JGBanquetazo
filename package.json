@@ -1,0 +1,29 @@
+{
+  "name": "banquetazo-2026",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Catálogo digital de El Banquetazo Comercial 2026 (Sabinas, Coahuila). Sitio estático de una sola ruta.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "catalogo": "node scripts/catalogo.ts",
+    "predev": "npm run catalogo",
+    "dev": "astro dev",
+    "prebuild": "npm run catalogo",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

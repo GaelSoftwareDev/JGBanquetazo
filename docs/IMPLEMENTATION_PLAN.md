@@ -1,0 +1,90 @@
+# Implementation Plan — Catálogo digital de El Banquetazo Comercial 2026
+
+**Regla:** ninguna fase arranca sin aprobación explícita de la anterior. Cada fase termina con build verde, revisión en celular real y entrega al cliente. Alcance: una sola ruta `/` con portada + visor de revista (`PRODUCT_BRIEF.md`).
+
+## 1. Herramientas disponibles (verificadas el 2026-12-04)
+
+### En esta sesión
+| Herramienta | Tipo | Uso |
+|---|---|---|
+| `Plan` | Agente | Detallar cada fase antes de ejecutarla |
+| `Explore` | Agente | Ubicar en `../JG` las piezas del visor a portar |
+| `general-purpose` | Agente | Tareas de varios pasos (port del pipeline) |
+| `web-fetch` | Agente | Documentación oficial (migración de Astro, page-flip, Vercel) |
+| `claude-code-guide` | Agente | Configuración de Claude Code en el repo nuevo |
+| `run` | Skill | Levantar `astro dev` y verificar en la app real |
+| `code-review`, `security-review`, `simplify` | Skills | Revisión de cada PR |
+| `ponytail-review` / `ponytail-audit` | Skills | Evitar sobreingeniería y peso extra |
+| `pdf` | Skill | Revisar PDFs de los comercios |
+| Playwright (MCP) | Servidor MCP | QA del visor en 390 px y 1280 px contra `http://localhost` |
+| `claude-in-chrome`, `built-in-browser` | Skills | Pruebas manuales |
+| `find-skills` | Skill | Solo si surge una necesidad concreta |
+
+### En `../JG/.claude/skills/` (copiar al repo nuevo si se aprueba, D5)
+`impeccable` (pulido y crítica de interfaz), `ui-ux-pro-max` (UX y accesibilidad), `design-system` (tokens), `brand` (consistencia). Se descartan `ui-styling` (shadcn/Tailwind), `banner-design`, `slides` y `design` por estar fuera del alcance. No hay agentes personalizados. Sin `gh` ni CLI de Vercel en el equipo.
+
+## 2. Fases
+
+### Fase 0 — Investigación y planificación ✅ cerrada (2026-12-04)
+Identidad confirmada, alcance de una sola ruta y decisiones D1–D8 aprobadas.
+
+### Fase 1 — Base del proyecto (en ejecución, §3)
+Repo, Astro, TS estricto, esquema Zod, CI, Vercel, página `/` mínima con portada del evento y estado vacío.
+
+### Fase 2 — Pipeline de páginas
+- Portar `../JG/scripts/catalogos.mjs` → `scripts/catalogo.ts`: varias secciones (PDF e imágenes), normalización de proporción, WebP 800/1600, miniaturas 200 px, `og.jpg`, `paginas.json`, salto si nada cambió.
+- Pruebas: esquema, vigencia, orden y numeración de páginas, zonas fuera de rango.
+- **Gate:** con el material disponible (JG) se generan las páginas y el build falla ante datos inválidos.
+
+### Fase 3 — Visor
+- Portar el visor de JG: page-flip, flechas, teclado, indicador, zoom, pantalla completa, descarga de PDF, zonas → WhatsApp, lista "En este catálogo", modo sin JS.
+- Nuevo: miniaturas, `#p=n`, compartir, pellizcar en el zoom.
+- **Gate:** probado en Android real desde WhatsApp; JS ≤ 35 KB gzip; teclado y lector de pantalla en zoom y miniaturas.
+- Herramientas: Playwright, `impeccable`, `ui-ux-pro-max`, `code-review`.
+
+### Fase 4 — Diseño e identidad
+- Tokens del Banquetazo (`DESIGN.md`), portada del evento, barra del visor, estados vacío/carga/error, favicons y Open Graph derivados del logo.
+- **Gate:** revisión visual del cliente en celular y escritorio; contrastes verificados.
+
+### Fase 5 — Contenido real
+- Integrar el material confirmado de cada comercio, zonas y números de WhatsApp; páginas del organizador si las entrega.
+- **Gate:** cada comercio aprueba sus páginas, precios y WhatsApp.
+
+### Fase 6 — QA y lanzamiento
+- Playwright E2E del visor, WCAG 2.2 AA, Lighthouse, `security-review`, `ponytail-audit`, cabeceras en producción, dominio.
+- **Gate:** criterios de `REQUIREMENTS.md` §4.
+
+### Fase 7 — Operación del evento
+- Altas o retiros de páginas vía PR durante la campaña; cierre del evento (catálogo marcado como terminado).
+
+## 3. Fase 1 — en ejecución (autorizada el 2026-12-04)
+
+### Decisiones aprobadas
+| # | Decisión |
+|---|---|
+| D1 | Astro 7.4.14, SSG, TypeScript estricto, Zod; sin beta ni experimental; Node ≥ 22.23.4. TypeScript fijado en 6.0.3 por compatibilidad con `@astrojs/check` |
+| D2 | Proyecto independiente en `../banquetazo-2026/`; JG y `Recursos/` no se modifican |
+| D3 | GitHub y Vercel preferentemente de CANACO Sabinas con acceso administrativo del desarrollador; mientras no existan, proyecto solo local |
+| D4 | Figtree autoalojada con su licencia OFL |
+| D5 | `impeccable`, `ui-ux-pro-max`, `design-system`, `brand` instaladas en el repo |
+| D6 | Sin Preact: Astro + TypeScript + JavaScript nativo + page-flip |
+| D7 | Dos flujos de entrada: (A) un PDF completo; (B) varios PDF e imágenes por comercio |
+| D8 | Lienzo 3:2 horizontal (1296×864, tabloide de JG); ajuste proporcional sin recortar; se revisa con materiales nuevos |
+
+### Pasos (actualizados según D1–D8)
+1. `../banquetazo-2026/`, `git init -b main`, `.gitignore`, `.gitattributes` (LF), `.nvmrc` (24).
+2. Astro 7.4.14 con dependencias exactas; `tsconfig` extendiendo `astro/tsconfigs/strict`; sin integraciones.
+3. Scripts `dev`, `build`, `preview`, `check`, `test`, `catalogo`; `predev`/`prebuild` ejecutan el pipeline.
+4. `src/lib/esquema.ts` (flujos A y B, vigencias, zonas, recursos) y `content/catalogo.json` real (sin fechas hasta su confirmación, `secciones: []`); `scripts/catalogo.ts` valida, verifica archivos y genera el manifiesto (la conversión a páginas es Fase 2).
+5. `index.astro` (portada + estado vacío) y `404.astro`; logo recortado y favicons derivados del logo oficial; Figtree autoalojada; tokens de `DESIGN.md`.
+6. Vitest: esquema, vigencia, WhatsApp y pipeline.
+7. `vercel.json` con cabeceras; `ci.yml`; `actualizar-vigencias.yml` (reconstrucción programada).
+8. `docs/`, `CLAUDE.md`, `README.md` y skills en el repo.
+9. Publicación en GitHub y conexión a Vercel: **pendiente de las cuentas de CANACO Sabinas (D3)**; el proyecto queda listo para conectarse.
+
+### Definición de terminado
+- `check`, `test` y `build` en verde en local (y en CI cuando exista el repo remoto).
+- El sitio tiene exactamente las rutas `/` y `404`.
+- Ningún recurso de JG en el repo (llega en Fase 2/5 como sección).
+- Informe de validación entregado (`docs/VALIDACION_FASE_1.md`).
+- Preview de Vercel y prueba en Android real: al conectar las cuentas.

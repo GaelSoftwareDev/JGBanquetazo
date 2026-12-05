@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+# Generado por scripts/catalogo.ts en cada build
+public/catalogo/
+public/pdf/
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+# Skills de Claude instaladas localmente (copias de ../JG/.claude/skills); 3 de 4 sin licencia declarada: no se redistribuyen
+.claude/skills/
