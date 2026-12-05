@@ -68,7 +68,7 @@ banquetazo-2026/
 │  └─ fuentes/<seccion>/     # PDF e imágenes originales de cada comercio
 ├─ public/
 │  ├─ catalogo/              # generado en build, no versionado: p001-800.webp, p001-1600.webp,
-│  │                         #   p001-200.webp (miniatura), og.jpg, paginas.json
+│  │                         #   p001-200.webp (miniatura), catalogo.css, paginas.json
 │  ├─ pdf/                   # PDFs descargables (copiados en build)
 │  ├─ fonts/                 # Figtree variable (latín) + licencia OFL
 │  └─ favicon-32/192, apple-touch-icon (derivados del logo Banquetazo)
@@ -107,7 +107,7 @@ Los recursos de un comercio (banners Mega Fin, mascota de JG) **no existen como 
 - Originales de `Recursos/` nunca se modifican; se copian a `content/fuentes/` y el pipeline crea derivados.
 - **page-flip exige que todas las hojas tengan la misma proporción.** El pipeline encaja cada página, sin recortar, en el lienzo común 3:2 horizontal (1296×864, referencia: tabloide de JG; D8) sobre `revista.fondo`. La decisión se revisa al recibir materiales de otros comercios.
 - Página: WebP 800 px (≤ 150 KB) y 1600 px (solo zoom); miniatura 240 px (≤ 15 KB); `width`/`height` siempre declarados. Nombres por hash del origen (`<clave>-<ancho>.webp`): se reutilizan entre builds y se sirven con caché inmutable.
-- PDF: pdf.js (`pdfjs-dist`) + `@napi-rs/canvas` rasterizan a 1600 px; sharp encaja en el lienzo, genera los tres tamaños y `og.jpg`. Imágenes: sharp respeta la orientación EXIF.
+- PDF: pdf.js (`pdfjs-dist`) + `@napi-rs/canvas` rasterizan a 1600 px; sharp encaja en el lienzo, genera los tres tamaños. La imagen para compartir es fija del evento (`public/og-banquetazo.jpg`, `npm run og`), nunca una página de comercio. Imágenes: sharp respeta la orientación EXIF.
 - Zonas: se definen en % de la página **original**; el pipeline las traslada al lienzo y escribe `public/catalogo/catalogo.css` (una clase por zona).
 - Banners verticales 1134×3402 de JG: entran como páginas de su sección solo si el cliente lo pide; se ajustan proporcionalmente dentro del lienzo 3:2 sin recortar (D8).
 - Solo se usan los 14 banners únicos.

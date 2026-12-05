@@ -1,6 +1,6 @@
 # DESIGN.md — El Banquetazo Comercial 2026
 
-Versión de Fase 3 (2026-12-04): componentes y experiencia móvil actualizados con lo construido. Basada en el logotipo oficial y en las decisiones de identidad confirmadas por el cliente (§1). Los colores se muestrearon de `Recursos/LOGO BANQUETAZO.png`; los tonos derivados están marcados como tales. Contrastes calculados con la fórmula WCAG 2.x.
+Versión de Fase 3 (2026-12-04): componentes y experiencia móvil actualizados con lo construido. Basada en el logotipo oficial y en las decisiones de identidad confirmadas por el cliente (§1). Los colores se muestrearon del original `../../JGCatalogo/Recursos/LOGO BANQUETAZO.png` (fuera de este repo; derivado en `../src/assets/evento/logo-banquetazo.png`); los tonos derivados están marcados como tales. Contrastes calculados con la fórmula WCAG 2.x.
 
 ## 1. Decisiones de identidad confirmadas
 
@@ -18,7 +18,7 @@ Versión de Fase 3 (2026-12-04): componentes y experiencia móvil actualizados c
 
 **Dirección:** "plaza comercial de confianza". Azul como color de estructura y acción, rojo como acento de evento y promoción, blanco como espacio para leer. La energía viene del contenido real de cada comercio (sus fotos y ofertas), no de efectos decorativos.
 
-## 3. Paleta
+## 3. Paleta (Colors)
 
 | Token | HEX | Origen | Uso |
 |---|---|---|---|
@@ -58,9 +58,9 @@ Sin degradados en el sistema global. Las imágenes de cada comercio (por ejemplo
 
 Foco: anillo de 3 px `--color-primary` con `outline-offset: 2px` sobre claro; blanco sobre azul y azul profundo. El estado nunca se comunica solo con color.
 
-## 4. Tipografía
+## 4. Tipografía (Typography)
 
-No existe tipografía oficial confirmada del Banquetazo ni archivos de fuente en `Recursos/`. Las caligrafías del logo no se recrean: el logo se usa siempre como imagen.
+No existe tipografía oficial confirmada del Banquetazo ni archivos de fuente en `../../JGCatalogo/Recursos/`. Las caligrafías del logo no se recrean: el logo se usa siempre como imagen.
 
 **Aprobada (D4, 2026-12-04):** una sola familia sans geométrica, abierta y gratuita, cercana al "Banquetazo" del logo y distinta de JG (Barlow) y de Mega Fin (Poppins/Montserrat):
 
@@ -83,7 +83,7 @@ Escala (móvil → escritorio, `clamp`): cifra de oferta 48→72 px · H1 32→4
 - **Movimiento:** 150–250 ms; respeta `prefers-reduced-motion`.
 - **Iconos:** trazo uniforme de 2 px, SVG inline; el carrito del logo inspira el ícono de "Promociones".
 
-## 6. Componentes
+## 6. Componentes (Components)
 
 | Componente | Notas |
 |---|---|

@@ -3,6 +3,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { existsSync } from 'node:fs';
 import sharp from 'sharp';
 import { ANCHO_ZOOM, areaEncajada, generar, zonaEnLienzo } from '../scripts/catalogo.ts';
 import { crearPdf, type PaginaPdf } from '../scripts/qa/pdf-prueba.ts';
@@ -70,7 +71,6 @@ describe('pipeline del catálogo', () => {
     await proyecto([]);
     const m = await generar({ raiz, hoy: HOY });
     expect(m).toMatchObject({ paginas: [], zonas: [], lienzo: { ancho: 1296, alto: 864 } });
-    expect(m.og).toBeUndefined();
     expect(JSON.parse(await readFile(join(raiz, 'public/catalogo/paginas.json'), 'utf8')).generado).toBe(HOY);
   });
 
@@ -133,7 +133,7 @@ describe('pipeline del catálogo', () => {
     const css = await readFile(join(raiz, 'public/catalogo/catalogo.css'), 'utf8');
     expect(css).toContain(`.zona--vertical-1 { left: ${z.caja.x}%; top: 50%;`);
     expect(css).toContain('.hoja { aspect-ratio: 1296 / 864; }');
-    expect(await sharp(join(raiz, 'public/catalogo/og.jpg')).metadata()).toMatchObject({ width: 1200, height: 630 });
+    expect(existsSync(join(raiz, 'public/catalogo/og.jpg'))).toBe(false); // la vista previa es la del evento (scripts/og.ts)
   });
 
   it('flujo A: un PDF dividido por rangos, copia descargable y original intacto', async () => {

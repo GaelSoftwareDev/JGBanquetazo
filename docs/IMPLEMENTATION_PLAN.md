@@ -45,8 +45,11 @@ La autorización de Fase 2 unió el pipeline y el visor (antes Fases 2 y 3). Ent
 - **Gate:** probado en Android real desde WhatsApp; JS ≤ 35 KB gzip; teclado y lector de pantalla en zoom y miniaturas.
 - Herramientas: Playwright, `impeccable`, `ui-ux-pro-max`, `code-review`.
 
-### Fase 3 (autorizada 2026-12-04) — Refinamiento visual y experiencia ✅ entregada, en revisión (`docs/VALIDACION_FASE_3.md`)
+### Fase 3 (autorizada 2026-12-04) — Refinamiento visual y experiencia ✅ aprobada (commit `f693c6b`, `docs/VALIDACION_FASE_3.md`)
 Cubre la antigua Fase 4 más lo pendiente del visor: portada, barra y controles del visor, miniaturas, lupa, estados de carga/error, experiencia móvil, `/?p=n`, compartir con alternativa de copiar enlace. Capturas en `docs/capturas/fase-3/`.
+
+### Fase 4 (autorizada 2026-12-04) — Preparación de lanzamiento ✅ candidato entregado, en revisión (`docs/VALIDACION_FASE_4.md`)
+Impeccable doctor, inspección de contenido (sin contenido confirmado: candidato con estado vacío), imagen Open Graph propia, revisión funcional, freno contra QA en producción y checklist de GitHub/Vercel/dominio. Sin despliegue.
 
 ### Plan original — Diseño e identidad
 - Tokens del Banquetazo (`DESIGN.md`), portada del evento, barra del visor, estados vacío/carga/error, favicons y Open Graph derivados del logo.

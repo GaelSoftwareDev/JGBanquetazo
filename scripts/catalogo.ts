@@ -4,7 +4,6 @@
  *   <contenido>/catalogo.json         → se valida con Zod (un error detiene el build)
  *   <contenido>/fuentes/<archivos>    → PDF e imágenes originales (solo lectura, nunca se modifican)
  *   public/catalogo/p/<clave>-{800,1600,240}.webp   páginas normalizadas al lienzo y miniaturas
- *   public/catalogo/og.jpg            vista previa al compartir (1200×630)
  *   public/catalogo/catalogo.css      proporción de hoja y posición de cada zona (sin estilos en línea: CSP)
  *   public/catalogo/paginas.json      manifiesto que lee src/pages/index.astro
  *   public/pdf/<ruta>                 copias de los PDF descargables
@@ -66,7 +65,6 @@ export interface Manifiesto {
   secciones: { id: string; propietario: string | null; desde: number; hasta: number; pdf?: string }[];
   zonas: ZonaManifiesto[];
   pdfCompleto?: string;
-  og?: string;
   css: string; // ruta con ?v=<hash> para invalidar caché
   omitidas: { seccion: string; motivo: string }[];
 }
@@ -330,18 +328,6 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
 
   const pdfCompleto = catalogo.revista.pdfCompleto && vigentes.length ? await copiarPdf(catalogo.revista.pdfCompleto) : undefined;
 
-  let og: string | undefined;
-  if (paginas[0]) {
-    const ruta = join(dirSalida, 'og.jpg');
-    await sharp(join(dirP, `${paginas[0].clave}-${ANCHO_ZOOM}.webp`))
-      .resize(1200, 630, { fit: 'contain', background: '#1a1f5e' })
-      .flatten({ background: '#1a1f5e' })
-      .jpeg({ quality: 82, mozjpeg: true })
-      .toFile(ruta);
-    conservar.add(resolve(ruta));
-    og = `/catalogo/og.jpg?v=${paginas[0].clave}`;
-  }
-
   // Proporción de hoja y posición de cada zona: archivo externo (la CSP no admite estilos en línea)
   const pct = (v: number) => `${v}%`;
   const css = [
@@ -362,7 +348,6 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
     secciones,
     zonas,
     ...(pdfCompleto && { pdfCompleto }),
-    ...(og && { og }),
     css: `/catalogo/catalogo.css?v=${sha(css).slice(0, 10)}`,
     omitidas,
   };
@@ -378,6 +363,10 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
 if (import.meta.main) {
   try {
     const contenido = process.env.BANQUETAZO_CONTENIDO || 'content';
+    // Los escenarios de QA ("MATERIAL DE PRUEBA") nunca llegan a producción
+    if (process.env.VERCEL_ENV === 'production' && contenido !== 'content') {
+      throw new Error(`BANQUETAZO_CONTENIDO=${contenido} no se permite en producción: el despliegue usa solo content/`);
+    }
     const t0 = performance.now();
     const m = await generar({ contenido, log: (l) => console.log(l) });
     for (const o of m.omitidas) console.warn(`catalogo: se omite "${o.seccion}": ${o.motivo}`);

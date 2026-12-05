@@ -15,3 +15,6 @@ Thumbs.db
 .claude/skills/
 # Escenarios de QA generados por scripts/qa/escenarios.ts (incluye copias locales de material de JG)
 /qa/
+# Configuración local de Claude Code e Impeccable (por desarrollador)
+.claude/settings.local.json
+.impeccable/config.local.json
