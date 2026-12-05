@@ -120,9 +120,9 @@ const grupos = [
             .filter((z) => z.n === p.n)
             .map((z) => (
               <a class={`zona zona--${z.id}`} href={z.href} {...externo(z)} aria-label={`${etiquetaZona(z)} (${destino(z)})`}>
-                <span class:list={['zona__pin', { 'zona__pin--precio': z.precio !== undefined }]} aria-hidden="true">
+                <span class:list={['zona__pin', { 'zona__pin--precio': z.precio !== undefined && !z.precioImpreso }]} aria-hidden="true">
                   <Icono nombre="whatsapp" />
-                  {z.precio !== undefined ? pesos.format(z.precio) : 'Pedir'}
+                  {z.precio !== undefined && !z.precioImpreso ? pesos.format(z.precio) : 'Pedir'}
                 </span>
               </a>
             ))}

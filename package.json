@@ -18,7 +18,8 @@
     "test": "vitest run",
     "qa:escenarios": "node scripts/qa/escenarios.ts",
     "og": "node scripts/og.ts",
-    "extraer": "node scripts/extraer-tabloide.ts"
+    "extraer": "node scripts/extraer-tabloide.ts",
+    "revista": "node --use-system-ca scripts/revista-editorial.ts"
   },
   "dependencies": {
     "astro": "7.4.14",

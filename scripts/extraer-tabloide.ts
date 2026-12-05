@@ -1,8 +1,8 @@
 /**
- * Extrae los productos de un tabloide de JG (hojas de etiquetas "OFERTA") y arma las secciones de la revista.
+ * Extrae los productos de un tabloide de JG (hojas de etiquetas "OFERTA") y arma el inventario para la revista editorial.
  *
  * Uso:
- *   node scripts/extraer-tabloide.ts <pdf> --vigencia AAAA-MM-DD:AAAA-MM-DD [--sin-confirmar] [--escribir] [--informe <md>]
+ *   node scripts/extraer-tabloide.ts <pdf> --vigencia AAAA-MM-DD:AAAA-MM-DD  [--informe <md>] [--productos <json>] [--correcciones <json>]
  *
  * - Cada etiqueta es un recuadro azul. Se detecta en la imagen de la página y se le asigna el texto que cae
  *   dentro: SKU, descripción, precio de oferta y precio anterior ("DE:"). La zona tocable es el recuadro.
@@ -10,7 +10,8 @@
  * - La categoría de cada producto sale de su descripción (REGLAS). Cada página toma la categoría de la
  *   mayoría de sus productos y las páginas consecutivas con la misma categoría forman una sección, en el orden del PDF.
  * - No inventa nada: lo que no se puede leer queda en el informe como "revisar" y sin precio.
- * - --escribir reemplaza `secciones` de content/catalogo.json (el PDF debe estar en content/fuentes/jg/revista.pdf).
+ * - --productos escribe el inventario (un producto por SKU y descripción, con sus páginas de origen) que usa
+ *   scripts/revista-editorial.ts. La vigencia de --vigencia es la IMPRESA en el PDF; la comercial va en la revista.
  * - --informe escribe la tabla de productos y precios para revisar.
  * - --correcciones <json> aplica lo verificado a mano sobre las etiquetas marcadas "revisar" (texto de capas ocultas,
  *   fracciones). El archivo lleva la huella SHA-256 del PDF: con otro PDF no se aplica y el proceso se detiene.
@@ -21,7 +22,6 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { z } from 'astro/zod';
 import sharp from 'sharp';
-import { estaVigente, hoyEnSabinas } from '../src/lib/vigencia.ts';
 
 sharp.cache(false); // Windows: no retener el PDF ni las imágenes abiertas
 
@@ -31,14 +31,16 @@ const DESTACADOS = 8;
 /** Categoría por palabras de la descripción. El orden importa: gana la primera regla que coincide. */
 export const REGLAS: [RegExp, string][] = [
   [/TINACO|CISTERNA/, 'Tinacos y cisternas'],
+  // Calentadores de ambiente (cuarzo, móvil a gas) no son boilers
+  [/CALENTADOR MOVIL|CUARZO/, 'Hogar y jardín'],
   [/BOILER|CALENTADOR/, 'Calentadores y boilers'],
   [/GABINETE/, 'Baño'],
-  [/MEZCLADORA|COLADERA|RESUMIDERO|LLAVE|REGADERA|MANGUERA|SISTEMA INTEGRAL|BOMBA/, 'Plomería'],
+  [/MEZCLADORA|COLADERA|RESUMIDERO|LLAVE\b|REGADERA|MANGUERA|SISTEMA INTEGRAL|BOMBA|PROTECTOR P-TUBO/, 'Plomería'],
   [/LAVABO|ESPEJO|SANITARIO|TAZA/, 'Baño'],
-  [/IMPERMEABILIZANTE|PALA\b|PALAS\b|PROTECTOR|TUBO/, 'Construcción'],
+  [/IMPERMEABILIZANTE|GALÓN|PALA\b|PALAS\b|REVOLVEDORA|TUBO/, 'Construcción'],
   [/PUERTA/, 'Puertas'],
+  [/SILLA|MESA|ESTUFA|DESBROZADORA|BOTE|MOSQUETON/, 'Hogar y jardín'],
   [/TANQUE|GAS\b/, 'Tanques de gas'],
-  [/SILLA|MESA|ESTUFA|DESBROZADORA/, 'Hogar y jardín'],
 ];
 
 export function categoriaDe(descripcion: string): string | undefined {
@@ -325,6 +327,58 @@ const idDe = (s: string) =>
     .replace(/^-|-$/g, '');
 
 /** Agrupa páginas consecutivas con la misma categoría (mayoría de sus productos) en secciones. */
+/** Producto del inventario: una entrada por SKU y descripción, con todas las páginas donde aparece. */
+export interface ProductoInventario {
+  id: string;
+  sku?: string;
+  descripcion: string;
+  precio?: number;
+  precioAntes?: number;
+  categoria: string;
+  paginas: number[];
+  avisos: string[];
+}
+
+/**
+ * Une las etiquetas repetidas (mismo SKU y precio de oferta en varias páginas) en un solo producto, con la
+ * descripción más completa. Un SKU con otro precio es otro producto solo si su descripción también es otra
+ * (el PDF repite algún SKU); con la misma descripción el dato es ambiguo y se detiene.
+ */
+export function inventario(productos: Producto[]): ProductoInventario[] {
+  const lista: ProductoInventario[] = [];
+  for (const p of productos) {
+    const mismoSku = lista.filter((q) => q.sku === p.sku);
+    if (mismoSku.length && !mismoSku.some((q) => q.precio === p.precio) && mismoSku.some((q) => q.descripcion === p.descripcion))
+      throw new Error(`SKU ${p.sku} "${p.descripcion}" tiene precios de oferta distintos en las páginas ${mismoSku.flatMap((q) => q.paginas).join(', ')} y ${p.pagina}`);
+    const igual = mismoSku.find((q) => q.precio === p.precio);
+    if (igual) {
+      if (p.descripcion.length > igual.descripcion.length) igual.descripcion = p.descripcion;
+      // Una etiqueta puede omitir el "DE:" que otra imprime. Si dos etiquetas imprimen "DE:" distintos, no está confirmado: se omite
+      if (igual.avisos.some((a) => a.startsWith('precio anterior distinto'))) {
+        // ya se omitió
+      } else if (igual.precioAntes !== undefined && p.precioAntes !== undefined && igual.precioAntes !== p.precioAntes) {
+        igual.avisos = [...igual.avisos, `precio anterior distinto entre páginas (${igual.precioAntes} y ${p.precioAntes}): se omite`];
+        delete igual.precioAntes;
+      } else if (p.precioAntes !== undefined) igual.precioAntes = p.precioAntes;
+      if (!igual.paginas.includes(p.pagina)) igual.paginas.push(p.pagina);
+      continue;
+    }
+    const base = p.sku ?? 'sin-sku';
+    const repetidos = lista.filter((q) => (q.sku ?? 'sin-sku') === base).length;
+    lista.push({
+      id: repetidos ? `${base}-${repetidos + 1}` : base,
+      ...(p.sku && { sku: p.sku }),
+      descripcion: p.descripcion,
+      ...(p.precio !== undefined && { precio: p.precio }),
+      ...(p.precioAntes !== undefined && { precioAntes: p.precioAntes }),
+      categoria: categoriaDe(p.descripcion) ?? 'Otros',
+      paginas: [p.pagina],
+      avisos: p.avisos,
+    });
+  }
+  return lista;
+}
+
 export function armarSecciones(
   productos: Producto[],
   paginas: number,
@@ -396,7 +450,7 @@ export function informe(productos: Producto[], secciones: ReturnType<typeof arma
   const lineas = [
     `# Productos detectados en ${origen}`,
     '',
-    `Generado por \`scripts/extraer-tabloide.ts\`. Vigencia impresa: **${vigencia.inicio} a ${vigencia.fin}**. ${estaVigente({ ...vigencia, confirmada: true }, hoyEnSabinas()) ? 'Vigente hoy.' : '**Fuera de vigencia: todos estos precios requieren actualización y no se publican.**'}`,
+    `Generado por \`scripts/extraer-tabloide.ts\`. Vigencia impresa: **${vigencia.inicio} a ${vigencia.fin}**. Es la fecha que trae el PDF; la vigencia comercial que se publica está en \`content/fuentes/jg/fichas.json\`.`,
     '',
     `- **Productos:** ${productos.length} etiquetas distintas, ${skus.size} SKU únicos.`,
     `- **Corregidos a mano:** ${productos.filter((p) => p.avisos[0]?.startsWith('corregido')).length} (archivo de correcciones).`,
@@ -443,7 +497,7 @@ if (import.meta.main) {
     const ruta = args[0];
     const [inicio, fin] = (opcion('--vigencia') ?? '').split(':');
     if (!ruta || !inicio || !fin || !/^\d{4}-\d{2}-\d{2}$/.test(inicio) || !/^\d{4}-\d{2}-\d{2}$/.test(fin))
-      throw new Error('Uso: node scripts/extraer-tabloide.ts <pdf> --vigencia AAAA-MM-DD:AAAA-MM-DD [--sin-confirmar] [--escribir] [--informe <md>]');
+      throw new Error('Uso: node scripts/extraer-tabloide.ts <pdf> --vigencia AAAA-MM-DD:AAAA-MM-DD [--sin-confirmar] [--informe <md>] [--productos <json>] [--correcciones <json>]');
     const vigencia = { inicio, fin, confirmada: !args.includes('--sin-confirmar') };
 
     const r = await extraer(ruta);
@@ -458,14 +512,16 @@ if (import.meta.main) {
 
     const md = opcion('--informe');
     if (md) await writeFile(md, informe(r.productos, secciones, ruta.split(/[\\/]/).pop()!, vigencia));
-    if (args.includes('--escribir')) {
-      const ruta = 'content/catalogo.json';
-      const catalogo = JSON.parse(await readFile(ruta, 'utf8'));
-      catalogo.secciones = secciones;
-      await writeFile(ruta, `${JSON.stringify(catalogo, null, 2)}\n`);
-      console.log(`extraer: ${ruta} actualizado (${secciones.length} secciones)`);
+    const salida = opcion('--productos');
+    if (salida) {
+      // Inventario: la fuente de datos de la revista editorial (scripts/revista-editorial.ts)
+      const sha256 = createHash('sha256').update(await readFile(ruta)).digest('hex');
+      const productos = inventario(r.productos);
+      const datos = { pdf: { archivo: ARCHIVO_REVISTA, sha256, paginas: r.paginas }, vigenciaImpresa: { inicio, fin }, productos };
+      await writeFile(salida, `${JSON.stringify(datos, null, 2)}\n`);
+      console.log(`extraer: ${salida} con ${productos.length} productos`);
     }
-    if (!md && !args.includes('--escribir')) console.log(JSON.stringify(r.productos, null, 1));
+    if (!md && !salida) console.log(JSON.stringify(r.productos, null, 1));
   } catch (e) {
     console.error(`extraer: ${(e as Error).message}`);
     process.exit(1);

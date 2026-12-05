@@ -89,10 +89,10 @@ describe('pipeline del catálogo', () => {
   });
 
   it('SKU y destacado pasan al manifiesto; el SKU va en el mensaje de WhatsApp', async () => {
-    const zona = { pagina: 1, x: 0, y: 0, ancho: 10, alto: 10, tipo: 'producto', titulo: 'TINACO 600L', sku: '224823', destacado: true };
+    const zona = { pagina: 1, x: 0, y: 0, ancho: 10, alto: 10, tipo: 'producto', titulo: 'TINACO 600L', sku: '224823', destacado: true, precioImpreso: true };
     await proyecto([seccion('a', VIGENTE, { zonas: [zona] })], { 'a/p1.png': await roja(1296, 864) });
     const [z] = (await generar({ raiz, hoy: HOY })).zonas;
-    expect(z).toMatchObject({ sku: '224823', destacado: true });
+    expect(z).toMatchObject({ sku: '224823', destacado: true, precioImpreso: true });
     expect(decodeURIComponent(z!.href)).toContain('Hola, vi "TINACO 600L" (SKU 224823) en la revista Especial 2026 (pág. 1)');
   });
 

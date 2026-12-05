@@ -40,30 +40,30 @@ El esquema está en `src/lib/esquema.ts`. Un dato inválido detiene el build con
 - Las zonas se miden en % de la página original. Sin `enlace` abren WhatsApp con: *Hola, vi "producto" (SKU n) en la revista Especial Banquetazo 2026 (pág. n) y me interesa.*
 - Los originales van en `content/fuentes/` y nunca se modifican. Mega Fin usa un banner de cada par idéntico (`1, 3, …, 27`) y el horizontal `60`.
 
-### Revista: el tabloide de JG
+### Revista editorial (JG-3)
 
-`content/catalogo.json` ya trae las 17 secciones del tabloide `Recursos/tabloides.pdf` (48 páginas, 141 productos), con su vigencia impresa del 13 al 17 de noviembre de 2026: **vencidas, no se publican**. El PDF (7.4 MB) no se versiona: para generarlas localmente, cópialo a `content/fuentes/jg/revista.pdf`. Fuera de su vigencia el build no lo exige.
+La revista son páginas editoriales generadas, una categoría por sección, con foto, marca/modelo, precio de oferta, precio anterior (solo si el tabloide lo confirma) y SKU. Precios: los del tabloide `Recursos/tabloides.pdf`, con la **vigencia comercial confirmada del 4 al 7 de diciembre de 2026** (el PDF imprime 13–17 nov; esa fecha no se usa). El 8 de diciembre el build ya no publica ninguna página.
 
-Vista previa local con una fecha simulada (bloqueada en Vercel y en CI):
+| Archivo | Qué es |
+|---|---|
+| `content/fuentes/jg/productos.json` | Inventario extraído del tabloide (119 productos, con su página de origen) |
+| `content/fuentes/jg/fichas.json` | Vigencia comercial + marca, modelo y foto (o motivo sin foto) por producto, con procedencia |
+| `content/fuentes/jg/fotos/` | Fotos descargadas de los sitios oficiales (WebP ≤ 900 px) |
+| `content/fuentes/jg/revista/` | Páginas generadas (1944×1296 WebP) que consume `npm run catalogo` |
+| `docs/REVISTA_EDITORIAL.md` | Inventario, procedencia de fotos y lista sin foto (generado) |
 
 ```bash
-BANQUETAZO_HOY=2026-11-15 npm run build   # muestra el tabloide de noviembre; nunca publicar este build
+# 1. Solo si cambia el tabloide (PDF local, no versionado, en content/fuentes/jg/revista.pdf)
+npm run extraer -- content/fuentes/jg/revista.pdf --vigencia 2026-11-13:2026-11-17 --correcciones content/fuentes/jg/correcciones.json --productos content/fuentes/jg/productos.json
+# 2. Fotos nuevas (--descargar) y páginas + secciones de content/catalogo.json + docs/REVISTA_EDITORIAL.md
+npm run revista -- --descargar
+# 3. Build normal
+npm run build
 ```
 
-### Cuando llegue el PDF actualizado de JG
+`npm run revista` usa `--use-system-ca` porque el sitio de Coflex no envía su certificado intermedio; la verificación TLS nunca se desactiva. Un producto sin ficha, una ficha sin producto o una ficha con foto y motivo a la vez detienen el script. Sin vigencia confirmada en `fichas.json` las zonas quedan sin precio.
 
-1. Copiar el PDF a `content/fuentes/jg/revista.pdf`, reemplazando el anterior.
-2. Extraer productos, SKU, precios, categorías y zonas con la vigencia que confirme JG:
-   ```bash
-   npm run extraer -- content/fuentes/jg/revista.pdf --vigencia AAAA-MM-DD:AAAA-MM-DD --informe docs/PRODUCTOS.md
-   ```
-   Sin `--escribir` solo informa. Revisar en el informe la columna "Revisar" contra las páginas (capas ocultas, combos, precios sin centavos). Lo que haya que arreglar va en un `correcciones.json` nuevo, ligado al SHA-256 del PDF (`--correcciones`); las del tabloide anterior no se aplican a otro PDF.
-3. Repetir con `--escribir` para reemplazar `secciones` en `content/catalogo.json`. Si la vigencia aún no está confirmada, `--sin-confirmar` (las zonas quedan sin precio).
-4. Versionar el PDF mientras esté vigente (el build de Vercel lo necesita): quitarlo de `.gitignore` o usar Git LFS.
-5. Opcional: `revista.pdfCompleto` para ofrecer la descarga.
-6. `npm run build`. El motor del visor no cambia.
-
-El visor, las miniaturas, la lupa, los accesos por categoría, `?p=n` y compartir se activan solos cuando hay páginas vigentes.
+Vista previa con otra fecha (bloqueada en Vercel y en CI): `BANQUETAZO_HOY=2026-12-08 npm run build` debe dejar la revista vacía.
 
 ## Marca
 

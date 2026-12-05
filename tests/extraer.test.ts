@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { armarSecciones, categoriaDe, corregir, extraer, leerEtiqueta, type Item, type Producto } from '../scripts/extraer-tabloide.ts';
+import { armarSecciones, categoriaDe, corregir, extraer, inventario, leerEtiqueta, type Item, type Producto } from '../scripts/extraer-tabloide.ts';
 import { crearPdf, type Color, type Operacion } from '../scripts/qa/pdf-prueba.ts';
 
 const item = (x: number, y: number, t: number, s: string): Item => ({ x, y, t, s });
@@ -80,7 +80,7 @@ describe('categorías', () => {
 
   it('páginas consecutivas de la misma categoría forman una sección, en el orden del PDF', () => {
     const vigencia = { inicio: '2026-11-13', fin: '2026-11-17', confirmada: true };
-    const s = armarSecciones([p(1, 'TINACO 450L', 100, 200), p(2, 'TINACO 800L', 100, 110), p(3, 'MEZCLADORA', 100), p(4, 'GRATIS GALÓN')], 4, { ancho: 1296, alto: 864 }, vigencia);
+    const s = armarSecciones([p(1, 'TINACO 450L', 100, 200), p(2, 'TINACO 800L', 100, 110), p(3, 'MEZCLADORA', 100), p(4, 'ARTÍCULO SIN CATEGORÍA')], 4, { ancho: 1296, alto: 864 }, vigencia);
     expect(s.map((x) => [x.id, x.fuente.paginas])).toEqual([
       ['tinacos-y-cisternas', [1, 2]],
       ['plomeria', [3, 4]], // la página 4 no se reconoce: sigue la categoría anterior
@@ -93,6 +93,35 @@ describe('categorías', () => {
     const [s] = armarSecciones([p(1, 'TINACO 450L', 100, 200)], 1, { ancho: 1296, alto: 864 }, { inicio: '2026-12-01', fin: '2026-12-31', confirmada: false });
     expect(s!.zonas[0]).not.toHaveProperty('precio');
     expect(s!.zonas[0]).not.toHaveProperty('precioAntes');
+  });
+});
+
+describe('inventario', () => {
+  const e = (pagina: number, sku: string, descripcion: string, precio?: number, precioAntes?: number): Producto => ({
+    pagina,
+    caja: { x: 0, y: 0, ancho: 1, alto: 1 },
+    sku,
+    descripcion,
+    precio,
+    precioAntes,
+    avisos: [],
+  });
+
+  it('une la misma etiqueta de varias páginas, con la descripción más completa y el "DE:" que sí se imprimió', () => {
+    const [p, ...resto] = inventario([e(7, '181075', 'TINACO 1,100L', 3299.09), e(9, '181075', 'TINACO 1,100L EQUIPADO', 3299.09, 5100)]);
+    expect(resto).toEqual([]);
+    expect(p).toMatchObject({ id: '181075', descripcion: 'TINACO 1,100L EQUIPADO', precio: 3299.09, precioAntes: 5100, paginas: [7, 9], categoria: 'Tinacos y cisternas' });
+  });
+
+  it('dos "DE:" distintos no están confirmados: se omite el precio anterior y queda el aviso', () => {
+    const [p] = inventario([e(13, '192557', 'TINACO 800L', 1799.06, 1949), e(14, '192557', 'TINACO 800L', 1799.06, 1950)]);
+    expect(p).not.toHaveProperty('precioAntes');
+    expect(p!.avisos.join()).toMatch(/precio anterior distinto/);
+  });
+
+  it('un SKU repetido por error en el PDF con otro producto y otro precio es otro producto; con la misma descripción se detiene', () => {
+    expect(inventario([e(41, '182026', '2" PROTECTOR', 114.99), e(42, '182026', '1 1/4" PROTECTOR', 69.99)]).map((p) => p.id)).toEqual(['182026', '182026-2']);
+    expect(() => inventario([e(1, '1234', 'MESA', 10), e(2, '1234', 'MESA', 12)])).toThrow(/precios de oferta distintos/);
   });
 });
 

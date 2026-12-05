@@ -1,6 +1,6 @@
 # Productos detectados en revista.pdf
 
-Generado por `scripts/extraer-tabloide.ts`. Vigencia impresa: **2026-11-13 a 2026-11-17**. **Fuera de vigencia: todos estos precios requieren actualización y no se publican.**
+Generado por `scripts/extraer-tabloide.ts`. Vigencia impresa: **2026-11-13 a 2026-11-17**. Es la fecha que trae el PDF; la vigencia comercial que se publica está en `content/fuentes/jg/fichas.json`.
 
 - **Productos:** 141 etiquetas distintas, 118 SKU únicos.
 - **Corregidos a mano:** 20 (archivo de correcciones).
@@ -16,14 +16,16 @@ Generado por `scripts/extraer-tabloide.ts`. Vigencia impresa: **2026-11-13 a 202
 | Plomería | 4–4 | 4 |
 | Tinacos y cisternas | 5–15 | 16 |
 | Plomería | 16–18 | 33 |
-| Calentadores y boilers | 19–26 | 24 |
-| Baño | 27–27 | 3 |
+| Calentadores y boilers | 19–23 | 11 |
+| Hogar y jardín | 24–25 | 9 |
+| Baño | 26–27 | 7 |
 | Calentadores y boilers | 28–28 | 3 |
 | Baño | 29–29 | 3 |
 | Construcción | 30–34 | 7 |
 | Baño | 35–36 | 5 |
 | Hogar y jardín | 37–38 | 4 |
-| Construcción | 39–42 | 8 |
+| Construcción | 39–39 | 2 |
+| Plomería | 40–42 | 6 |
 | Puertas | 43–44 | 4 |
 | Baño | 45–46 | 7 |
 | Tanques de gas | 47–48 | 5 |

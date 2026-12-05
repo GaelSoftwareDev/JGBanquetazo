@@ -1,0 +1,896 @@
+{
+  "vigencia": {
+    "inicio": "2026-12-04",
+    "fin": "2026-12-07",
+    "confirmada": true,
+    "nota": "Vigencia comercial confirmada por JG el 2026-12-04 para los precios del tabloide. El PDF imprime 13–17 nov 2026; esa fecha no se usa."
+  },
+  "productos": {
+    "6398": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "101825": {
+      "marca": "Rugo",
+      "modelo": "CPI06",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_baths_calentador_CPI06.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_baths_calentador_01.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "CPI06",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "103008": {
+      "marca": "CATO",
+      "modelo": "Matiz Nebraska",
+      "foto": {
+        "imagen": "https://cato.com.mx/images/products/matiz/espejo-matiz-nebraska-low.jpg",
+        "pagina": "https://cato.com.mx/es/producto/matiz",
+        "fuente": "CATO — sitio oficial",
+        "modelo": "Matiz Nebraska",
+        "coincidencia": "modelo y acabado exactos",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "103779": {
+      "marca": "Truper",
+      "modelo": "BOAP-1/2A2C",
+      "foto": {
+        "imagen": "https://www.truper.com/media/import/imagenes/BOAP-1-2A2C.jpg",
+        "pagina": "https://www.truper.com/ficha_merca/index.php?codigo=103779",
+        "fuente": "Truper (Truper) — ficha técnica oficial",
+        "modelo": "103779 / BOAP-1-2A2C",
+        "coincidencia": "código y clave exactos",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "117773": {
+      "marca": "Rugo",
+      "modelo": "46-AF",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_baths_resumidero_46AF.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_baths_resumidero_01.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "46-AF",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "117774": {
+      "marca": "Rugo",
+      "modelo": "46-Z",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_baths_resumidero_46Z.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_baths_resumidero_01.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "46-Z",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "122195": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "122199": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "125132": {
+      "modelo": "Flux",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante. No se identificó al fabricante del modelo Flux."
+    },
+    "140102": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "144478": {
+      "marca": "Urrea",
+      "modelo": "144",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante. La línea de plomería de Urrea no está en urrea.com."
+    },
+    "171162": {
+      "marca": "Termomax",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante."
+    },
+    "179563": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "179581": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "179588": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "181045": {
+      "marca": "Rotoplas",
+      "modelo": "450 L",
+      "foto": {
+        "imagen": "https://storage.googleapis.com/rtp-bucket-b2b-prd/Imagenes_optimizadas/500470_1.webp",
+        "pagina": "https://rotoplas.com.mx/product/Tinaco-Plus-equipado-450-litros-color-beige/",
+        "fuente": "Rotoplas — tienda oficial",
+        "modelo": "Tinaco Plus+ equipado 450 litros (500470)",
+        "coincidencia": "marca, capacidad y equipamiento completo; la línea Plus+ la debe confirmar JG",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "181072": {
+      "marca": "Rotoplas",
+      "modelo": "Tinaco Vertical 500 L",
+      "foto": {
+        "imagen": "https://storage.googleapis.com/rtp-bucket-b2b-prd/Imagenes_optimizadas/500503_6.webp",
+        "pagina": "https://rotoplas.com.mx/product/Tinaco-Vertical-lts-2-accesrios-500-lts-_500503/",
+        "fuente": "Rotoplas — tienda oficial",
+        "modelo": "Tinaco Vertical 2 accesorios 500 litros (500503)",
+        "coincidencia": "línea y capacidad; \"2 accesorios\" = válvula de llenado y flotador",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "181073": {
+      "marca": "Rotoplas",
+      "modelo": "2,500 L",
+      "foto": {
+        "imagen": "https://storage.googleapis.com/rtp-bucket-b2b-prd/Imagenes_optimizadas/500475_2.webp",
+        "pagina": "https://rotoplas.com.mx/product/Tinaco-Plus-equipado-2-500-litros-color-beige/",
+        "fuente": "Rotoplas — tienda oficial",
+        "modelo": "Tinaco Plus+ equipado 2,500 litros (500475)",
+        "coincidencia": "marca, capacidad y equipamiento completo; la línea Plus+ la debe confirmar JG",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "181074": {
+      "marca": "Rotoplas",
+      "modelo": "800 L",
+      "foto": {
+        "imagen": "https://storage.googleapis.com/rtp-bucket-b2b-prd/Imagenes_optimizadas/500471_2.webp",
+        "pagina": "https://rotoplas.com.mx/product/Tinaco-Plus-equipado-800-litros-color-beige/",
+        "fuente": "Rotoplas — tienda oficial",
+        "modelo": "Tinaco Plus+ equipado 800 litros (500471)",
+        "coincidencia": "marca, capacidad y equipamiento completo; la línea Plus+ la debe confirmar JG",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "181075": {
+      "marca": "Rotoplas",
+      "modelo": "1,100 L",
+      "foto": {
+        "imagen": "https://storage.googleapis.com/rtp-bucket-b2b-prd/Imagenes_optimizadas/500472_1.webp",
+        "pagina": "https://rotoplas.com.mx/product/Tinaco-Plus-equipado-1-100-litros-color-beige/",
+        "fuente": "Rotoplas — tienda oficial",
+        "modelo": "Tinaco Plus+ equipado 1,100 litros (500472)",
+        "coincidencia": "marca, capacidad y equipamiento completo; la línea Plus+ la debe confirmar JG",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "181076": {
+      "marca": "Resistec",
+      "modelo": "1,100 L",
+      "sinFoto": "Rotoplas no publica un tinaco Resistec de 1,100 L."
+    },
+    "181081": {
+      "marca": "Rotoplas",
+      "modelo": "Tinaco Vertical 1,000 L",
+      "foto": {
+        "imagen": "https://storage.googleapis.com/rtp-bucket-b2b-prd/Imagenes_optimizadas/500523_1.webp",
+        "pagina": "https://rotoplas.com.mx/product/Tinaco-Vertical-lts-4-accesorios-1-000-lts-_500523/",
+        "fuente": "Rotoplas — tienda oficial",
+        "modelo": "Tinaco Vertical 2 accesorios 1,000 litros (500523)",
+        "coincidencia": "línea y capacidad; \"2 accesorios\" = válvula de llenado y flotador",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "181085": {
+      "marca": "Rotoplas",
+      "modelo": "2,000 L",
+      "foto": {
+        "imagen": "https://storage.googleapis.com/rtp-bucket-b2b-prd/Imagenes_optimizadas/500474_1.webp",
+        "pagina": "https://rotoplas.com.mx/product/Tinaco-Plus-equipado-2-000-litros-color-beige/",
+        "fuente": "Rotoplas — tienda oficial",
+        "modelo": "Tinaco Plus+ equipado 2,000 litros (500474)",
+        "coincidencia": "marca, capacidad y equipamiento completo; la línea Plus+ la debe confirmar JG",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "182025": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "182026": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "182027": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "182037": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "182040": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "182062": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "185035": {
+      "marca": "Coflex",
+      "modelo": "PC-301",
+      "foto": {
+        "imagen": "https://www.coflex.com.mx/productos/fotos/PC-301.jpg",
+        "pagina": "https://www.coflex.com.mx/products/view/905",
+        "fuente": "Coflex — sitio oficial",
+        "modelo": "PC-301",
+        "coincidencia": "modelo exacto",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "185036": {
+      "marca": "Coflex",
+      "modelo": "PC-310",
+      "foto": {
+        "imagen": "https://www.coflex.com.mx/productos/fotos/PC-310.jpg",
+        "pagina": "https://www.coflex.com.mx/products/view/907",
+        "fuente": "Coflex — sitio oficial",
+        "modelo": "PC-310",
+        "coincidencia": "modelo exacto",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "185037": {
+      "marca": "Coflex",
+      "modelo": "PC-322",
+      "foto": {
+        "imagen": "https://www.coflex.com.mx/productos/fotos/PC-322.jpg",
+        "pagina": "https://www.coflex.com.mx/products/view/3590",
+        "fuente": "Coflex — sitio oficial",
+        "modelo": "PC-322",
+        "coincidencia": "modelo exacto",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "185048": {
+      "marca": "Coflex",
+      "modelo": "PC-552",
+      "foto": {
+        "imagen": "https://www.coflex.com.mx/productos/fotos/PC-552.jpg",
+        "pagina": "https://www.coflex.com.mx/products/view/4327",
+        "fuente": "Coflex — sitio oficial",
+        "modelo": "PC-552",
+        "coincidencia": "modelo exacto",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "185049": {
+      "marca": "Coflex",
+      "modelo": "PC-553",
+      "foto": {
+        "imagen": "https://www.coflex.com.mx/productos/fotos/PC-553.jpg",
+        "pagina": "https://www.coflex.com.mx/products/view/4325",
+        "fuente": "Coflex — sitio oficial",
+        "modelo": "PC-553",
+        "coincidencia": "modelo exacto",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "185050": {
+      "marca": "Coflex",
+      "modelo": "PC-530",
+      "foto": {
+        "imagen": "https://www.coflex.com.mx/productos/fotos/PC-530.jpg",
+        "pagina": "https://www.coflex.com.mx/",
+        "fuente": "Coflex — sitio oficial",
+        "modelo": "PC-530",
+        "coincidencia": "modelo exacto (foto oficial por clave; sin ficha en el buscador)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "188455": {
+      "marca": "Rugo",
+      "modelo": "46-AIC",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_baths_resumidero_46AIC.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_baths_resumidero_01.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "46-AIC",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "192409": {
+      "marca": "Coflex",
+      "modelo": "PC-320",
+      "foto": {
+        "imagen": "https://www.coflex.com.mx/productos/fotos/PC-320.jpg",
+        "pagina": "https://www.coflex.com.mx/products/view/2264",
+        "fuente": "Coflex — sitio oficial",
+        "modelo": "PC-320",
+        "coincidencia": "modelo exacto",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "192410": {
+      "marca": "Coflex",
+      "modelo": "PC-321",
+      "foto": {
+        "imagen": "https://www.coflex.com.mx/productos/fotos/PC-321.jpg",
+        "pagina": "https://www.coflex.com.mx/products/view/2265",
+        "fuente": "Coflex — sitio oficial",
+        "modelo": "PC-321",
+        "coincidencia": "modelo exacto",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "192556": {
+      "marca": "Resistec",
+      "modelo": "450 L",
+      "foto": {
+        "imagen": "https://storage.googleapis.com/rtp-bucket-b2b-prd/Imagenes_optimizadas/500497_1.webp",
+        "pagina": "https://rotoplas.com.mx/product/Tinaco-Resistec-450-lts-_500497/",
+        "fuente": "Rotoplas — tienda oficial",
+        "modelo": "Tinaco Resistec 450 litros beige (500497)",
+        "coincidencia": "marca y capacidad",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "192557": {
+      "marca": "Resistec",
+      "modelo": "800 L",
+      "foto": {
+        "imagen": "https://storage.googleapis.com/rtp-bucket-b2b-prd/Imagenes_optimizadas/500498_1.webp",
+        "pagina": "https://rotoplas.com.mx/product/Tinaco-Resistec-800-lts-_500498/",
+        "fuente": "Rotoplas — tienda oficial",
+        "modelo": "Tinaco Resistec 800 litros beige (500498)",
+        "coincidencia": "marca y capacidad",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "197383": {
+      "marca": "Rugo",
+      "modelo": "23-MNL",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante. El 23-MNL solo aparece en la lista de precios (PDF), sin foto publicada."
+    },
+    "197386": {
+      "marca": "Rugo",
+      "modelo": "46-AIN",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_baths_resumidero_46AIN.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_baths_resumidero_01.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "46-AIN",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "197392": {
+      "marca": "Rugo",
+      "modelo": "8-N",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/8-N%20IMG.png",
+        "pagina": "https://www.rugo.com.mx/productos_kitch_mezcladora_bifrega_06.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "8-N",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "197393": {
+      "marca": "Rugo",
+      "modelo": "24-N",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/24-N.png",
+        "pagina": "https://www.rugo.com.mx/productos_baths_mezcladora_bilavabo_11.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "24-N",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "198756": {
+      "marca": "Aquapak",
+      "modelo": "PRES-AP50X-P10",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante."
+    },
+    "224823": {
+      "marca": "IUSA",
+      "modelo": "600 L",
+      "sinFoto": "IUSA tiene el tinaco de 600 L en beige y en negro; la etiqueta no dice el color y el sitio oficial no publica la ficha."
+    },
+    "238574": {
+      "marca": "Rugo",
+      "modelo": "7-C",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_kitch_mezclad_mono_7C.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_kitch_mezcladora_monofrega_03.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "7-C",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "238577": {
+      "marca": "Rugo",
+      "modelo": "23-MNC",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_baths_mezclad_mono-lavab_23MNC.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_baths_mezcladora_monolavabo_01.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "23-MNC",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "250034": {
+      "marca": "CATO",
+      "modelo": "Tulipán redondo",
+      "foto": {
+        "imagen": "https://cato.com.mx/images/products/tulipan-rd/suite-tulipan-redondo.png",
+        "pagina": "https://cato.com.mx/es/producto/tulipan-rd",
+        "fuente": "CATO — sitio oficial",
+        "modelo": "Tulipán redondo",
+        "coincidencia": "modelo exacto; se recortó el lavabo de la foto de conjunto",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad.",
+        "recorte": {
+          "x": 0,
+          "y": 20,
+          "ancho": 44,
+          "alto": 80
+        }
+      }
+    },
+    "250049": {
+      "marca": "CATO",
+      "modelo": "Fiore blanco",
+      "foto": {
+        "imagen": "https://cato.com.mx/images/products/fiore/fiore-bco-lat.png",
+        "pagina": "https://cato.com.mx/es/producto/fiore",
+        "fuente": "CATO — sitio oficial",
+        "modelo": "Fiore blanco",
+        "coincidencia": "modelo y color exactos",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "250052": {
+      "marca": "CATO",
+      "modelo": "Fiore marfil",
+      "sinFoto": "CATO solo publica el Fiore en blanco; el producto es marfil."
+    },
+    "250080": {
+      "marca": "CATO",
+      "modelo": "Cuadrato marfil",
+      "sinFoto": "CATO solo publica el Cuadrato en blanco."
+    },
+    "250081": {
+      "marca": "CATO",
+      "modelo": "Cuadrato blanco",
+      "foto": {
+        "imagen": "https://cato.com.mx/images/products/cuadrato/lav-cuadrato-lateral.png",
+        "pagina": "https://cato.com.mx/es/producto/cuadrato",
+        "fuente": "CATO — sitio oficial",
+        "modelo": "Cuadrato blanco",
+        "coincidencia": "modelo y color exactos",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "250085": {
+      "marca": "CATO",
+      "modelo": "Rubí Wengue + Marcela",
+      "sinFoto": "CATO no publica el gabinete Rubí Wengue ni el lavabo Marcela."
+    },
+    "250086": {
+      "marca": "CATO",
+      "modelo": "Rubí Nórdico + Marcela",
+      "sinFoto": "CATO no publica el gabinete Rubí Nórdico ni el lavabo Marcela."
+    },
+    "250087": {
+      "marca": "CATO",
+      "modelo": "Gema (encino polar)",
+      "foto": {
+        "imagen": "https://cato.com.mx/images/products/gema/gema-frente-con-niza.png",
+        "pagina": "https://cato.com.mx/es/producto/gema",
+        "fuente": "CATO — sitio oficial",
+        "modelo": "Gema (encino polar)",
+        "coincidencia": "línea Gema en acabado claro; la foto incluye el lavabo Niza, que se vende aparte",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "250088": {
+      "marca": "CATO",
+      "modelo": "Ambar (roble tabaco)",
+      "sinFoto": "CATO solo publica el Ambar en acabado claro; el roble tabaco es oscuro."
+    },
+    "250089": {
+      "marca": "CATO",
+      "modelo": "Ambar (roble santana)",
+      "foto": {
+        "imagen": "https://cato.com.mx/images/products/ambar/ambar-fte.jpg",
+        "pagina": "https://cato.com.mx/es/producto/ambar",
+        "fuente": "CATO — sitio oficial",
+        "modelo": "Ambar (roble santana)",
+        "coincidencia": "línea Ambar; acabado claro, que corresponde a roble santana (verificar con JG)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "250101": {
+      "marca": "CATO",
+      "modelo": "Cristal (roble tabaco)",
+      "foto": {
+        "imagen": "https://cato.com.mx/images/products/cristal/cristal-con-cuadrato.jpg",
+        "pagina": "https://cato.com.mx/es/producto/cristal",
+        "fuente": "CATO — sitio oficial",
+        "modelo": "Cristal (roble tabaco)",
+        "coincidencia": "línea Cristal en acabado oscuro con lavabo Cuadrato",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "250103": {
+      "marca": "CATO",
+      "modelo": "Mistral + Tamayo",
+      "sinFoto": "CATO no publica el Mistral; la foto del lavabo Tamayo es blanca y el producto es negro."
+    },
+    "250104": {
+      "marca": "CATO",
+      "modelo": "Ava negro",
+      "sinFoto": "CATO solo publica el Ava en blanco; el producto es negro."
+    },
+    "250105": {
+      "marca": "CATO",
+      "modelo": "Cuadrato negro",
+      "sinFoto": "CATO solo publica el Cuadrato en blanco."
+    },
+    "250118": {
+      "marca": "CATO",
+      "modelo": "Cardiel",
+      "sinFoto": "CATO no publica el Cardiel."
+    },
+    "285196": {
+      "marca": "Rugo",
+      "modelo": "8-RBV",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_kitch_mezclad_bimando_8RBV.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_kitch_mezcladora_bifrega_05.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "8-RBV",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "296999": {
+      "marca": "Fenix",
+      "modelo": "FNXN",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante."
+    },
+    "317161": {
+      "marca": "Truper",
+      "modelo": "PCY-P",
+      "foto": {
+        "imagen": "https://www.truper.com/media/import/imagenes/PCY-P.jpg",
+        "pagina": "https://www.truper.com/ficha_merca/index.php?codigo=17161",
+        "fuente": "Truper (Truper) — ficha técnica oficial",
+        "modelo": "17161 / PCY-P",
+        "coincidencia": "código y clave exactos",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "317164": {
+      "marca": "Truper",
+      "modelo": "PCAY-P",
+      "foto": {
+        "imagen": "https://www.truper.com/media/import/imagenes/PCAY-P.jpg",
+        "pagina": "https://www.truper.com/ficha_merca/index.php?codigo=17164",
+        "fuente": "Truper (Truper) — ficha técnica oficial",
+        "modelo": "17164 / PCAY-P",
+        "coincidencia": "código y clave exactos",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "322430": {
+      "marca": "Pretul",
+      "modelo": "DES-25P",
+      "foto": {
+        "imagen": "https://www.truper.com/media/import/imagenes/DES-25P.jpg",
+        "pagina": "https://www.truper.com/ficha_merca/index.php?codigo=22430",
+        "fuente": "Truper (Pretul) — ficha técnica oficial",
+        "modelo": "22430 / DES-25P",
+        "coincidencia": "código y clave exactos",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "328147": {
+      "marca": "Pretul",
+      "modelo": "RECE-160P",
+      "foto": {
+        "imagen": "https://www.truper.com/media/import/imagenes/RECE-160P.jpg",
+        "pagina": "https://www.truper.com/ficha_merca/index.php?codigo=28147",
+        "fuente": "Truper (Pretul) — ficha técnica oficial",
+        "modelo": "28147 / RECE-160P",
+        "coincidencia": "código y clave exactos",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "348235": {
+      "marca": "Foset",
+      "modelo": "PAGA-4X",
+      "foto": {
+        "imagen": "https://www.truper.com/media/import/imagenes/PAGA-4X.jpg",
+        "pagina": "https://www.truper.com/ficha_merca/index.php?codigo=48235",
+        "fuente": "Truper (Foset) — ficha técnica oficial",
+        "modelo": "48235 / PAGA-4X",
+        "coincidencia": "código y clave exactos",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "400598": {
+      "marca": "Urrea",
+      "modelo": "4005RC",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante. La línea de plomería de Urrea no está en urrea.com."
+    },
+    "401000": {
+      "marca": "Calorex",
+      "modelo": "Fortis G-10",
+      "foto": {
+        "imagen": "https://images.prismic.io/calorexw/Zn9ISR5LeNNTwo_l_META-fortis-deposito.png",
+        "pagina": "https://www.calorex.com.mx/calentadores/fortis-deposito/",
+        "fuente": "Calorex — sitio oficial",
+        "modelo": "Fortis Depósito (línea)",
+        "coincidencia": "línea Fortis Depósito; la capacidad (38 L, G-10) no se distingue en la foto",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad.",
+        "recorte": {
+          "x": 15,
+          "y": 5,
+          "ancho": 23,
+          "alto": 90
+        }
+      }
+    },
+    "401019": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "401020": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "401030": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "401045": {
+      "marca": "Primo",
+      "modelo": "268706",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante."
+    },
+    "401160": {
+      "marca": "Calorex",
+      "modelo": "Fortis E-15",
+      "sinFoto": "Calorex no publica foto del Fortis E-15 de 60 L; la del depósito eléctrico de pared puede ser otro modelo."
+    },
+    "401161": {
+      "marca": "Primo",
+      "modelo": "268708",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante."
+    },
+    "401163": {
+      "marca": "Primo",
+      "modelo": "268710",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante."
+    },
+    "401191": {
+      "marca": "Rugo",
+      "modelo": "CPI-12",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_baths_calentador_CPI12.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_baths_calentador_01.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "CPI-12",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "401201": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "456815": {
+      "marca": "GYK",
+      "modelo": "ES75",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante."
+    },
+    "456816": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "456817": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "469873": {
+      "marca": "Rugo",
+      "modelo": "46-AR",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_baths_resumidero_46AR.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_baths_resumidero_01.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "46-AR",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "489643": {
+      "marca": "Rugo Premium",
+      "modelo": "P500C",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489644": {
+      "marca": "Rugo Premium",
+      "modelo": "P506G",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489645": {
+      "marca": "Rugo Premium",
+      "modelo": "P506R",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489646": {
+      "marca": "Rugo Premium",
+      "modelo": "P506Z",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489663": {
+      "marca": "Rugo Premium",
+      "modelo": "013FM",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_kitch_mezclad_mono_013FM.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_kitch_mezcladora_monofrega_01.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "013FM",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "489664": {
+      "marca": "Rugo Premium",
+      "modelo": "015FM",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_kitch_mezclad_mono_015FM.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_kitch_mezcladora_monofrega_04.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "015FM",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "489665": {
+      "marca": "Rugo Premium",
+      "modelo": "09FMC",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_kitch_mezclad_mono_09FMC.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_kitch_mezcladora_monofrega_03.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "09FMC",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "489667": {
+      "marca": "Rugo Premium",
+      "modelo": "24MND",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489668": {
+      "marca": "Rugo Premium",
+      "modelo": "P002C",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489669": {
+      "marca": "Rugo Premium",
+      "modelo": "P002N",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489670": {
+      "marca": "Rugo Premium",
+      "modelo": "P003N",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489671": {
+      "marca": "Rugo Premium",
+      "modelo": "P005B",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489672": {
+      "marca": "Rugo Premium",
+      "modelo": "P101N",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489673": {
+      "marca": "Rugo Premium",
+      "modelo": "P104C",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489674": {
+      "marca": "Rugo Premium",
+      "modelo": "P104G",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489675": {
+      "marca": "Rugo Premium",
+      "modelo": "P104R",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489676": {
+      "marca": "Rugo Premium",
+      "modelo": "P105C",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "489678": {
+      "marca": "Rugo Premium",
+      "modelo": "P104G",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "490580": {
+      "marca": "Rugo",
+      "modelo": "P505C",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante."
+    },
+    "555588": {
+      "marca": "Afer",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante."
+    },
+    "639899": {
+      "marca": "Impac",
+      "modelo": "Impac 5000 fibratado",
+      "foto": {
+        "imagen": "https://impac.com.mx/_multimedia/5000f2020imagen.png",
+        "pagina": "https://impac.com.mx/producto/impac-5000-fibratado/",
+        "fuente": "Impac — sitio oficial",
+        "modelo": "IMPAC 5000 Fibratado",
+        "coincidencia": "producto exacto (envase); el color terracota no se ve en el envase",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "723836": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "723837": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "723838": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "723839": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "723840": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "791098": {
+      "marca": "Impertermo",
+      "sinFoto": "No se encontró foto oficial de este modelo exacto en el sitio del fabricante."
+    },
+    "800001": {
+      "marca": "Rugo Premium",
+      "modelo": "P101B",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "800003": {
+      "marca": "Rugo Premium",
+      "modelo": "P104Z",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "800004": {
+      "marca": "Rugo Premium",
+      "modelo": "P105Z",
+      "sinFoto": "La línea Rugo Premium no está publicada en el sitio de Rugo ni en su catálogo de productos nuevos."
+    },
+    "897689": {
+      "marca": "Rugo",
+      "modelo": "CPI-08",
+      "foto": {
+        "imagen": "https://www.rugo.com.mx/imagenes/product/p_baths_calentador_CPI08.jpg",
+        "pagina": "https://www.rugo.com.mx/productos_baths_calentador_01.html",
+        "fuente": "Rugo — sitio oficial",
+        "modelo": "CPI-08",
+        "coincidencia": "modelo exacto (clave del fabricante)",
+        "autorizacion": "Sin confirmar: imagen pública del sitio oficial del fabricante. Falta autorización escrita del fabricante (o de JG como distribuidor) para usarla en publicidad."
+      }
+    },
+    "949791": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    },
+    "006399": {
+      "marca": "Impac",
+      "sinFoto": "Impac tiene varios impermeabilizantes de 5 años fibratados (Akriltek, Hogar, 5000); la etiqueta no dice cuál."
+    },
+    "182026-2": {
+      "sinFoto": "La etiqueta no indica marca ni modelo: no se puede buscar una foto sin riesgo de mostrar otro producto."
+    }
+  }
+}

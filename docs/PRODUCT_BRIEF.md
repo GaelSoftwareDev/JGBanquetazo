@@ -49,7 +49,7 @@ Dashboard · panel administrativo · login · base de datos · backend · CMS ·
 
 | # | Dato | Para qué |
 |---|---|---|
-| 1 | PDF actualizado de la revista con su vigencia | Habilitar la revista. El tabloide disponible es del 13 al 17 de noviembre y no se publica |
+| 1 | PDF actualizado de la revista con su vigencia | Resuelto (JG-3): JG confirmó que los precios del tabloide valen del 4 al 7 de diciembre; la revista se genera sin esperar otro PDF |
 | 2 | Autorización para usar el logo del Banquetazo | Sello secundario (`selloAutorizado`) |
 | 3 | Fechas oficiales del Banquetazo 2026 | Portada. Las de Mega Fin (4–7 dic) son de la campaña de JG, no del evento |
 | 4 | Cuentas de GitHub y Vercel de JG, y dominio | Despliegue independiente |

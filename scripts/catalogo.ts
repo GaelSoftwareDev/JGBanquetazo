@@ -51,6 +51,7 @@ export interface ZonaManifiesto {
   titulo: string;
   sku?: string;
   destacado?: boolean;
+  precioImpreso?: boolean;
   precio?: number;
   precioAntes?: number;
   descuento?: number;
@@ -337,6 +338,7 @@ export async function generar({ raiz = '.', contenido = 'content', hoy = hoyEnSa
               titulo: zn.titulo,
               ...(zn.sku !== undefined && { sku: zn.sku }),
               ...(zn.destacado && { destacado: true }),
+              ...(zn.precioImpreso && { precioImpreso: true }),
               ...(zn.precio !== undefined && { precio: zn.precio }),
               ...(zn.precioAntes !== undefined && { precioAntes: zn.precioAntes }),
               ...(zn.descuento !== undefined && { descuento: zn.descuento }),

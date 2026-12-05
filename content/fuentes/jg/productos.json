@@ -1,0 +1,1462 @@
+{
+  "pdf": {
+    "archivo": "jg/revista.pdf",
+    "sha256": "44a84aeb857e668d0da87e850b2e7985be4d62c90cfa25a20a29c0df282a1b86",
+    "paginas": 48
+  },
+  "vigenciaImpresa": {
+    "inicio": "2026-11-13",
+    "fin": "2026-11-17"
+  },
+  "productos": [
+    {
+      "id": "238574",
+      "sku": "238574",
+      "descripcion": "MEZCLADORA MONOMANDO P-FREG RUGO 7-C",
+      "precio": 933.08,
+      "precioAntes": 1097,
+      "categoria": "Plomería",
+      "paginas": [
+        1
+      ],
+      "avisos": []
+    },
+    {
+      "id": "197383",
+      "sku": "197383",
+      "descripcion": "MEZCLADORA MONOMANDO P-LAV 23-MNL RUGO",
+      "precio": 910.32,
+      "precioAntes": 1070,
+      "categoria": "Plomería",
+      "paginas": [
+        1
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489674",
+      "sku": "489674",
+      "descripcion": "MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A. INOX GUNMETAL P104G RUGO PREMIUM",
+      "precio": 803.75,
+      "precioAntes": 945,
+      "categoria": "Plomería",
+      "paginas": [
+        1
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489667",
+      "sku": "489667",
+      "descripcion": "MEZCLADORA MONOMANDO P-LAVABO DE A. INOX NEGRO 24MND RUGO PREMIUM",
+      "precio": 827.78,
+      "precioAntes": 973,
+      "categoria": "Plomería",
+      "paginas": [
+        1
+      ],
+      "avisos": []
+    },
+    {
+      "id": "285196",
+      "sku": "285196",
+      "descripcion": "MEZCLADORA P-FREG 8-RBV RUGO",
+      "precio": 505.21,
+      "precioAntes": 594,
+      "categoria": "Plomería",
+      "paginas": [
+        1
+      ],
+      "avisos": []
+    },
+    {
+      "id": "197392",
+      "sku": "197392",
+      "descripcion": "MEZCLADORA P-FREGADERO NEGRO 8-N RUGO",
+      "precio": 730.54,
+      "precioAntes": 859,
+      "categoria": "Plomería",
+      "paginas": [
+        1
+      ],
+      "avisos": []
+    },
+    {
+      "id": "238577",
+      "sku": "238577",
+      "descripcion": "MEZCLADORA P-LAV MONOMANDO RUGO 23-MNC NEGRO",
+      "precio": 976.78,
+      "precioAntes": 1149,
+      "categoria": "Plomería",
+      "paginas": [
+        1
+      ],
+      "avisos": []
+    },
+    {
+      "id": "197393",
+      "sku": "197393",
+      "descripcion": "MEZCLADORA P-LAVABO 24-N NEGRO RUGO",
+      "precio": 640.59,
+      "precioAntes": 753,
+      "categoria": "Plomería",
+      "paginas": [
+        1
+      ],
+      "avisos": []
+    },
+    {
+      "id": "456817",
+      "sku": "456817",
+      "descripcion": "ESPEJO RECTANGULAR TOUCH 3 TONOS 37.5X52.5",
+      "precio": 267.89,
+      "categoria": "Baño",
+      "paginas": [
+        2
+      ],
+      "avisos": []
+    },
+    {
+      "id": "456815",
+      "sku": "456815",
+      "descripcion": "ESPEJO LUZ LED TOUCH 60X60 CM 3 TONOS ES75 GYK CIRCULO",
+      "precio": 387.4,
+      "categoria": "Baño",
+      "paginas": [
+        2
+      ],
+      "avisos": []
+    },
+    {
+      "id": "456816",
+      "sku": "456816",
+      "descripcion": "ESPEJO DECORATIVO TOUCH C-LED REDONDO 42X30CM",
+      "precio": 249.99,
+      "categoria": "Baño",
+      "paginas": [
+        2
+      ],
+      "avisos": []
+    },
+    {
+      "id": "322430",
+      "sku": "322430",
+      "descripcion": "DESBROZADORA A GASOLINA 17\" DES-25P PRETUL 22430",
+      "precio": 1972,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        2,
+        25
+      ],
+      "avisos": [],
+      "precioAntes": 2091
+    },
+    {
+      "id": "949791",
+      "sku": "949791",
+      "descripcion": "MOSQUETON LLAVERO GFCRB50",
+      "precio": 27.84,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        2
+      ],
+      "avisos": []
+    },
+    {
+      "id": "348235",
+      "sku": "348235",
+      "descripcion": "ESTUFA GAS 4 QUEMADORES ACER INOX FOSET 48235 PAGA-4X",
+      "precio": 939.01,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        2,
+        29
+      ],
+      "avisos": [],
+      "precioAntes": 1090
+    },
+    {
+      "id": "224823",
+      "sku": "224823",
+      "descripcion": "TINACO 600L EQUIPADO CON HERRAJES DE INSTALACIÓN",
+      "precio": 1844.99,
+      "precioAntes": 2086,
+      "categoria": "Tinacos y cisternas",
+      "paginas": [
+        3
+      ],
+      "avisos": []
+    },
+    {
+      "id": "198756",
+      "sku": "198756",
+      "descripcion": "SISTEMA INTEGRAL AQUAPAK 1/2 HP MOD. PRES-AP50X-P10",
+      "precio": 2099.99,
+      "precioAntes": 2335,
+      "categoria": "Plomería",
+      "paginas": [
+        4,
+        46
+      ],
+      "avisos": [
+        "cifras sin asignar: 28"
+      ]
+    },
+    {
+      "id": "117773",
+      "sku": "117773",
+      "descripcion": "RESUMIDERO RUGO 4\" 46-AF",
+      "precio": 144.53,
+      "categoria": "Plomería",
+      "paginas": [
+        4
+      ],
+      "avisos": []
+    },
+    {
+      "id": "469873",
+      "sku": "469873",
+      "descripcion": "RESUMIDERO RUGO ANTICUCARACHA 6\" 46-AR",
+      "precio": 263.79,
+      "categoria": "Plomería",
+      "paginas": [
+        4
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489643",
+      "sku": "489643",
+      "descripcion": "RESUMIDERO Y REJILLA 288MM ACERO INOX CROMO P500 C RUGO PREMIUM",
+      "precio": 367.16,
+      "categoria": "Plomería",
+      "paginas": [
+        4
+      ],
+      "avisos": []
+    },
+    {
+      "id": "181081",
+      "sku": "181081",
+      "descripcion": "TINACO VERTICAL 1,000L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5",
+      "precio": 2998.09,
+      "categoria": "Tinacos y cisternas",
+      "paginas": [
+        5,
+        10
+      ],
+      "avisos": []
+    },
+    {
+      "id": "181072",
+      "sku": "181072",
+      "descripcion": "TINACO VERTICAL 500L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5",
+      "precio": 2033.59,
+      "categoria": "Tinacos y cisternas",
+      "paginas": [
+        6,
+        10
+      ],
+      "avisos": []
+    },
+    {
+      "id": "181075",
+      "sku": "181075",
+      "descripcion": "TINACO 1,100L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN",
+      "precio": 3299.09,
+      "categoria": "Tinacos y cisternas",
+      "paginas": [
+        7,
+        9
+      ],
+      "avisos": [],
+      "precioAntes": 5100
+    },
+    {
+      "id": "181076",
+      "sku": "181076",
+      "descripcion": "TINACO 1,100L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5",
+      "precio": 2048.96,
+      "categoria": "Tinacos y cisternas",
+      "paginas": [
+        8,
+        9
+      ],
+      "avisos": [],
+      "precioAntes": 2600
+    },
+    {
+      "id": "181073",
+      "sku": "181073",
+      "descripcion": "TINACO 2,500L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN",
+      "precio": 6824.99,
+      "precioAntes": 11500,
+      "categoria": "Tinacos y cisternas",
+      "paginas": [
+        11
+      ],
+      "avisos": []
+    },
+    {
+      "id": "181085",
+      "sku": "181085",
+      "descripcion": "TINACO 2,000L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN",
+      "precio": 6449.99,
+      "precioAntes": 10000,
+      "categoria": "Tinacos y cisternas",
+      "paginas": [
+        11
+      ],
+      "avisos": []
+    },
+    {
+      "id": "192556",
+      "sku": "192556",
+      "descripcion": "TINACO 450L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5",
+      "precio": 1649.99,
+      "categoria": "Tinacos y cisternas",
+      "paginas": [
+        12
+      ],
+      "avisos": []
+    },
+    {
+      "id": "181045",
+      "sku": "181045",
+      "descripcion": "TINACO 450L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN",
+      "precio": 3149.99,
+      "categoria": "Tinacos y cisternas",
+      "paginas": [
+        12
+      ],
+      "avisos": []
+    },
+    {
+      "id": "192557",
+      "sku": "192557",
+      "descripcion": "TINACO 800L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5",
+      "precio": 1799.06,
+      "categoria": "Tinacos y cisternas",
+      "paginas": [
+        13,
+        14
+      ],
+      "avisos": [
+        "precio anterior distinto entre páginas (1949 y 1950): se omite"
+      ]
+    },
+    {
+      "id": "181074",
+      "sku": "181074",
+      "descripcion": "TINACO 800L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN",
+      "precio": 3099.11,
+      "precioAntes": 3700,
+      "categoria": "Tinacos y cisternas",
+      "paginas": [
+        13,
+        15
+      ],
+      "avisos": []
+    },
+    {
+      "id": "185035",
+      "sku": "185035",
+      "descripcion": "COLADERA ACERO 10cm X 10cm CUADRADA COFLEX PC-301",
+      "precio": 133.28,
+      "categoria": "Plomería",
+      "paginas": [
+        16
+      ],
+      "avisos": []
+    },
+    {
+      "id": "185037",
+      "sku": "185037",
+      "descripcion": "COLADERA CUADRADA CROMADA DE 14cm COFLEX PC-322",
+      "precio": 804.77,
+      "categoria": "Plomería",
+      "paginas": [
+        16
+      ],
+      "avisos": []
+    },
+    {
+      "id": "192410",
+      "sku": "192410",
+      "descripcion": "COLADERA CUADRADA LATON CROMADA COFLEX PC-321",
+      "precio": 480.53,
+      "categoria": "Plomería",
+      "paginas": [
+        16
+      ],
+      "avisos": []
+    },
+    {
+      "id": "185036",
+      "sku": "185036",
+      "descripcion": "COLADERA LATON 10cm X 10cm C-TRAMPA COFLEX PC-310",
+      "precio": 255.72,
+      "categoria": "Plomería",
+      "paginas": [
+        16
+      ],
+      "avisos": []
+    },
+    {
+      "id": "185048",
+      "sku": "185048",
+      "descripcion": "COLADERA LINEAL ACERO INOX 60cm COFLEX PC-552",
+      "precio": 976.14,
+      "categoria": "Plomería",
+      "paginas": [
+        16
+      ],
+      "avisos": []
+    },
+    {
+      "id": "185049",
+      "sku": "185049",
+      "descripcion": "COLADERA LINEAL ACERO INOX 80cm COFLEX PC-553",
+      "precio": 1057.06,
+      "categoria": "Plomería",
+      "paginas": [
+        16
+      ],
+      "avisos": []
+    },
+    {
+      "id": "185050",
+      "sku": "185050",
+      "descripcion": "COLADERA LINEAL PC-530 20cm C-ESPACIO P-INSERTO CERAMICO COFLEX",
+      "precio": 1039.2,
+      "categoria": "Plomería",
+      "paginas": [
+        16
+      ],
+      "avisos": []
+    },
+    {
+      "id": "192409",
+      "sku": "192409",
+      "descripcion": "COLADERA REDONDA LATON CROMADO CLOFEX PC-320",
+      "precio": 331.95,
+      "categoria": "Plomería",
+      "paginas": [
+        16
+      ],
+      "avisos": []
+    },
+    {
+      "id": "144478",
+      "sku": "144478",
+      "descripcion": "COLADERA PARA PISO CON CUPULA PARA AZOTEA URREA 144",
+      "precio": 1168.56,
+      "categoria": "Plomería",
+      "paginas": [
+        16
+      ],
+      "avisos": []
+    },
+    {
+      "id": "117774",
+      "sku": "117774",
+      "descripcion": "RESUMIDERO CROMADO RUGO 4 X 4 46-Z",
+      "precio": 103.23,
+      "categoria": "Plomería",
+      "paginas": [
+        17
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489644",
+      "sku": "489644",
+      "descripcion": "RESUMIDERO CUADRADO 100X100MM ACERO INOX GUNME TA P506G RUGO PREMIUM",
+      "precio": 181.56,
+      "categoria": "Plomería",
+      "paginas": [
+        17
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489645",
+      "sku": "489645",
+      "descripcion": "RESUMIDERO CUADRADO 100X100MM ACERO INOX ROSE G O P506R RUGO PREMIUM",
+      "precio": 207.26,
+      "categoria": "Plomería",
+      "paginas": [
+        17
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489646",
+      "sku": "489646",
+      "descripcion": "RESUMIDERO CUADRADO 100X100MM ACERO INOX ZIRCO NIO P506Z RUGO PREMIUM",
+      "precio": 206.94,
+      "categoria": "Plomería",
+      "paginas": [
+        17
+      ],
+      "avisos": []
+    },
+    {
+      "id": "490580",
+      "sku": "490580",
+      "descripcion": "RESUMIDERO CUADRADO 150X150 ACERO INOX P505C RUGO",
+      "precio": 316.32,
+      "categoria": "Plomería",
+      "paginas": [
+        17
+      ],
+      "avisos": []
+    },
+    {
+      "id": "197386",
+      "sku": "197386",
+      "descripcion": "RESUMIDERO CUADRADO 6 X 6\" 46-AIN NEGRO RUGO",
+      "precio": 406.33,
+      "categoria": "Plomería",
+      "paginas": [
+        17
+      ],
+      "avisos": []
+    },
+    {
+      "id": "188455",
+      "sku": "188455",
+      "descripcion": "RESUMIDERO CUADRADO DE ACERO INOX. RUGO 46-AIC",
+      "precio": 360.88,
+      "categoria": "Plomería",
+      "paginas": [
+        17
+      ],
+      "avisos": []
+    },
+    {
+      "id": "400598",
+      "sku": "400598",
+      "descripcion": "RESUMIDERO CUADRADO LATON 4\" URREA 4005RC",
+      "precio": 299.79,
+      "categoria": "Plomería",
+      "paginas": [
+        17
+      ],
+      "avisos": []
+    },
+    {
+      "id": "182062",
+      "sku": "182062",
+      "descripcion": "RESUMIDERO FIERRO VACIADO 4 C/TAPA*",
+      "precio": 70.15,
+      "categoria": "Plomería",
+      "paginas": [
+        17
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489675",
+      "sku": "489675",
+      "descripcion": "MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A.INOX ROSE GOLD P104R RUGO PREMIUM",
+      "precio": 887.88,
+      "precioAntes": 1044,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "800003",
+      "sku": "800003",
+      "descripcion": "MEZCLADORA MONOMANDO P-LAVABO ACERO INOX CORTA RUGO P104Z",
+      "precio": 930.29,
+      "precioAntes": 1094,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489678",
+      "sku": "489678",
+      "descripcion": "MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A. INOX GUNMETAL P104G RUGO PREMIUM",
+      "precio": 1143.58,
+      "precioAntes": 1345,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489676",
+      "sku": "489676",
+      "descripcion": "MEZCLADORA MONOMANDO P-LAVABO ALTA REDONDA A.INOX CROMO P105C RUGO PREMIUM",
+      "precio": 1022.72,
+      "precioAntes": 1203,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489672",
+      "sku": "489672",
+      "descripcion": "MEZCLADORA MONOMANDO P-LAVABO ALTA DE A.INOX NEGRO P101N RUGO PREMIUM",
+      "precio": 1065.45,
+      "precioAntes": 1253,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "800004",
+      "sku": "800004",
+      "descripcion": "MEZCLADORA MONOMANDO P-LAVABO ACERO INOX CORTA RUGO P105Z",
+      "precio": 1145.95,
+      "precioAntes": 1348,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "800001",
+      "sku": "800001",
+      "descripcion": "MEZCLADORA MONOMANDO P-LAVABO ACERO INOX P101B",
+      "precio": 1055.36,
+      "precioAntes": 1241,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489664",
+      "sku": "489664",
+      "descripcion": "MEZCLADORA MONOMANDO P-FREG A. INOX P- RETRACTIL A CEPILLADO 015FM RUGO PREMIUM",
+      "precio": 1616.33,
+      "precioAntes": 1901,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489665",
+      "sku": "489665",
+      "descripcion": "MEZCLADORA MONOMANDO P-FREG C/SPRAY Y MAN PALANCA CROMO 09FMC RUGO PREMIUM",
+      "precio": 1500.04,
+      "precioAntes": 1764,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489669",
+      "sku": "489669",
+      "descripcion": "MEZCLADORA MONOMANDO P-FREG CPO LATON PICO A.INOX NEGRO P002N RUGO PREMIUM",
+      "precio": 1226.67,
+      "precioAntes": 1443,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489673",
+      "sku": "489673",
+      "descripcion": "MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A.INOX CROMO P104C RUGO PREMIUM",
+      "precio": 822.71,
+      "precioAntes": 967,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489663",
+      "sku": "489663",
+      "descripcion": "MEZCLADORA MONOMANDO P-FREG C/GRIFO RETRACTIL 013FM RUGO PREMIUM",
+      "precio": 1189.99,
+      "precioAntes": 1399,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489668",
+      "sku": "489668",
+      "descripcion": "MEZCLADORA MONOMANDO P-FREG CPO DE LATON PICO A.INOX CROMO P002C RUGO PREMIUM",
+      "precio": 1225.99,
+      "precioAntes": 1442,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489670",
+      "sku": "489670",
+      "descripcion": "MEZCLADORA MONOMANDO P-FREG DE A. INOX NEGRO P003N RUGO PREMIUM",
+      "precio": 1065.45,
+      "precioAntes": 1253,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "489671",
+      "sku": "489671",
+      "descripcion": "MEZCLADORA MONOMANDO P-FREG A.INOX BRUSH P005B RUGO PREMIUM",
+      "precio": 869.17,
+      "precioAntes": 1022,
+      "categoria": "Plomería",
+      "paginas": [
+        18
+      ],
+      "avisos": []
+    },
+    {
+      "id": "401045",
+      "sku": "401045",
+      "descripcion": "BOILER DEPOSITO 38 L MOD.268706 ALTA PRESIÓN GAS LP 1 SERV. A LA VEZ",
+      "precio": 2589.99,
+      "precioAntes": 2950,
+      "categoria": "Calentadores y boilers",
+      "paginas": [
+        19,
+        20
+      ],
+      "avisos": [
+        "corregido a mano: íconos leídos en desorden"
+      ]
+    },
+    {
+      "id": "401163",
+      "sku": "401163",
+      "descripcion": "BOILER DEPOSITO 80 L MOD 268710 ALTA PRESIÓN GAS LP 2 SERV. A LA VEZ",
+      "precio": 3589.99,
+      "precioAntes": 4200,
+      "categoria": "Calentadores y boilers",
+      "paginas": [
+        19,
+        21
+      ],
+      "avisos": [
+        "corregido a mano: íconos leídos en desorden"
+      ]
+    },
+    {
+      "id": "401000",
+      "sku": "401000",
+      "descripcion": "BOILER DEPOSITO 38 L MOD. FORTIS G-10 ALTA PRESIÓN GAS LP 1 SERV. A LA VEZ",
+      "precio": 4339.99,
+      "precioAntes": 4800,
+      "categoria": "Calentadores y boilers",
+      "paginas": [
+        19,
+        22
+      ],
+      "avisos": [
+        "corregido a mano: íconos leídos en desorden"
+      ]
+    },
+    {
+      "id": "401161",
+      "sku": "401161",
+      "descripcion": "BOILER DEPOSITO 60 L MOD 268708 ALTA PRESIÓN GAS LP 1 ½ SERV. A LA VEZ",
+      "precio": 2969.99,
+      "precioAntes": 3450,
+      "categoria": "Calentadores y boilers",
+      "paginas": [
+        19
+      ],
+      "avisos": [
+        "corregido a mano: íconos leídos en desorden"
+      ]
+    },
+    {
+      "id": "897689",
+      "sku": "897689",
+      "descripcion": "BOILER DE PASO 1 1/2 SERV. MOD. CPI-08 ALTA PRESIÓN GAS LP 1 ½ SERV. A LA VEZ",
+      "precio": 2799.99,
+      "precioAntes": 3200,
+      "categoria": "Calentadores y boilers",
+      "paginas": [
+        23,
+        28
+      ],
+      "avisos": []
+    },
+    {
+      "id": "401191",
+      "sku": "401191",
+      "descripcion": "BOILER DE PASO 2 SERV MOD.CPI-12 ALTA PRESIÓN GAS LP 2 SERV. A LA VEZ",
+      "precio": 4339.99,
+      "precioAntes": 4800,
+      "categoria": "Calentadores y boilers",
+      "paginas": [
+        23,
+        28
+      ],
+      "avisos": []
+    },
+    {
+      "id": "101825",
+      "sku": "101825",
+      "descripcion": "BOILER DE PASO 1 SERV. MOD. CPI06 BAJA PRESIÓN GAS LP 1 SERV. A LA VEZ",
+      "precio": 1499.99,
+      "precioAntes": 1950,
+      "categoria": "Calentadores y boilers",
+      "paginas": [
+        23,
+        26
+      ],
+      "avisos": []
+    },
+    {
+      "id": "125132",
+      "sku": "125132",
+      "descripcion": "BOILER DE PASO MOD. FLUX BAJA PRESIÓN GAS LP 1 SERV. A LA VEZ",
+      "precio": 1169.99,
+      "precioAntes": 1350,
+      "categoria": "Calentadores y boilers",
+      "paginas": [
+        23,
+        28
+      ],
+      "avisos": []
+    },
+    {
+      "id": "401160",
+      "sku": "401160",
+      "descripcion": "BOILER ELECTRICO 60 L MOD. FORTIS E-15 220V ALTA PRESIÓN 1 ½ SERV. A LA VEZ",
+      "precio": 5999,
+      "categoria": "Calentadores y boilers",
+      "paginas": [
+        24
+      ],
+      "avisos": [
+        "corregido a mano: íconos leídos en desorden"
+      ]
+    },
+    {
+      "id": "723837",
+      "sku": "723837",
+      "descripcion": "BOTE DE BASURA 15L DOBLE MECANISMO PEDAL ACERO INOX",
+      "precio": 697.35,
+      "precioAntes": 775,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        24
+      ],
+      "avisos": []
+    },
+    {
+      "id": "723838",
+      "sku": "723838",
+      "descripcion": "BOTE DE BASURA GRANDE 50L C-TAPA BALANCIN",
+      "precio": 579.13,
+      "precioAntes": 643,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        24
+      ],
+      "avisos": []
+    },
+    {
+      "id": "723840",
+      "sku": "723840",
+      "descripcion": "BOTE DE BASURA GRANDE CON TAPA Y RUEDA P-EXTERIOR 125LTS NEGRO",
+      "precio": 934.99,
+      "precioAntes": 1038,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        24
+      ],
+      "avisos": []
+    },
+    {
+      "id": "723836",
+      "sku": "723836",
+      "descripcion": "BOTE DE BASURA 42L NEGRO BALANCIN FRONTAL",
+      "precio": 766.35,
+      "precioAntes": 852,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        24
+      ],
+      "avisos": []
+    },
+    {
+      "id": "723839",
+      "sku": "723839",
+      "descripcion": "BOTE PARA BASURA 14 L CHICO C-TAPA BALANCIN GRIS",
+      "precio": 244.3,
+      "precioAntes": 272,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        24
+      ],
+      "avisos": []
+    },
+    {
+      "id": "555588",
+      "sku": "555588",
+      "descripcion": "AFER CALENTADOR ELECTRICO CUARZO 800W AFER",
+      "precio": 269.99,
+      "precioAntes": 300,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        25,
+        26
+      ],
+      "avisos": []
+    },
+    {
+      "id": "296999",
+      "sku": "296999",
+      "descripcion": "CALENTADOR MOVIL FENIX PLEGABLE FNXN TANQUE GAS 9KG",
+      "precio": 2699.99,
+      "precioAntes": 3420,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        25
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250088",
+      "sku": "250088",
+      "descripcion": "AMBAR línea Minimalista Suspendido Compatible con lavabos Cuadrato,Miro, piazza, Dalia GABINETE AMBAR SUSPENDIDO ROBLE TABACO 52X40X48CM",
+      "precio": 2181.35,
+      "precioAntes": 2990,
+      "categoria": "Baño",
+      "paginas": [
+        26
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250089",
+      "sku": "250089",
+      "descripcion": "AMBAR línea Minimalista Suspendido Compatible con lavabos Cuadrato,Miro, piazza, Dalia GABINETE AMBAR SUSPENDIDO ROBLE SANTANA 52X40X48CM",
+      "precio": 2265.25,
+      "precioAntes": 3203,
+      "categoria": "Baño",
+      "paginas": [
+        26
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250087",
+      "sku": "250087",
+      "descripcion": "GEMA línea Minimalista Suspendido Compatible con lavabos NIZA GABINETE ENCINO POLAR 60x40x48",
+      "precio": 2462.04,
+      "precioAntes": 3438,
+      "categoria": "Baño",
+      "paginas": [
+        27
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250101",
+      "sku": "250101",
+      "descripcion": "CRISTAL línea Minimalista De piso Compatible con lavabos Cuadrato GABINETE CRISTAL ROBLE TABACO P-LAVABO CUADRATO",
+      "precio": 2707.61,
+      "precioAntes": 3250,
+      "categoria": "Baño",
+      "paginas": [
+        27
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250103",
+      "sku": "250103",
+      "descripcion": "MISTRAL HUESO c/ Lavabo TAMAYO LAVABO SOBRE CUBIERTA TAMAYO NEGRO",
+      "precio": 3144.99,
+      "precioAntes": 3700,
+      "categoria": "Baño",
+      "paginas": [
+        27
+      ],
+      "avisos": [
+        "varios SKU: 250117"
+      ]
+    },
+    {
+      "id": "103008",
+      "sku": "103008",
+      "descripcion": "MATIZ línea Clásica Nebraska MEDIDA 60X70CM ESPEJO MATIZ NEBRASKA 60X70CM",
+      "precio": 762.47,
+      "precioAntes": 1090,
+      "categoria": "Baño",
+      "paginas": [
+        29
+      ],
+      "avisos": []
+    },
+    {
+      "id": "791098",
+      "sku": "791098",
+      "descripcion": "IMPERMEABILIZANTE 7 AÑOS IMPERTERMO 19 LTS FIBRATADO BLANCO",
+      "precio": 849.99,
+      "precioAntes": 950,
+      "categoria": "Construcción",
+      "paginas": [
+        29,
+        34
+      ],
+      "avisos": [
+        "corregido a mano: texto duplicado en dos capas"
+      ]
+    },
+    {
+      "id": "171162",
+      "sku": "171162",
+      "descripcion": "IMPERMEABILIZANTE TERMOMAX 5 AÑOS 19 L",
+      "precio": 599.99,
+      "precioAntes": 680,
+      "categoria": "Construcción",
+      "paginas": [
+        30,
+        31
+      ],
+      "avisos": [
+        "corregido a mano: capa oculta: la etiqueta visible es TERMOMAX"
+      ]
+    },
+    {
+      "id": "639899",
+      "sku": "639899",
+      "descripcion": "IMPERMEABILIZANTE IMPAC 5000 ROJO TERRACOTA 19 LTS C/FIB",
+      "precio": 1349.99,
+      "categoria": "Construcción",
+      "paginas": [
+        30
+      ],
+      "avisos": []
+    },
+    {
+      "id": "006399",
+      "sku": "006399",
+      "descripcion": "IMPERMEABILIZANTE 5 AÑOS IMPAC 19 LTS FIBRATADO BLANCO",
+      "precio": 989.99,
+      "precioAntes": 1115,
+      "categoria": "Construcción",
+      "paginas": [
+        32,
+        33
+      ],
+      "avisos": [
+        "corregido a mano: capa oculta: la etiqueta visible es IMPAC"
+      ]
+    },
+    {
+      "id": "6398",
+      "sku": "6398",
+      "descripcion": "GRATIS GALÓN 3.75 L EN LA COMPRA DE CUBETA DE 19 L",
+      "categoria": "Construcción",
+      "paginas": [
+        32
+      ],
+      "avisos": [
+        "sin precio"
+      ]
+    },
+    {
+      "id": "250085",
+      "sku": "250085",
+      "descripcion": "WENGUE c/ Lavabo Marcela Gabinete Rubí Wengue Lavabo 4\" Marcela Blanco Mezcladora Suchiate",
+      "precio": 1832.22,
+      "precioAntes": 2035,
+      "categoria": "Baño",
+      "paginas": [
+        35
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250086",
+      "sku": "250086",
+      "descripcion": "NORDICO c/ Lavabo Marcela Gabinete Rubí Nordico Lavabo 4\" Marcela Blanco Mezcladora Suchiate",
+      "precio": 1889.99,
+      "precioAntes": 2100,
+      "categoria": "Baño",
+      "paginas": [
+        35
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250105",
+      "sku": "250105",
+      "descripcion": "línea Minimalista CUADRATO Sobreponer Para Gabinete Cristal o Gabinete flotante Ámbar LAVABO CUADRATO SOBREPONER NEGRO P/MONOMANDO",
+      "precio": 1169.99,
+      "precioAntes": 1300,
+      "categoria": "Baño",
+      "paginas": [
+        36
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250081",
+      "sku": "250081",
+      "descripcion": "línea Minimalista CUADRATO Sobreponer Para Gabinete Cristal o Gabinete flotante Ámbar LAVABO CUADRATO SOBREPONER BLANCO P/MONOMANDO",
+      "precio": 989.99,
+      "precioAntes": 1100,
+      "categoria": "Baño",
+      "paginas": [
+        36
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250080",
+      "sku": "250080",
+      "descripcion": "línea Minimalista CUADRATO Sobreponer Para Gabinete Cristal o Gabinete flotante Ámbar LAVABO CUADRATO SOBREPONER MARFIL P/MONOMANDO",
+      "precio": 1025.76,
+      "precioAntes": 1140,
+      "categoria": "Baño",
+      "paginas": [
+        36
+      ],
+      "avisos": []
+    },
+    {
+      "id": "122199",
+      "sku": "122199",
+      "descripcion": "SILLA PLEGABLE BLANCA JM-X53",
+      "precio": 375,
+      "precioAntes": 415,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        37,
+        38
+      ],
+      "avisos": [
+        "precio sin centavos"
+      ]
+    },
+    {
+      "id": "122195",
+      "sku": "122195",
+      "descripcion": "MESA PLEGABLE TIPO PORTAFOLIO BLANCA 1.80M",
+      "precio": 785,
+      "precioAntes": 979,
+      "categoria": "Hogar y jardín",
+      "paginas": [
+        37,
+        38
+      ],
+      "avisos": [
+        "precio sin centavos"
+      ]
+    },
+    {
+      "id": "317164",
+      "sku": "317164",
+      "descripcion": "PALA CARBONERA MANGO MADERA PUÑO Y MOD.TRUPER 17164",
+      "precio": 326.8,
+      "precioAntes": 385,
+      "categoria": "Construcción",
+      "paginas": [
+        39
+      ],
+      "avisos": []
+    },
+    {
+      "id": "317161",
+      "sku": "317161",
+      "descripcion": "PALA CUADRADA PCY-P TRUPER 17161",
+      "precio": 235.21,
+      "precioAntes": 307,
+      "categoria": "Construcción",
+      "paginas": [
+        39
+      ],
+      "avisos": []
+    },
+    {
+      "id": "182027",
+      "sku": "182027",
+      "descripcion": "1\" PROTECTOR P-TUBO 1.83 M",
+      "precio": 39.99,
+      "categoria": "Plomería",
+      "paginas": [
+        40
+      ],
+      "avisos": []
+    },
+    {
+      "id": "182037",
+      "sku": "182037",
+      "descripcion": "3/4\" PROTECTOR P-TUBO 1.83 M",
+      "precio": 29.99,
+      "precioAntes": 36,
+      "categoria": "Plomería",
+      "paginas": [
+        40
+      ],
+      "avisos": []
+    },
+    {
+      "id": "182040",
+      "sku": "182040",
+      "descripcion": "1/2\" PROTECTOR P-TUBO 1.83 M",
+      "precio": 24.99,
+      "precioAntes": 33,
+      "categoria": "Plomería",
+      "paginas": [
+        41
+      ],
+      "avisos": []
+    },
+    {
+      "id": "182026",
+      "sku": "182026",
+      "descripcion": "2\" PROTECTOR P-TUBO 1.83 M",
+      "precio": 114.99,
+      "categoria": "Plomería",
+      "paginas": [
+        41
+      ],
+      "avisos": []
+    },
+    {
+      "id": "182025",
+      "sku": "182025",
+      "descripcion": "1 1/2\" PROTECTOR P-TUBO 1.83 M",
+      "precio": 79.99,
+      "categoria": "Plomería",
+      "paginas": [
+        42
+      ],
+      "avisos": [
+        "corregido a mano: fracción 1½\" en piezas"
+      ]
+    },
+    {
+      "id": "182026-2",
+      "sku": "182026",
+      "descripcion": "1 1/4\" PROTECTOR P-TUBO 1.83 M",
+      "precio": 69.99,
+      "categoria": "Plomería",
+      "paginas": [
+        42
+      ],
+      "avisos": [
+        "corregido a mano: fracción 1¼\" en piezas; el PDF repite el SKU del protector de 2\""
+      ]
+    },
+    {
+      "id": "179588",
+      "sku": "179588",
+      "descripcion": "PUERTA LAMINADA 85cm X 2.13m MIXTA PARA EXTERIOR BLANCA",
+      "precio": 2346.39,
+      "precioAntes": 2607,
+      "categoria": "Puertas",
+      "paginas": [
+        43
+      ],
+      "avisos": []
+    },
+    {
+      "id": "179563",
+      "sku": "179563",
+      "descripcion": "PUERTA LAMINADA 90cm X 2.13m 9 VENTANAS PARA EXTERIOR BLANCA",
+      "precio": 3967.37,
+      "precioAntes": 4408,
+      "categoria": "Puertas",
+      "paginas": [
+        43
+      ],
+      "avisos": []
+    },
+    {
+      "id": "179581",
+      "sku": "179581",
+      "descripcion": "PUERTA MEDIA LUNA 90cm X 2.13m VENTANA PARA EXTERIOR BLANCA LAMINADA",
+      "precio": 3640.95,
+      "precioAntes": 4045,
+      "categoria": "Puertas",
+      "paginas": [
+        44
+      ],
+      "avisos": []
+    },
+    {
+      "id": "328147",
+      "sku": "328147",
+      "descripcion": "REVOLVEDORA DE CEMENTO A GASOLNA 1/2 SACO PRETUL MOD. RECE-160P 28147",
+      "precio": 9956.63,
+      "categoria": "Construcción",
+      "paginas": [
+        44
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250118",
+      "sku": "250118",
+      "descripcion": "línea Premium CARDIEL Alargado Blanco SANITARIO ONE PIECE blanco c/ boton superior 5 LPD trampa oculta",
+      "precio": 3059.99,
+      "precioAntes": 3400,
+      "categoria": "Baño",
+      "paginas": [
+        45
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250104",
+      "sku": "250104",
+      "descripcion": "AVA línea Premium Alargada negro SANITARIO ONE PIECE NEGRO c/ manija lateral 4.8 LPD 3\" Altura CONFORT PLUS",
+      "precio": 3144.99,
+      "precioAntes": 3700,
+      "categoria": "Baño",
+      "paginas": [
+        45
+      ],
+      "avisos": []
+    },
+    {
+      "id": "250034",
+      "sku": "250034",
+      "descripcion": "TULIPÁN línea básica Redondo Blanco TAZA REDONDA PLUS BLANCO TANQUE BLANCO 4.8LPD 3\" c/manija frontal Altura Confortable",
+      "precio": 1934.99,
+      "precioAntes": 2150,
+      "categoria": "Baño",
+      "paginas": [
+        45
+      ],
+      "avisos": [
+        "varios SKU: 250028"
+      ]
+    },
+    {
+      "id": "250052",
+      "sku": "250052",
+      "descripcion": "FIORE línea elite Alargada Marfil TAZA ALARGADA MARFIL 3.8 LPD TANQUE MARFIL 3.8LPD 3\" c/ botón superior",
+      "precio": 2499.79,
+      "precioAntes": 2940,
+      "categoria": "Baño",
+      "paginas": [
+        46
+      ],
+      "avisos": [
+        "varios SKU: 250067"
+      ]
+    },
+    {
+      "id": "250049",
+      "sku": "250049",
+      "descripcion": "FIORE línea elite Alargada Blanco TAZA ALARGADA BLANCO 3.8 LPD TANQUE BLANCO 3.8LPD 3\" c/ botón superior",
+      "precio": 2174.74,
+      "precioAntes": 2558,
+      "categoria": "Baño",
+      "paginas": [
+        46
+      ],
+      "avisos": [
+        "varios SKU: 250066"
+      ]
+    },
+    {
+      "id": "103779",
+      "sku": "103779",
+      "descripcion": "SISTEMA INTEGRAL 1/2 HP TRUPER 103779 (30 L/min)",
+      "precio": 1199.99,
+      "precioAntes": 1500,
+      "categoria": "Plomería",
+      "paginas": [
+        46
+      ],
+      "avisos": []
+    },
+    {
+      "id": "140102",
+      "sku": "140102",
+      "descripcion": "20 KG TANQUE DE GAS",
+      "precio": 1672.5,
+      "precioAntes": 2053,
+      "categoria": "Tanques de gas",
+      "paginas": [
+        47
+      ],
+      "avisos": []
+    },
+    {
+      "id": "401030",
+      "sku": "401030",
+      "descripcion": "30 KG TANQUE DE GAS",
+      "precio": 2099.99,
+      "precioAntes": 2490,
+      "categoria": "Tanques de gas",
+      "paginas": [
+        47
+      ],
+      "avisos": []
+    },
+    {
+      "id": "401201",
+      "sku": "401201",
+      "descripcion": "45 KG TANQUE DE GAS",
+      "precio": 3299.99,
+      "precioAntes": 3981,
+      "categoria": "Tanques de gas",
+      "paginas": [
+        48
+      ],
+      "avisos": []
+    },
+    {
+      "id": "401020",
+      "sku": "401020",
+      "descripcion": "TANQUE 120L ESTACIONARIO",
+      "precio": 6349.99,
+      "precioAntes": 7360,
+      "categoria": "Tanques de gas",
+      "paginas": [
+        48
+      ],
+      "avisos": []
+    },
+    {
+      "id": "401019",
+      "sku": "401019",
+      "descripcion": "TANQUE 180L ESTACIONARIO",
+      "precio": 6749.99,
+      "precioAntes": 7800,
+      "categoria": "Tanques de gas",
+      "paginas": [
+        48
+      ],
+      "avisos": []
+    }
+  ]
+}
