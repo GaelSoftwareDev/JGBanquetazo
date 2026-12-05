@@ -92,7 +92,7 @@ Las Fases 5–7 de abajo corresponden al plan CANACO y quedan sustituidas por JG
 | D5 | `impeccable`, `ui-ux-pro-max`, `design-system`, `brand` instaladas en el repo |
 | D6 | Sin Preact: Astro + TypeScript + JavaScript nativo + page-flip |
 | D7 | Dos flujos de entrada: (A) un PDF completo; (B) varios PDF e imágenes por comercio |
-| D8 | Lienzo 3:2 horizontal (1296×864, tabloide de JG); ajuste proporcional sin recortar; se revisa con materiales nuevos |
+| D8 | Lienzo 3:2 horizontal (1296×864, tabloide de JG); ajuste proporcional sin recortar; se revisa con materiales nuevos. **Actualizado 2026-12-05:** la revista editorial de JG usa lienzo vertical 2:3 (864×1296), 4 productos por página |
 
 ### Pasos (actualizados según D1–D8)
 1. `../banquetazo-2026/`, `git init -b main`, `.gitignore`, `.gitattributes` (LF), `.nvmrc` (24).

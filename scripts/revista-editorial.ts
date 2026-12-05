@@ -11,7 +11,7 @@
  * Salidas:
  * - --descargar: content/fuentes/jg/fotos/<id>.webp desde la URL oficial de cada ficha (recorte opcional, fondo blanco,
  *   máx. 900 px). Sin --forzar no vuelve a bajar las que ya existen.
- * - content/fuentes/jg/revista/*.webp: una página por cada 6 productos de una categoría (lienzo 3:2 a 1.5x).
+ * - content/fuentes/jg/revista/*.webp: una página por cada 4 productos de una categoría (lienzo vertical 2:3 a 1.5x).
  * - content/catalogo.json → secciones: una por categoría, con una zona tocable por tarjeta.
  * - docs/REVISTA_EDITORIAL.md: inventario de productos y fotos, procedencia, productos sin foto y trazabilidad.
  * El motor de la revista (pipeline y visor) no cambia: las páginas son una fuente de tipo "imagenes".
@@ -30,8 +30,9 @@ export const POR_PAGINA = 4;
 const DESTACADOS = 8;
 export const CATEGORIAS = ['Tinacos y cisternas', 'Calentadores y boilers', 'Plomería', 'Baño', 'Construcción', 'Hogar y jardín', 'Puertas', 'Tanques de gas'];
 
-// Lienzo de la revista (1296×864) dibujado a 1.5x para que la lupa tenga detalle
-const LIENZO = { ancho: 1296, alto: 864 };
+// Lienzo vertical de la revista (864×1296, 2:3) dibujado a 1.5x para que la lupa tenga detalle
+export const LIENZO = { ancho: 864, alto: 1296 };
+const CABECERA = 150;
 const S = 1.5;
 const COLOR = { azul: '#064BA9', marino: '#002E70', amarillo: '#FFDA00', blanco: '#FFFFFF', tinta: '#19283A', tinta2: '#526171', tenue: '#EAF1FA', borde: '#D5DEE9' };
 import { ilustracion } from './revista/ilustraciones.ts';
@@ -111,8 +112,8 @@ const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 const pesos = (n: number) => `$${n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const escapar = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** Retícula de tarjetas en unidades del lienzo (1296×864). */
-export const RETICULA = { x: 32, y: 120, ancho: 1232, alto: 700, columnas: 2, filas: 2, separacion: 20 };
+/** Retícula de tarjetas en unidades del lienzo (864×1296): una columna de 4. */
+export const RETICULA = { x: 32, y: 174, ancho: 800, alto: 1076, columnas: 1, filas: 4, separacion: 16 };
 export function tarjeta(i: number) {
   const { x, y, ancho, alto, columnas, filas, separacion } = RETICULA;
   const w = (ancho - separacion * (columnas - 1)) / columnas;
@@ -202,17 +203,17 @@ async function dibujarTarjeta(p: Producto, caja: ReturnType<typeof tarjeta>, cap
   const { x, y, ancho, alto } = caja;
   const m = 16;
   // Foto a la izquierda, datos a la derecha
-  const foto = { x: x + m, y: y + m, ancho: 260, alto: alto - 2 * m };
+  const foto = { x: x + m, y: y + m, ancho: 230, alto: alto - 2 * m };
   const tx = foto.x + foto.ancho + 20;
   const tAncho = x + ancho - m - tx;
-  const dibujo = Math.min(foto.ancho, foto.alto) - 60;
+  const dibujo = Math.min(foto.ancho, foto.alto) - 56;
   capas.push({
     input: svg(
       `<rect x="1" y="1" width="${ancho - 2}" height="${alto - 2}" rx="14" fill="${COLOR.blanco}" stroke="${COLOR.borde}" stroke-width="2"/>` +
         (p.ficha.foto
           ? ''
           : `<rect x="${m}" y="${m}" width="${foto.ancho}" height="${foto.alto}" rx="10" fill="${COLOR.tenue}"/>` +
-            `<svg x="${m + (foto.ancho - dibujo) / 2}" y="${m + 20}" width="${dibujo}" height="${dibujo}" viewBox="0 0 120 120">${ilustracion(p.descripcion)}</svg>`),
+            `<svg x="${m + (foto.ancho - dibujo) / 2}" y="${m + 12}" width="${dibujo}" height="${dibujo}" viewBox="0 0 120 120">${ilustracion(p.descripcion)}</svg>`),
       ancho,
       alto,
     ),
@@ -238,12 +239,14 @@ async function dibujarTarjeta(p: Producto, caja: ReturnType<typeof tarjeta>, cap
     capas.push({ input: t.data, left: px(tx), top: px(cy) });
     cy += t.alto + 6;
   }
-  if (p.sku) {
-    const sku = await texto(`SKU ${p.sku}`, LETRA.normal, 16, COLOR.tinta2);
-    capas.push({ input: sku.data, left: px(tx), top: px(cy) });
-    cy += sku.alto + 8;
+  // SKU y precio anterior en un renglón: la esquina inferior derecha queda libre para el botón "Pedir" del visor
+  const linea = [p.sku && `SKU ${p.sku}`, p.precioAntes !== undefined && `Antes <s>${escapar(pesos(p.precioAntes))}</s>`].filter(Boolean).join('   ·   ');
+  if (linea) {
+    const t = await texto(linea, LETRA.normal, 18, COLOR.tinta2);
+    capas.push({ input: t.data, left: px(tx), top: px(cy) });
+    cy += t.alto + 8;
   }
-  const nombre = await textoAjustado(p.descripcion, LETRA.texto, [24, 22, 20], COLOR.tinta, tAncho, 4);
+  const nombre = await textoAjustado(p.descripcion, LETRA.texto, [24, 22, 20], COLOR.tinta, tAncho, 3);
   capas.push({ input: nombre.data, left: px(tx), top: px(cy) });
 
   // Precio: amarillo con texto marino (9.4:1); el anterior, tachado, solo si el tabloide lo imprime sin contradicción
@@ -255,33 +258,28 @@ async function dibujarTarjeta(p: Producto, caja: ReturnType<typeof tarjeta>, cap
   const etiquetaAncho = Math.min(tAncho, precio.ancho + 28);
   capas.push({ input: svg(`<rect width="${etiquetaAncho}" height="${etiquetaAlto}" rx="10" fill="${COLOR.amarillo}"/>`, etiquetaAncho, etiquetaAlto), left: px(tx), top: px(base - etiquetaAlto) });
   capas.push({ input: precio.data, left: px(tx + 14), top: px(base - etiquetaAlto + (etiquetaAlto - precio.alto) / 2) });
-  if (p.precioAntes !== undefined) {
-    const antes = await texto(`Antes <s>${escapar(pesos(p.precioAntes))}</s>`, LETRA.normal, 20, COLOR.tinta2);
-    capas.push({ input: antes.data, left: px(tx), top: px(base - etiquetaAlto - antes.alto - 6) });
-  }
 }
 
 async function dibujarPagina(pagina: ReturnType<typeof paginar>[number], vigencia: string, logo: Buffer): Promise<Buffer> {
   const { ancho, alto } = LIENZO;
+  // Cabecera: logo y vigencia arriba; la categoría abajo, grande
   const capas: OverlayOptions[] = [
-    { input: svg(`<rect width="${ancho}" height="96" fill="${COLOR.marino}"/><rect y="96" width="${ancho}" height="4" fill="${COLOR.amarillo}"/>`, ancho, alto), left: 0, top: 0 },
+    { input: svg(`<rect width="${ancho}" height="${CABECERA}" fill="${COLOR.marino}"/><rect y="${CABECERA}" width="${ancho}" height="5" fill="${COLOR.amarillo}"/>`, ancho, alto), left: 0, top: 0 },
   ];
   const logoAlto = 44;
   const logoImg = await sharp(logo).resize({ height: px(logoAlto) }).toBuffer({ resolveWithObject: true });
-  capas.push({ input: logoImg.data, left: px(32), top: px((96 - logoAlto) / 2) });
-  const titulo = await texto(escapar(pagina.categoria + (pagina.total > 1 ? ` · ${pagina.n} de ${pagina.total}` : '')), LETRA.titulo, 40, COLOR.blanco);
-  const tx = 32 + logoImg.info.width / S + 32;
-  capas.push({ input: svg(`<rect width="2" height="48" fill="${COLOR.azul}"/>`, 2, 48), left: px(tx - 16), top: px(24) });
-  capas.push({ input: titulo.data, left: px(tx), top: px((96 - titulo.alto) / 2) });
+  capas.push({ input: logoImg.data, left: px(32), top: px(22) });
   const pild = await texto(escapar(vigencia), LETRA.titulo, 22, COLOR.marino);
   const pw = pild.ancho + 32;
-  capas.push({ input: svg(`<rect width="${pw}" height="40" rx="20" fill="${COLOR.amarillo}"/>`, pw, 40), left: px(ancho - 32 - pw), top: px(28) });
-  capas.push({ input: pild.data, left: px(ancho - 32 - pw + 16), top: px(28 + (40 - pild.alto) / 2) });
+  capas.push({ input: svg(`<rect width="${pw}" height="40" rx="20" fill="${COLOR.amarillo}"/>`, pw, 40), left: px(ancho - 32 - pw), top: px(24) });
+  capas.push({ input: pild.data, left: px(ancho - 32 - pw + 16), top: px(24 + (40 - pild.alto) / 2) });
+  const titulo = await texto(escapar(pagina.categoria + (pagina.total > 1 ? ` · ${pagina.n} de ${pagina.total}` : '')), LETRA.titulo, 46, COLOR.blanco);
+  capas.push({ input: titulo.data, left: px(32), top: px(84) });
 
   for (const [i, p] of pagina.productos.entries()) await dibujarTarjeta(p, tarjeta(i), capas);
 
-  const pie = await texto('Precios en pesos mexicanos. Existencias sujetas a cambio. Fotos de los sitios oficiales de cada marca; sin foto oficial, imagen ilustrativa.', LETRA.normal, 12, COLOR.tinta2);
-  capas.push({ input: pie.data, left: px(32), top: px(alto - 30) });
+  const pie = await texto('Precios en pesos mexicanos. Existencias sujetas a cambio. Fotos de los sitios oficiales de cada marca; sin foto oficial, imagen ilustrativa.', LETRA.normal, 12, COLOR.tinta2, { ancho: 800, alinear: 'centre' });
+  capas.push({ input: pie.data, left: px((ancho - pie.ancho) / 2), top: px(alto - 32) });
 
   return sharp({ create: { width: px(ancho), height: px(alto), channels: 3, background: '#F4F7FB' } })
     .composite(capas)
@@ -416,6 +414,7 @@ export async function generar(opciones: { descargar?: boolean; forzar?: boolean 
   const s = secciones(paginas, fichas.vigencia, destacados(productos));
   const ruta = 'content/catalogo.json';
   const catalogo = JSON.parse(await readFile(ruta, 'utf8'));
+  catalogo.revista.lienzo = LIENZO;
   catalogo.secciones = s;
   await writeFile(ruta, `${JSON.stringify(catalogo, null, 2)}\n`);
   await writeFile('docs/REVISTA_EDITORIAL.md', informe(productos, paginas, fichas.vigencia));

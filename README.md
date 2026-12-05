@@ -29,7 +29,7 @@ El esquema está en `src/lib/esquema.ts`. Un dato inválido detiene el build con
 | `sitio` | Título y descripción para buscadores y vista previa |
 | `tienda` | JG Ferretería: ciudad, lema, WhatsApp (`52` + 10 dígitos) y redes oficiales (https) |
 | `evento` | Banquetazo Comercial 2026. `fechas` solo si son oficiales; `selloAutorizado: true` solo con permiso para usar su logo |
-| `revista` | Título y lienzo 3:2 (1296×864) |
+| `revista` | Título y lienzo de página (revista JG: vertical 2:3, 864×1296; lo escribe `npm run revista`) |
 | `secciones` | Grupos de páginas de la revista, cada uno con su `categoria`, su `fuente` (PDF con rango `paginas: [desde, hasta]`, o imágenes), su `vigencia` y sus zonas tocables |
 | `promociones` | Banners con `campana`, `titulo` (texto del banner), `archivo` y su `vigencia` propia |
 

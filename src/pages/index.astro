@@ -362,8 +362,8 @@ const campanas = [...new Set(promociones.map((p) => `${p.campana}|${p.desde}|${p
   .portada__hojas {
     position: relative;
     display: block;
-    width: 100%;
-    max-width: 560px;
+    /* La página es vertical: se limita por alto para que la portada no crezca de más */
+    width: min(100%, 340px, 42svh);
     transition: transform var(--dur-fast) ease-out;
   }
 

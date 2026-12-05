@@ -39,7 +39,8 @@ describe('revista editorial', () => {
     const t = Array.from({ length: 4 }, (_, i) => tarjeta(i));
     expect(t[3]!.x + t[3]!.ancho).toBeCloseTo(RETICULA.x + RETICULA.ancho);
     expect(t[3]!.y + t[3]!.alto).toBeCloseTo(RETICULA.y + RETICULA.alto);
-    expect(t[1]!.x).toBeGreaterThan(t[0]!.x + t[0]!.ancho);
+    const encima = (a: (typeof t)[number], b: (typeof t)[number]) => a.x < b.x + b.ancho && b.x < a.x + a.ancho && a.y < b.y + b.alto && b.y < a.y + a.alto;
+    for (const [i, a] of t.entries()) for (const b of t.slice(i + 1)) expect(encima(a, b)).toBe(false);
   });
 
   it('zonas: una por tarjeta con SKU, precios del tabloide y destacados por descuento; válidas para el esquema', () => {
