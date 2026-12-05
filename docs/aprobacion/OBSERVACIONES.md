@@ -8,8 +8,8 @@ Generado por `scripts/aprobacion-comercial.ts`. Cada punto necesita una respuest
 - ✅ 141 de 141 etiquetas: SKU, precio de oferta y precio anterior aparecen tal cual en el texto de su página. Las 20 corregidas a mano se revisan en el recorte.
 - ✅ Sin duplicados accidentales: 119 ids únicos. SKU repetido a propósito: 182026 (182026, 182026-2: el PDF usa el mismo SKU para dos medidas con precios distintos).
 - ✅ 81 productos con precio anterior, todos impresos igual en cada etiqueta y mayores que la oferta; 38 sin precio anterior.
-- ✅ content/catalogo.json: 119 zonas, una por producto, con el mismo precio de oferta y anterior que el tabloide.
-- ✅ El sitio construido (dist/index.html) muestra el precio de oferta de cada producto con precio.
+- ✅ content/catalogo.json: 48 zonas, una por producto con foto, con el mismo precio de oferta y anterior que el tabloide; los 71 sin foto no se publican.
+- ✅ El sitio construido (dist/index.html) muestra el precio de oferta de cada producto publicado con precio.
 
 ## Precios y datos por confirmar (19)
 

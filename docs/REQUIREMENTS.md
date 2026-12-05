@@ -70,7 +70,7 @@ Reglas transversales:
 ## 3. Contenido
 
 - **Precios:** solo con vigencia confirmada por JG. Los del tabloide tienen vigencia comercial confirmada del 4 al 7 de diciembre de 2026 (`content/fuentes/jg/fichas.json`); la fecha impresa de noviembre no se usa.
-- **Fotos de producto:** solo del modelo exacto (o línea + capacidad + color), de fuentes oficiales, con procedencia registrada. Sin coincidencia segura, la tarjeta muestra una ilustración genérica del tipo de producto (dibujo propio, "Imagen ilustrativa"), nunca la foto de otro modelo.
+- **Fotos de producto:** solo del modelo exacto (o línea + capacidad + color), de fuentes oficiales, con procedencia registrada. Sin coincidencia segura, el producto no se publica en la revista; nunca se usa la foto de otro modelo.
 - **Fechas:** las de Mega Fin (4 al 7 de diciembre) son de la campaña de JG. No se presentan como fechas del Banquetazo.
 
 ## 4. Criterios de aceptación del lanzamiento

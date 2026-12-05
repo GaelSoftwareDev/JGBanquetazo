@@ -57,19 +57,6 @@
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
-          "titulo": "IUSA — TINACO 600L EQUIPADO CON HERRAJES DE INSTALACIÓN",
-          "sku": "224823",
-          "precioImpreso": true,
-          "precio": 1844.99,
-          "precioAntes": 2086
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
           "titulo": "Rotoplas — TINACO VERTICAL 1,000L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5",
           "sku": "181081",
           "precioImpreso": true,
@@ -78,7 +65,7 @@
         {
           "pagina": 1,
           "x": 3.7,
-          "y": 55.56,
+          "y": 34.49,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -90,7 +77,7 @@
         {
           "pagina": 1,
           "x": 3.7,
-          "y": 76.62,
+          "y": 55.56,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -102,22 +89,9 @@
           "precioAntes": 5100
         },
         {
-          "pagina": 2,
+          "pagina": 1,
           "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Resistec — TINACO 1,100L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5",
-          "sku": "181076",
-          "precioImpreso": true,
-          "precio": 2048.96,
-          "precioAntes": 2600
-        },
-        {
-          "pagina": 2,
-          "x": 3.7,
-          "y": 34.49,
+          "y": 76.62,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -131,7 +105,7 @@
         {
           "pagina": 2,
           "x": 3.7,
-          "y": 55.56,
+          "y": 13.43,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -145,7 +119,7 @@
         {
           "pagina": 2,
           "x": 3.7,
-          "y": 76.62,
+          "y": 34.49,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -155,9 +129,9 @@
           "precio": 1649.99
         },
         {
-          "pagina": 3,
+          "pagina": 2,
           "x": 3.7,
-          "y": 13.43,
+          "y": 55.56,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -167,9 +141,9 @@
           "precio": 3149.99
         },
         {
-          "pagina": 3,
+          "pagina": 2,
           "x": 3.7,
-          "y": 34.49,
+          "y": 76.62,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -181,7 +155,7 @@
         {
           "pagina": 3,
           "x": 3.7,
-          "y": 55.56,
+          "y": 13.43,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -199,9 +173,7 @@
       "fuente": {
         "tipo": "imagenes",
         "archivos": [
-          "jg/revista/calentadores-y-boilers-1.webp",
-          "jg/revista/calentadores-y-boilers-2.webp",
-          "jg/revista/calentadores-y-boilers-3.webp"
+          "jg/revista/calentadores-y-boilers-1.webp"
         ]
       },
       "vigencia": {
@@ -217,32 +189,6 @@
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
-          "titulo": "Primo — BOILER DEPOSITO 38 L MOD.268706 ALTA PRESIÓN GAS LP 1 SERV. A LA VEZ",
-          "sku": "401045",
-          "precioImpreso": true,
-          "precio": 2589.99,
-          "precioAntes": 2950
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Primo — BOILER DEPOSITO 80 L MOD 268710 ALTA PRESIÓN GAS LP 2 SERV. A LA VEZ",
-          "sku": "401163",
-          "precioImpreso": true,
-          "precio": 3589.99,
-          "precioAntes": 4200
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
           "titulo": "Calorex — BOILER DEPOSITO 38 L MOD. FORTIS G-10 ALTA PRESIÓN GAS LP 1 SERV. A LA VEZ",
           "sku": "401000",
           "precioImpreso": true,
@@ -252,20 +198,7 @@
         {
           "pagina": 1,
           "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Primo — BOILER DEPOSITO 60 L MOD 268708 ALTA PRESIÓN GAS LP 1 ½ SERV. A LA VEZ",
-          "sku": "401161",
-          "precioImpreso": true,
-          "precio": 2969.99,
-          "precioAntes": 3450
-        },
-        {
-          "pagina": 2,
-          "x": 3.7,
-          "y": 13.43,
+          "y": 34.49,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -276,9 +209,9 @@
           "precioAntes": 3200
         },
         {
-          "pagina": 2,
+          "pagina": 1,
           "x": 3.7,
-          "y": 34.49,
+          "y": 55.56,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -289,42 +222,18 @@
           "precioAntes": 4800
         },
         {
-          "pagina": 2,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo — BOILER DE PASO 1 SERV. MOD. CPI06 BAJA PRESIÓN GAS LP 1 SERV. A LA VEZ",
-          "sku": "101825",
-          "precioImpreso": true,
-          "precio": 1499.99,
-          "precioAntes": 1950
-        },
-        {
-          "pagina": 2,
+          "pagina": 1,
           "x": 3.7,
           "y": 76.62,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
-          "titulo": "BOILER DE PASO MOD. FLUX BAJA PRESIÓN GAS LP 1 SERV. A LA VEZ",
-          "sku": "125132",
+          "titulo": "Rugo — BOILER DE PASO 1 SERV. MOD. CPI06 BAJA PRESIÓN GAS LP 1 SERV. A LA VEZ",
+          "sku": "101825",
+          "destacado": true,
           "precioImpreso": true,
-          "precio": 1169.99,
-          "precioAntes": 1350
-        },
-        {
-          "pagina": 3,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Calorex — BOILER ELECTRICO 60 L MOD. FORTIS E-15 220V ALTA PRESIÓN 1 ½ SERV. A LA VEZ",
-          "sku": "401160",
-          "precioImpreso": true,
-          "precio": 5999
+          "precio": 1499.99,
+          "precioAntes": 1950
         }
       ]
     },
@@ -339,14 +248,7 @@
           "jg/revista/plomeria-3.webp",
           "jg/revista/plomeria-4.webp",
           "jg/revista/plomeria-5.webp",
-          "jg/revista/plomeria-6.webp",
-          "jg/revista/plomeria-7.webp",
-          "jg/revista/plomeria-8.webp",
-          "jg/revista/plomeria-9.webp",
-          "jg/revista/plomeria-10.webp",
-          "jg/revista/plomeria-11.webp",
-          "jg/revista/plomeria-12.webp",
-          "jg/revista/plomeria-13.webp"
+          "jg/revista/plomeria-6.webp"
         ]
       },
       "vigencia": {
@@ -375,45 +277,6 @@
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
-          "titulo": "Rugo — MEZCLADORA MONOMANDO P-LAV 23-MNL RUGO",
-          "sku": "197383",
-          "precioImpreso": true,
-          "precio": 910.32,
-          "precioAntes": 1070
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A. INOX GUNMETAL P104G RUGO PREMIUM",
-          "sku": "489674",
-          "precioImpreso": true,
-          "precio": 803.75,
-          "precioAntes": 945
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-LAVABO DE A. INOX NEGRO 24MND RUGO PREMIUM",
-          "sku": "489667",
-          "precioImpreso": true,
-          "precio": 827.78,
-          "precioAntes": 973
-        },
-        {
-          "pagina": 2,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
           "titulo": "Rugo — MEZCLADORA P-FREG 8-RBV RUGO",
           "sku": "285196",
           "precioImpreso": true,
@@ -421,9 +284,9 @@
           "precioAntes": 594
         },
         {
-          "pagina": 2,
+          "pagina": 1,
           "x": 3.7,
-          "y": 34.49,
+          "y": 55.56,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -434,9 +297,9 @@
           "precioAntes": 859
         },
         {
-          "pagina": 2,
+          "pagina": 1,
           "x": 3.7,
-          "y": 55.56,
+          "y": 76.62,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -449,7 +312,7 @@
         {
           "pagina": 2,
           "x": 3.7,
-          "y": 76.62,
+          "y": 13.43,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -460,20 +323,7 @@
           "precioAntes": 753
         },
         {
-          "pagina": 3,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Aquapak — SISTEMA INTEGRAL AQUAPAK 1/2 HP MOD. PRES-AP50X-P10",
-          "sku": "198756",
-          "precioImpreso": true,
-          "precio": 2099.99,
-          "precioAntes": 2335
-        },
-        {
-          "pagina": 3,
+          "pagina": 2,
           "x": 3.7,
           "y": 34.49,
           "ancho": 92.59,
@@ -485,7 +335,7 @@
           "precio": 144.53
         },
         {
-          "pagina": 3,
+          "pagina": 2,
           "x": 3.7,
           "y": 55.56,
           "ancho": 92.59,
@@ -497,21 +347,9 @@
           "precio": 263.79
         },
         {
-          "pagina": 3,
+          "pagina": 2,
           "x": 3.7,
           "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — RESUMIDERO Y REJILLA 288MM ACERO INOX CROMO P500 C RUGO PREMIUM",
-          "sku": "489643",
-          "precioImpreso": true,
-          "precio": 367.16
-        },
-        {
-          "pagina": 4,
-          "x": 3.7,
-          "y": 13.43,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -521,9 +359,9 @@
           "precio": 133.28
         },
         {
-          "pagina": 4,
+          "pagina": 3,
           "x": 3.7,
-          "y": 34.49,
+          "y": 13.43,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -533,9 +371,9 @@
           "precio": 804.77
         },
         {
-          "pagina": 4,
+          "pagina": 3,
           "x": 3.7,
-          "y": 55.56,
+          "y": 34.49,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -545,9 +383,9 @@
           "precio": 480.53
         },
         {
-          "pagina": 4,
+          "pagina": 3,
           "x": 3.7,
-          "y": 76.62,
+          "y": 55.56,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -557,9 +395,9 @@
           "precio": 255.72
         },
         {
-          "pagina": 5,
+          "pagina": 3,
           "x": 3.7,
-          "y": 13.43,
+          "y": 76.62,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -569,9 +407,9 @@
           "precio": 976.14
         },
         {
-          "pagina": 5,
+          "pagina": 4,
           "x": 3.7,
-          "y": 34.49,
+          "y": 13.43,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -581,9 +419,9 @@
           "precio": 1057.06
         },
         {
-          "pagina": 5,
+          "pagina": 4,
           "x": 3.7,
-          "y": 55.56,
+          "y": 34.49,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -593,9 +431,9 @@
           "precio": 1039.2
         },
         {
-          "pagina": 5,
+          "pagina": 4,
           "x": 3.7,
-          "y": 76.62,
+          "y": 55.56,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -605,21 +443,9 @@
           "precio": 331.95
         },
         {
-          "pagina": 6,
+          "pagina": 4,
           "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Urrea — COLADERA PARA PISO CON CUPULA PARA AZOTEA URREA 144",
-          "sku": "144478",
-          "precioImpreso": true,
-          "precio": 1168.56
-        },
-        {
-          "pagina": 6,
-          "x": 3.7,
-          "y": 34.49,
+          "y": 76.62,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -629,57 +455,9 @@
           "precio": 103.23
         },
         {
-          "pagina": 6,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — RESUMIDERO CUADRADO 100X100MM ACERO INOX GUNME TA P506G RUGO PREMIUM",
-          "sku": "489644",
-          "precioImpreso": true,
-          "precio": 181.56
-        },
-        {
-          "pagina": 6,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — RESUMIDERO CUADRADO 100X100MM ACERO INOX ROSE G O P506R RUGO PREMIUM",
-          "sku": "489645",
-          "precioImpreso": true,
-          "precio": 207.26
-        },
-        {
-          "pagina": 7,
+          "pagina": 5,
           "x": 3.7,
           "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — RESUMIDERO CUADRADO 100X100MM ACERO INOX ZIRCO NIO P506Z RUGO PREMIUM",
-          "sku": "489646",
-          "precioImpreso": true,
-          "precio": 206.94
-        },
-        {
-          "pagina": 7,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo — RESUMIDERO CUADRADO 150X150 ACERO INOX P505C RUGO",
-          "sku": "490580",
-          "precioImpreso": true,
-          "precio": 316.32
-        },
-        {
-          "pagina": 7,
-          "x": 3.7,
-          "y": 55.56,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -689,9 +467,9 @@
           "precio": 406.33
         },
         {
-          "pagina": 7,
+          "pagina": 5,
           "x": 3.7,
-          "y": 76.62,
+          "y": 34.49,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -701,124 +479,9 @@
           "precio": 360.88
         },
         {
-          "pagina": 8,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Urrea — RESUMIDERO CUADRADO LATON 4\" URREA 4005RC",
-          "sku": "400598",
-          "precioImpreso": true,
-          "precio": 299.79
-        },
-        {
-          "pagina": 8,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "RESUMIDERO FIERRO VACIADO 4 C/TAPA*",
-          "sku": "182062",
-          "precioImpreso": true,
-          "precio": 70.15
-        },
-        {
-          "pagina": 8,
+          "pagina": 5,
           "x": 3.7,
           "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A.INOX ROSE GOLD P104R RUGO PREMIUM",
-          "sku": "489675",
-          "precioImpreso": true,
-          "precio": 887.88,
-          "precioAntes": 1044
-        },
-        {
-          "pagina": 8,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-LAVABO ACERO INOX CORTA RUGO P104Z",
-          "sku": "800003",
-          "precioImpreso": true,
-          "precio": 930.29,
-          "precioAntes": 1094
-        },
-        {
-          "pagina": 9,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A. INOX GUNMETAL P104G RUGO PREMIUM",
-          "sku": "489678",
-          "precioImpreso": true,
-          "precio": 1143.58,
-          "precioAntes": 1345
-        },
-        {
-          "pagina": 9,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-LAVABO ALTA REDONDA A.INOX CROMO P105C RUGO PREMIUM",
-          "sku": "489676",
-          "precioImpreso": true,
-          "precio": 1022.72,
-          "precioAntes": 1203
-        },
-        {
-          "pagina": 9,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-LAVABO ALTA DE A.INOX NEGRO P101N RUGO PREMIUM",
-          "sku": "489672",
-          "precioImpreso": true,
-          "precio": 1065.45,
-          "precioAntes": 1253
-        },
-        {
-          "pagina": 9,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-LAVABO ACERO INOX CORTA RUGO P105Z",
-          "sku": "800004",
-          "precioImpreso": true,
-          "precio": 1145.95,
-          "precioAntes": 1348
-        },
-        {
-          "pagina": 10,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-LAVABO ACERO INOX P101B",
-          "sku": "800001",
-          "precioImpreso": true,
-          "precio": 1055.36,
-          "precioAntes": 1241
-        },
-        {
-          "pagina": 10,
-          "x": 3.7,
-          "y": 34.49,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -829,9 +492,9 @@
           "precioAntes": 1901
         },
         {
-          "pagina": 10,
+          "pagina": 5,
           "x": 3.7,
-          "y": 55.56,
+          "y": 76.62,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -842,35 +505,9 @@
           "precioAntes": 1764
         },
         {
-          "pagina": 10,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-FREG CPO LATON PICO A.INOX NEGRO P002N RUGO PREMIUM",
-          "sku": "489669",
-          "precioImpreso": true,
-          "precio": 1226.67,
-          "precioAntes": 1443
-        },
-        {
-          "pagina": 11,
+          "pagina": 6,
           "x": 3.7,
           "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A.INOX CROMO P104C RUGO PREMIUM",
-          "sku": "489673",
-          "precioImpreso": true,
-          "precio": 822.71,
-          "precioAntes": 967
-        },
-        {
-          "pagina": 11,
-          "x": 3.7,
-          "y": 34.49,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -881,123 +518,9 @@
           "precioAntes": 1399
         },
         {
-          "pagina": 11,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-FREG CPO DE LATON PICO A.INOX CROMO P002C RUGO PREMIUM",
-          "sku": "489668",
-          "precioImpreso": true,
-          "precio": 1225.99,
-          "precioAntes": 1442
-        },
-        {
-          "pagina": 11,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-FREG DE A. INOX NEGRO P003N RUGO PREMIUM",
-          "sku": "489670",
-          "precioImpreso": true,
-          "precio": 1065.45,
-          "precioAntes": 1253
-        },
-        {
-          "pagina": 12,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Rugo Premium — MEZCLADORA MONOMANDO P-FREG A.INOX BRUSH P005B RUGO PREMIUM",
-          "sku": "489671",
-          "precioImpreso": true,
-          "precio": 869.17,
-          "precioAntes": 1022
-        },
-        {
-          "pagina": 12,
+          "pagina": 6,
           "x": 3.7,
           "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "1\" PROTECTOR P-TUBO 1.83 M",
-          "sku": "182027",
-          "precioImpreso": true,
-          "precio": 39.99
-        },
-        {
-          "pagina": 12,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "3/4\" PROTECTOR P-TUBO 1.83 M",
-          "sku": "182037",
-          "precioImpreso": true,
-          "precio": 29.99,
-          "precioAntes": 36
-        },
-        {
-          "pagina": 12,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "1/2\" PROTECTOR P-TUBO 1.83 M",
-          "sku": "182040",
-          "destacado": true,
-          "precioImpreso": true,
-          "precio": 24.99,
-          "precioAntes": 33
-        },
-        {
-          "pagina": 13,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "2\" PROTECTOR P-TUBO 1.83 M",
-          "sku": "182026",
-          "precioImpreso": true,
-          "precio": 114.99
-        },
-        {
-          "pagina": 13,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "1 1/2\" PROTECTOR P-TUBO 1.83 M",
-          "sku": "182025",
-          "precioImpreso": true,
-          "precio": 79.99
-        },
-        {
-          "pagina": 13,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "1 1/4\" PROTECTOR P-TUBO 1.83 M",
-          "sku": "182026",
-          "precioImpreso": true,
-          "precio": 69.99
-        },
-        {
-          "pagina": 13,
-          "x": 3.7,
-          "y": 76.62,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -1016,10 +539,7 @@
         "tipo": "imagenes",
         "archivos": [
           "jg/revista/bano-1.webp",
-          "jg/revista/bano-2.webp",
-          "jg/revista/bano-3.webp",
-          "jg/revista/bano-4.webp",
-          "jg/revista/bano-5.webp"
+          "jg/revista/bano-2.webp"
         ]
       },
       "vigencia": {
@@ -1035,56 +555,6 @@
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
-          "titulo": "ESPEJO RECTANGULAR TOUCH 3 TONOS 37.5X52.5",
-          "sku": "456817",
-          "precioImpreso": true,
-          "precio": 267.89
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "GYK — ESPEJO LUZ LED TOUCH 60X60 CM 3 TONOS ES75 GYK CIRCULO",
-          "sku": "456815",
-          "precioImpreso": true,
-          "precio": 387.4
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "ESPEJO DECORATIVO TOUCH C-LED REDONDO 42X30CM",
-          "sku": "456816",
-          "precioImpreso": true,
-          "precio": 249.99
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "CATO — AMBAR línea Minimalista Suspendido Compatible con lavabos Cuadrato,Miro, piazza, Dalia GABINETE AMBAR SUSPENDIDO ROBLE TABACO 52X40X48CM",
-          "sku": "250088",
-          "destacado": true,
-          "precioImpreso": true,
-          "precio": 2181.35,
-          "precioAntes": 2990
-        },
-        {
-          "pagina": 2,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
           "titulo": "CATO — AMBAR línea Minimalista Suspendido Compatible con lavabos Cuadrato,Miro, piazza, Dalia GABINETE AMBAR SUSPENDIDO ROBLE SANTANA 52X40X48CM",
           "sku": "250089",
           "destacado": true,
@@ -1093,7 +563,7 @@
           "precioAntes": 3203
         },
         {
-          "pagina": 2,
+          "pagina": 1,
           "x": 3.7,
           "y": 34.49,
           "ancho": 92.59,
@@ -1107,7 +577,7 @@
           "precioAntes": 3438
         },
         {
-          "pagina": 2,
+          "pagina": 1,
           "x": 3.7,
           "y": 55.56,
           "ancho": 92.59,
@@ -1120,22 +590,9 @@
           "precioAntes": 3250
         },
         {
-          "pagina": 2,
+          "pagina": 1,
           "x": 3.7,
           "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "CATO — MISTRAL HUESO c/ Lavabo TAMAYO LAVABO SOBRE CUBIERTA TAMAYO NEGRO",
-          "sku": "250103",
-          "precioImpreso": true,
-          "precio": 3144.99,
-          "precioAntes": 3700
-        },
-        {
-          "pagina": 3,
-          "x": 3.7,
-          "y": 13.43,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -1147,46 +604,7 @@
           "precioAntes": 1090
         },
         {
-          "pagina": 3,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "CATO — WENGUE c/ Lavabo Marcela Gabinete Rubí Wengue Lavabo 4\" Marcela Blanco Mezcladora Suchiate",
-          "sku": "250085",
-          "precioImpreso": true,
-          "precio": 1832.22,
-          "precioAntes": 2035
-        },
-        {
-          "pagina": 3,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "CATO — NORDICO c/ Lavabo Marcela Gabinete Rubí Nordico Lavabo 4\" Marcela Blanco Mezcladora Suchiate",
-          "sku": "250086",
-          "precioImpreso": true,
-          "precio": 1889.99,
-          "precioAntes": 2100
-        },
-        {
-          "pagina": 3,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "CATO — línea Minimalista CUADRATO Sobreponer Para Gabinete Cristal o Gabinete flotante Ámbar LAVABO CUADRATO SOBREPONER NEGRO P/MONOMANDO",
-          "sku": "250105",
-          "precioImpreso": true,
-          "precio": 1169.99,
-          "precioAntes": 1300
-        },
-        {
-          "pagina": 4,
+          "pagina": 2,
           "x": 3.7,
           "y": 13.43,
           "ancho": 92.59,
@@ -1199,48 +617,9 @@
           "precioAntes": 1100
         },
         {
-          "pagina": 4,
+          "pagina": 2,
           "x": 3.7,
           "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "CATO — línea Minimalista CUADRATO Sobreponer Para Gabinete Cristal o Gabinete flotante Ámbar LAVABO CUADRATO SOBREPONER MARFIL P/MONOMANDO",
-          "sku": "250080",
-          "precioImpreso": true,
-          "precio": 1025.76,
-          "precioAntes": 1140
-        },
-        {
-          "pagina": 4,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "CATO — línea Premium CARDIEL Alargado Blanco SANITARIO ONE PIECE blanco c/ boton superior 5 LPD trampa oculta",
-          "sku": "250118",
-          "precioImpreso": true,
-          "precio": 3059.99,
-          "precioAntes": 3400
-        },
-        {
-          "pagina": 4,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "CATO — AVA línea Premium Alargada negro SANITARIO ONE PIECE NEGRO c/ manija lateral 4.8 LPD 3\" Altura CONFORT PLUS",
-          "sku": "250104",
-          "precioImpreso": true,
-          "precio": 3144.99,
-          "precioAntes": 3700
-        },
-        {
-          "pagina": 5,
-          "x": 3.7,
-          "y": 13.43,
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
@@ -1251,20 +630,7 @@
           "precioAntes": 2150
         },
         {
-          "pagina": 5,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "CATO — FIORE línea elite Alargada Marfil TAZA ALARGADA MARFIL 3.8 LPD TANQUE MARFIL 3.8LPD 3\" c/ botón superior",
-          "sku": "250052",
-          "precioImpreso": true,
-          "precio": 2499.79,
-          "precioAntes": 2940
-        },
-        {
-          "pagina": 5,
+          "pagina": 2,
           "x": 3.7,
           "y": 55.56,
           "ancho": 92.59,
@@ -1284,8 +650,7 @@
       "fuente": {
         "tipo": "imagenes",
         "archivos": [
-          "jg/revista/construccion-1.webp",
-          "jg/revista/construccion-2.webp"
+          "jg/revista/construccion-1.webp"
         ]
       },
       "vigencia": {
@@ -1301,32 +666,6 @@
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
-          "titulo": "Impertermo — IMPERMEABILIZANTE 7 AÑOS IMPERTERMO 19 LTS FIBRATADO BLANCO",
-          "sku": "791098",
-          "precioImpreso": true,
-          "precio": 849.99,
-          "precioAntes": 950
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Termomax — IMPERMEABILIZANTE TERMOMAX 5 AÑOS 19 L",
-          "sku": "171162",
-          "precioImpreso": true,
-          "precio": 599.99,
-          "precioAntes": 680
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
           "titulo": "Impac — IMPERMEABILIZANTE IMPAC 5000 ROJO TERRACOTA 19 LTS C/FIB",
           "sku": "639899",
           "precioImpreso": true,
@@ -1334,30 +673,6 @@
         },
         {
           "pagina": 1,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Impac — IMPERMEABILIZANTE 5 AÑOS IMPAC 19 LTS FIBRATADO BLANCO",
-          "sku": "006399",
-          "precioImpreso": true,
-          "precio": 989.99,
-          "precioAntes": 1115
-        },
-        {
-          "pagina": 2,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "promocion",
-          "titulo": "GRATIS GALÓN 3.75 L EN LA COMPRA DE CUBETA DE 19 L",
-          "sku": "6398",
-          "precioImpreso": true
-        },
-        {
-          "pagina": 2,
           "x": 3.7,
           "y": 34.49,
           "ancho": 92.59,
@@ -1370,7 +685,7 @@
           "precioAntes": 385
         },
         {
-          "pagina": 2,
+          "pagina": 1,
           "x": 3.7,
           "y": 55.56,
           "ancho": 92.59,
@@ -1378,12 +693,13 @@
           "tipo": "producto",
           "titulo": "Truper — PALA CUADRADA PCY-P TRUPER 17161",
           "sku": "317161",
+          "destacado": true,
           "precioImpreso": true,
           "precio": 235.21,
           "precioAntes": 307
         },
         {
-          "pagina": 2,
+          "pagina": 1,
           "x": 3.7,
           "y": 76.62,
           "ancho": 92.59,
@@ -1402,9 +718,7 @@
       "fuente": {
         "tipo": "imagenes",
         "archivos": [
-          "jg/revista/hogar-y-jardin-1.webp",
-          "jg/revista/hogar-y-jardin-2.webp",
-          "jg/revista/hogar-y-jardin-3.webp"
+          "jg/revista/hogar-y-jardin-1.webp"
         ]
       },
       "vigencia": {
@@ -1433,279 +747,11 @@
           "ancho": 92.59,
           "alto": 19.83,
           "tipo": "producto",
-          "titulo": "MOSQUETON LLAVERO GFCRB50",
-          "sku": "949791",
-          "precioImpreso": true,
-          "precio": 27.84
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
           "titulo": "Foset — ESTUFA GAS 4 QUEMADORES ACER INOX FOSET 48235 PAGA-4X",
           "sku": "348235",
           "precioImpreso": true,
           "precio": 939.01,
           "precioAntes": 1090
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "BOTE DE BASURA 15L DOBLE MECANISMO PEDAL ACERO INOX",
-          "sku": "723837",
-          "precioImpreso": true,
-          "precio": 697.35,
-          "precioAntes": 775
-        },
-        {
-          "pagina": 2,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "BOTE DE BASURA GRANDE 50L C-TAPA BALANCIN",
-          "sku": "723838",
-          "precioImpreso": true,
-          "precio": 579.13,
-          "precioAntes": 643
-        },
-        {
-          "pagina": 2,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "BOTE DE BASURA GRANDE CON TAPA Y RUEDA P-EXTERIOR 125LTS NEGRO",
-          "sku": "723840",
-          "precioImpreso": true,
-          "precio": 934.99,
-          "precioAntes": 1038
-        },
-        {
-          "pagina": 2,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "BOTE DE BASURA 42L NEGRO BALANCIN FRONTAL",
-          "sku": "723836",
-          "precioImpreso": true,
-          "precio": 766.35,
-          "precioAntes": 852
-        },
-        {
-          "pagina": 2,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "BOTE PARA BASURA 14 L CHICO C-TAPA BALANCIN GRIS",
-          "sku": "723839",
-          "precioImpreso": true,
-          "precio": 244.3,
-          "precioAntes": 272
-        },
-        {
-          "pagina": 3,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Afer — AFER CALENTADOR ELECTRICO CUARZO 800W AFER",
-          "sku": "555588",
-          "precioImpreso": true,
-          "precio": 269.99,
-          "precioAntes": 300
-        },
-        {
-          "pagina": 3,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "Fenix — CALENTADOR MOVIL FENIX PLEGABLE FNXN TANQUE GAS 9KG",
-          "sku": "296999",
-          "precioImpreso": true,
-          "precio": 2699.99,
-          "precioAntes": 3420
-        },
-        {
-          "pagina": 3,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "SILLA PLEGABLE BLANCA JM-X53",
-          "sku": "122199",
-          "precioImpreso": true,
-          "precio": 375,
-          "precioAntes": 415
-        },
-        {
-          "pagina": 3,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "MESA PLEGABLE TIPO PORTAFOLIO BLANCA 1.80M",
-          "sku": "122195",
-          "precioImpreso": true,
-          "precio": 785,
-          "precioAntes": 979
-        }
-      ]
-    },
-    {
-      "id": "puertas",
-      "categoria": "Puertas",
-      "fuente": {
-        "tipo": "imagenes",
-        "archivos": [
-          "jg/revista/puertas-1.webp"
-        ]
-      },
-      "vigencia": {
-        "inicio": "2026-12-04",
-        "fin": "2026-12-07",
-        "confirmada": true
-      },
-      "zonas": [
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "PUERTA LAMINADA 85cm X 2.13m MIXTA PARA EXTERIOR BLANCA",
-          "sku": "179588",
-          "precioImpreso": true,
-          "precio": 2346.39,
-          "precioAntes": 2607
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "PUERTA LAMINADA 90cm X 2.13m 9 VENTANAS PARA EXTERIOR BLANCA",
-          "sku": "179563",
-          "precioImpreso": true,
-          "precio": 3967.37,
-          "precioAntes": 4408
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "PUERTA MEDIA LUNA 90cm X 2.13m VENTANA PARA EXTERIOR BLANCA LAMINADA",
-          "sku": "179581",
-          "precioImpreso": true,
-          "precio": 3640.95,
-          "precioAntes": 4045
-        }
-      ]
-    },
-    {
-      "id": "tanques-de-gas",
-      "categoria": "Tanques de gas",
-      "fuente": {
-        "tipo": "imagenes",
-        "archivos": [
-          "jg/revista/tanques-de-gas-1.webp",
-          "jg/revista/tanques-de-gas-2.webp"
-        ]
-      },
-      "vigencia": {
-        "inicio": "2026-12-04",
-        "fin": "2026-12-07",
-        "confirmada": true
-      },
-      "zonas": [
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "20 KG TANQUE DE GAS",
-          "sku": "140102",
-          "precioImpreso": true,
-          "precio": 1672.5,
-          "precioAntes": 2053
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 34.49,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "30 KG TANQUE DE GAS",
-          "sku": "401030",
-          "precioImpreso": true,
-          "precio": 2099.99,
-          "precioAntes": 2490
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 55.56,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "45 KG TANQUE DE GAS",
-          "sku": "401201",
-          "precioImpreso": true,
-          "precio": 3299.99,
-          "precioAntes": 3981
-        },
-        {
-          "pagina": 1,
-          "x": 3.7,
-          "y": 76.62,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "TANQUE 120L ESTACIONARIO",
-          "sku": "401020",
-          "precioImpreso": true,
-          "precio": 6349.99,
-          "precioAntes": 7360
-        },
-        {
-          "pagina": 2,
-          "x": 3.7,
-          "y": 13.43,
-          "ancho": 92.59,
-          "alto": 19.83,
-          "tipo": "producto",
-          "titulo": "TANQUE 180L ESTACIONARIO",
-          "sku": "401019",
-          "precioImpreso": true,
-          "precio": 6749.99,
-          "precioAntes": 7800
         }
       ]
     }

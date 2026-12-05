@@ -204,18 +204,22 @@ async function main() {
 
   // 5. El catálogo publica exactamente esos precios
   const zonas = catalogo.secciones.flatMap((s: { zonas: { titulo: string; sku?: string; precio?: number; precioAntes?: number }[] }) => s.zonas);
-  for (const p of inv.productos as Producto[]) {
+  for (const p of productos) {
     const z = zonas.filter((z: { titulo: string; sku?: string }) => z.titulo.endsWith(p.descripcion) && z.sku === (/^\d{3,8}$/.test(p.sku ?? '') ? p.sku : undefined));
-    if (z.length !== 1) hallazgos.push(`${p.id}: ${z.length} zonas en content/catalogo.json (se espera 1).`);
+    // Sin foto oficial el producto no va en la revista: 0 zonas
+    const esperadas = p.ficha.foto ? 1 : 0;
+    if (z.length !== esperadas) hallazgos.push(`${p.id}: ${z.length} zonas en content/catalogo.json (se espera ${esperadas}).`);
+    else if (!esperadas) continue;
     else if (z[0].precio !== p.precio || z[0].precioAntes !== p.precioAntes) hallazgos.push(`${p.id}: content/catalogo.json publica ${pesos(z[0].precio)} / ${pesos(z[0].precioAntes)}.`);
   }
-  if (zonas.length !== inv.productos.length) hallazgos.push(`content/catalogo.json tiene ${zonas.length} zonas para ${inv.productos.length} productos.`);
-  ok.push(`content/catalogo.json: ${zonas.length} zonas, una por producto, con el mismo precio de oferta y anterior que el tabloide.`);
+  const publicados = productos.filter((p) => p.ficha.foto).length;
+  if (zonas.length !== publicados) hallazgos.push(`content/catalogo.json tiene ${zonas.length} zonas para ${publicados} productos con foto.`);
+  ok.push(`content/catalogo.json: ${zonas.length} zonas, una por producto con foto, con el mismo precio de oferta y anterior que el tabloide; los ${inv.productos.length - publicados} sin foto no se publican.`);
   if (existsSync('dist/index.html')) {
     const html = await readFile('dist/index.html', 'utf8');
     const mx = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
-    const faltan = (inv.productos as Producto[]).filter((p) => p.precio !== undefined && !html.includes(mx.format(p.precio)));
-    (faltan.length ? hallazgos : ok).push(faltan.length ? `dist/index.html no muestra el precio de ${faltan.map((p) => p.id).join(', ')}.` : 'El sitio construido (dist/index.html) muestra el precio de oferta de cada producto con precio.');
+    const faltan = productos.filter((p) => p.ficha.foto && p.precio !== undefined && !html.includes(mx.format(p.precio)));
+    (faltan.length ? hallazgos : ok).push(faltan.length ? `dist/index.html no muestra el precio de ${faltan.map((p) => p.id).join(', ')}.` : 'El sitio construido (dist/index.html) muestra el precio de oferta de cada producto publicado con precio.');
   }
 
   // ── Salidas ──
@@ -232,7 +236,7 @@ async function main() {
     f.p.precioAntes?.toFixed(2) ?? '',
     vigencia,
     f.p.categoria,
-    f.paginaRevista,
+    f.paginaRevista || 'No va en la revista (sin foto)',
     f.p.paginas.join(', '),
     f.p.ficha.foto ? 'Sí' : 'No',
     f.p.ficha.foto?.fuente ?? '',

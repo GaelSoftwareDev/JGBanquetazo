@@ -35,7 +35,6 @@ export const LIENZO = { ancho: 864, alto: 1296 };
 const CABECERA = 150;
 const S = 1.5;
 const COLOR = { azul: '#064BA9', marino: '#002E70', amarillo: '#FFDA00', blanco: '#FFFFFF', tinta: '#19283A', tinta2: '#526171', tenue: '#EAF1FA', borde: '#D5DEE9' };
-import { ilustracion } from './revista/ilustraciones.ts';
 
 const FUENTES = 'scripts/revista/fuentes';
 const LETRA = {
@@ -89,10 +88,10 @@ export function unir(productos: z.infer<typeof producto>[], fichas: Record<strin
   return productos.map((p) => ({ ...p, ficha: fichas[p.id]! }));
 }
 
-/** Páginas: por categoría en el orden de CATEGORIAS; dentro, el orden del tabloide; 6 por página. */
+/** Páginas: solo productos con foto oficial, por categoría en el orden de CATEGORIAS; dentro, el orden del tabloide. */
 export function paginar(productos: Producto[]) {
   return CATEGORIAS.flatMap((categoria) => {
-    const propios = productos.filter((p) => p.categoria === categoria);
+    const propios = productos.filter((p) => p.categoria === categoria && p.ficha.foto);
     return Array.from({ length: Math.ceil(propios.length / POR_PAGINA) }, (_, i) => ({
       categoria,
       n: i + 1,
@@ -104,7 +103,7 @@ export function paginar(productos: Producto[]) {
 
 /** Los de mayor descuento impreso (precio anterior contra oferta). */
 export function destacados(productos: Producto[]): Set<string> {
-  const con = productos.filter((p) => p.precio && p.precioAntes).sort((a, b) => b.precioAntes! / b.precio! - a.precioAntes! / a.precio!);
+  const con = productos.filter((p) => p.ficha.foto && p.precio && p.precioAntes).sort((a, b) => b.precioAntes! / b.precio! - a.precioAntes! / a.precio!);
   return new Set(con.slice(0, DESTACADOS).map((p) => p.id));
 }
 
@@ -206,14 +205,9 @@ async function dibujarTarjeta(p: Producto, caja: ReturnType<typeof tarjeta>, cap
   const foto = { x: x + m, y: y + m, ancho: 230, alto: alto - 2 * m };
   const tx = foto.x + foto.ancho + 20;
   const tAncho = x + ancho - m - tx;
-  const dibujo = Math.min(foto.ancho, foto.alto) - 56;
   capas.push({
     input: svg(
-      `<rect x="1" y="1" width="${ancho - 2}" height="${alto - 2}" rx="14" fill="${COLOR.blanco}" stroke="${COLOR.borde}" stroke-width="2"/>` +
-        (p.ficha.foto
-          ? ''
-          : `<rect x="${m}" y="${m}" width="${foto.ancho}" height="${foto.alto}" rx="10" fill="${COLOR.tenue}"/>` +
-            `<svg x="${m + (foto.ancho - dibujo) / 2}" y="${m + 12}" width="${dibujo}" height="${dibujo}" viewBox="0 0 120 120">${ilustracion(p.descripcion)}</svg>`),
+      `<rect x="1" y="1" width="${ancho - 2}" height="${alto - 2}" rx="14" fill="${COLOR.blanco}" stroke="${COLOR.borde}" stroke-width="2"/>`,
       ancho,
       alto,
     ),
@@ -221,16 +215,11 @@ async function dibujarTarjeta(p: Producto, caja: ReturnType<typeof tarjeta>, cap
     top: px(y),
   });
 
-  // Foto oficial; sin ella, ilustración genérica del tipo de producto (nunca la foto de otro modelo)
+  // Foto oficial del fabricante (paginar solo trae productos con foto)
   const ruta = join(DIR, 'fotos', `${p.id}.webp`);
-  if (p.ficha.foto) {
-    if (!existsSync(ruta)) throw new Error(`Falta la foto ${ruta}: ejecuta con --descargar`);
-    const img = await sharp(ruta).resize(px(foto.ancho), px(foto.alto), { fit: 'contain', background: COLOR.blanco }).toBuffer();
-    capas.push({ input: img, left: px(foto.x), top: px(foto.y) });
-  } else {
-    const aviso = await texto('Imagen ilustrativa', LETRA.normal, 15, COLOR.tinta2);
-    capas.push({ input: aviso.data, left: px(foto.x + (foto.ancho - aviso.ancho) / 2), top: px(foto.y + foto.alto - aviso.alto - 14) });
-  }
+  if (!p.ficha.foto || !existsSync(ruta)) throw new Error(`Falta la foto ${ruta}: ejecuta con --descargar`);
+  const img = await sharp(ruta).resize(px(foto.ancho), px(foto.alto), { fit: 'contain', background: COLOR.blanco }).toBuffer();
+  capas.push({ input: img, left: px(foto.x), top: px(foto.y) });
 
   let cy = y + m + 2;
   const etiqueta = [p.ficha.marca, p.ficha.modelo].filter(Boolean).join(' · ');
@@ -278,7 +267,7 @@ async function dibujarPagina(pagina: ReturnType<typeof paginar>[number], vigenci
 
   for (const [i, p] of pagina.productos.entries()) await dibujarTarjeta(p, tarjeta(i), capas);
 
-  const pie = await texto('Precios en pesos mexicanos. Existencias sujetas a cambio. Fotos de los sitios oficiales de cada marca; sin foto oficial, imagen ilustrativa.', LETRA.normal, 12, COLOR.tinta2, { ancho: 800, alinear: 'centre' });
+  const pie = await texto('Precios en pesos mexicanos. Existencias sujetas a cambio. Fotos de los sitios oficiales de cada marca.', LETRA.normal, 12, COLOR.tinta2, { ancho: 800, alinear: 'centre' });
   capas.push({ input: pie.data, left: px((ancho - pie.ancho) / 2), top: px(alto - 32) });
 
   return sharp({ create: { width: px(ancho), height: px(alto), channels: 3, background: '#F4F7FB' } })
@@ -340,6 +329,7 @@ function informe(productos: Producto[], paginas: ReturnType<typeof paginar>, vig
   const conFoto = productos.filter((p) => p.ficha.foto);
   const sinFoto = productos.filter((p) => !p.ficha.foto);
   const dondeVa = new Map<string, string>();
+  const enRevista = paginas.flatMap((g) => g.productos);
   let n = 0;
   for (const pg of paginas) {
     n++;
@@ -351,17 +341,17 @@ function informe(productos: Producto[], paginas: ReturnType<typeof paginar>, vig
     'Generado por `scripts/revista-editorial.ts` a partir de `content/fuentes/jg/productos.json` (tabloide) y `content/fuentes/jg/fichas.json` (marca, modelo y fotos).',
     '',
     `- **Vigencia comercial:** ${vigencia.inicio} a ${vigencia.fin}. ${vigencia.nota}`,
-    `- **Productos:** ${productos.length}. **Con foto:** ${conFoto.length}. **Sin foto:** ${sinFoto.length}.`,
+    `- **Productos del tabloide:** ${productos.length}. **En la revista (con foto oficial):** ${enRevista.length}. **Fuera de la revista por no tener foto:** ${sinFoto.length}.`,
     `- **Páginas de la revista:** ${paginas.length}, en ${new Set(paginas.map((p) => p.categoria)).size} categorías.`,
     '- **Autorización de las fotos:** ninguna está confirmada por escrito. Son imágenes públicas de los sitios oficiales de cada fabricante; JG debe confirmar que puede usarlas antes de publicar.',
     '',
     '## Categorías',
     '',
-    '| Categoría | Productos | Páginas de la revista |',
+    '| Categoría | Productos en la revista | Páginas de la revista |',
     '|---|---:|---|',
     ...CATEGORIAS.map((c) => {
       const pp = paginas.map((p, i) => (p.categoria === c ? i + 1 : 0)).filter(Boolean);
-      return `| ${c} | ${productos.filter((p) => p.categoria === c).length} | ${pp.join(', ') || '—'} |`;
+      return `| ${c} | ${enRevista.filter((p) => p.categoria === c).length} de ${productos.filter((p) => p.categoria === c).length} | ${pp.join(', ') || '—'} |`;
     }),
     '',
     '## Inventario de productos',
@@ -388,7 +378,7 @@ function informe(productos: Producto[], paginas: ReturnType<typeof paginar>, vig
     '',
     '## Productos sin fotografía',
     '',
-    'En la revista muestran una ilustración genérica de su tipo de producto (dibujo propio con los colores JG, rotulado "Imagen ilustrativa"). Nunca se usa la foto de un producto parecido.',
+    'No aparecen en la revista ni tienen botón de pedido. Nunca se usa la foto de un producto parecido; con una foto oficial del modelo exacto en fichas.json vuelven a entrar.',
     '',
     '| SKU | Producto | Marca · modelo | Motivo |',
     '|---|---|---|---|',

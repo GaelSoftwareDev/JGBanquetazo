@@ -3,22 +3,22 @@
 Generado por `scripts/revista-editorial.ts` a partir de `content/fuentes/jg/productos.json` (tabloide) y `content/fuentes/jg/fichas.json` (marca, modelo y fotos).
 
 - **Vigencia comercial:** 2026-12-04 a 2026-12-07. Vigencia comercial confirmada por JG el 2026-12-04 para los precios del tabloide. El PDF imprime 13–17 nov 2026; esa fecha no se usa.
-- **Productos:** 119. **Con foto:** 48. **Sin foto:** 71.
-- **Páginas de la revista:** 32, en 8 categorías.
+- **Productos del tabloide:** 119. **En la revista (con foto oficial):** 48. **Fuera de la revista por no tener foto:** 71.
+- **Páginas de la revista:** 14, en 6 categorías.
 - **Autorización de las fotos:** ninguna está confirmada por escrito. Son imágenes públicas de los sitios oficiales de cada fabricante; JG debe confirmar que puede usarlas antes de publicar.
 
 ## Categorías
 
-| Categoría | Productos | Páginas de la revista |
+| Categoría | Productos en la revista | Páginas de la revista |
 |---|---:|---|
-| Tinacos y cisternas | 11 | 1, 2, 3 |
-| Calentadores y boilers | 9 | 4, 5, 6 |
-| Plomería | 52 | 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 |
-| Baño | 19 | 20, 21, 22, 23, 24 |
-| Construcción | 8 | 25, 26 |
-| Hogar y jardín | 12 | 27, 28, 29 |
-| Puertas | 3 | 30 |
-| Tanques de gas | 5 | 31, 32 |
+| Tinacos y cisternas | 9 de 11 | 1, 2, 3 |
+| Calentadores y boilers | 4 de 9 | 4 |
+| Plomería | 22 de 52 | 5, 6, 7, 8, 9, 10 |
+| Baño | 7 de 19 | 11, 12 |
+| Construcción | 4 de 8 | 13 |
+| Hogar y jardín | 2 de 12 | 14 |
+| Puertas | 0 de 3 | — |
+| Tanques de gas | 0 de 5 | — |
 
 ## Inventario de productos
 
@@ -26,125 +26,54 @@ Precio de oferta y precio anterior tal como los imprime el tabloide. "Pág. tabl
 
 | Pág. revista | Pág. tabloide | SKU | Marca · modelo | Producto | Oferta | Antes | Foto |
 |---:|---|---|---|---|---:|---:|---|
-| 1 | 3 | 224823 | IUSA · 600 L | TINACO 600L EQUIPADO CON HERRAJES DE INSTALACIÓN | $1,844.99 | $2,086.00 | no |
 | 1 | 5, 10 | 181081 | Rotoplas · Tinaco Vertical 1,000 L | TINACO VERTICAL 1,000L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5 | $2,998.09 | — | sí |
 | 1 | 6, 10 | 181072 | Rotoplas · Tinaco Vertical 500 L | TINACO VERTICAL 500L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5 | $2,033.59 | — | sí |
 | 1 | 7, 9 | 181075 | Rotoplas · 1,100 L | TINACO 1,100L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN | $3,299.09 | $5,100.00 | sí |
-| 2 | 8, 9 | 181076 | Resistec · 1,100 L | TINACO 1,100L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5 | $2,048.96 | $2,600.00 | no |
-| 2 | 11 | 181073 | Rotoplas · 2,500 L | TINACO 2,500L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN | $6,824.99 | $11,500.00 | sí |
+| 1 | 11 | 181073 | Rotoplas · 2,500 L | TINACO 2,500L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN | $6,824.99 | $11,500.00 | sí |
 | 2 | 11 | 181085 | Rotoplas · 2,000 L | TINACO 2,000L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN | $6,449.99 | $10,000.00 | sí |
 | 2 | 12 | 192556 | Resistec · 450 L | TINACO 450L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5 | $1,649.99 | — | sí |
-| 3 | 12 | 181045 | Rotoplas · 450 L | TINACO 450L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN | $3,149.99 | — | sí |
-| 3 | 13, 14 | 192557 | Resistec · 800 L | TINACO 800L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5 | $1,799.06 | — | sí |
+| 2 | 12 | 181045 | Rotoplas · 450 L | TINACO 450L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN | $3,149.99 | — | sí |
+| 2 | 13, 14 | 192557 | Resistec · 800 L | TINACO 800L EQUIPADO CON VALVULA DE LLENADO Y FLOTADOR #5 | $1,799.06 | — | sí |
 | 3 | 13, 15 | 181074 | Rotoplas · 800 L | TINACO 800L EQUIPADO CON TODOS SUS HERRAJES DE INSTALACIÓN | $3,099.11 | $3,700.00 | sí |
-| 4 | 19, 20 | 401045 | Primo · 268706 | BOILER DEPOSITO 38 L MOD.268706 ALTA PRESIÓN GAS LP 1 SERV. A LA VEZ | $2,589.99 | $2,950.00 | no |
-| 4 | 19, 21 | 401163 | Primo · 268710 | BOILER DEPOSITO 80 L MOD 268710 ALTA PRESIÓN GAS LP 2 SERV. A LA VEZ | $3,589.99 | $4,200.00 | no |
 | 4 | 19, 22 | 401000 | Calorex · Fortis G-10 | BOILER DEPOSITO 38 L MOD. FORTIS G-10 ALTA PRESIÓN GAS LP 1 SERV. A LA VEZ | $4,339.99 | $4,800.00 | sí |
-| 4 | 19 | 401161 | Primo · 268708 | BOILER DEPOSITO 60 L MOD 268708 ALTA PRESIÓN GAS LP 1 ½ SERV. A LA VEZ | $2,969.99 | $3,450.00 | no |
-| 5 | 23, 28 | 897689 | Rugo · CPI-08 | BOILER DE PASO 1 1/2 SERV. MOD. CPI-08 ALTA PRESIÓN GAS LP 1 ½ SERV. A LA VEZ | $2,799.99 | $3,200.00 | sí |
-| 5 | 23, 28 | 401191 | Rugo · CPI-12 | BOILER DE PASO 2 SERV MOD.CPI-12 ALTA PRESIÓN GAS LP 2 SERV. A LA VEZ | $4,339.99 | $4,800.00 | sí |
-| 5 | 23, 26 | 101825 | Rugo · CPI06 | BOILER DE PASO 1 SERV. MOD. CPI06 BAJA PRESIÓN GAS LP 1 SERV. A LA VEZ | $1,499.99 | $1,950.00 | sí |
-| 5 | 23, 28 | 125132 | Flux | BOILER DE PASO MOD. FLUX BAJA PRESIÓN GAS LP 1 SERV. A LA VEZ | $1,169.99 | $1,350.00 | no |
-| 6 | 24 | 401160 | Calorex · Fortis E-15 | BOILER ELECTRICO 60 L MOD. FORTIS E-15 220V ALTA PRESIÓN 1 ½ SERV. A LA VEZ | $5,999.00 | — | no |
-| 7 | 1 | 238574 | Rugo · 7-C | MEZCLADORA MONOMANDO P-FREG RUGO 7-C | $933.08 | $1,097.00 | sí |
-| 7 | 1 | 197383 | Rugo · 23-MNL | MEZCLADORA MONOMANDO P-LAV 23-MNL RUGO | $910.32 | $1,070.00 | no |
-| 7 | 1 | 489674 | Rugo Premium · P104G | MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A. INOX GUNMETAL P104G RUGO PREMIUM | $803.75 | $945.00 | no |
-| 7 | 1 | 489667 | Rugo Premium · 24MND | MEZCLADORA MONOMANDO P-LAVABO DE A. INOX NEGRO 24MND RUGO PREMIUM | $827.78 | $973.00 | no |
-| 8 | 1 | 285196 | Rugo · 8-RBV | MEZCLADORA P-FREG 8-RBV RUGO | $505.21 | $594.00 | sí |
-| 8 | 1 | 197392 | Rugo · 8-N | MEZCLADORA P-FREGADERO NEGRO 8-N RUGO | $730.54 | $859.00 | sí |
-| 8 | 1 | 238577 | Rugo · 23-MNC | MEZCLADORA P-LAV MONOMANDO RUGO 23-MNC NEGRO | $976.78 | $1,149.00 | sí |
-| 8 | 1 | 197393 | Rugo · 24-N | MEZCLADORA P-LAVABO 24-N NEGRO RUGO | $640.59 | $753.00 | sí |
-| 9 | 4, 46 | 198756 | Aquapak · PRES-AP50X-P10 | SISTEMA INTEGRAL AQUAPAK 1/2 HP MOD. PRES-AP50X-P10 | $2,099.99 | $2,335.00 | no |
-| 9 | 4 | 117773 | Rugo · 46-AF | RESUMIDERO RUGO 4" 46-AF | $144.53 | — | sí |
-| 9 | 4 | 469873 | Rugo · 46-AR | RESUMIDERO RUGO ANTICUCARACHA 6" 46-AR | $263.79 | — | sí |
-| 9 | 4 | 489643 | Rugo Premium · P500C | RESUMIDERO Y REJILLA 288MM ACERO INOX CROMO P500 C RUGO PREMIUM | $367.16 | — | no |
-| 10 | 16 | 185035 | Coflex · PC-301 | COLADERA ACERO 10cm X 10cm CUADRADA COFLEX PC-301 | $133.28 | — | sí |
-| 10 | 16 | 185037 | Coflex · PC-322 | COLADERA CUADRADA CROMADA DE 14cm COFLEX PC-322 | $804.77 | — | sí |
-| 10 | 16 | 192410 | Coflex · PC-321 | COLADERA CUADRADA LATON CROMADA COFLEX PC-321 | $480.53 | — | sí |
-| 10 | 16 | 185036 | Coflex · PC-310 | COLADERA LATON 10cm X 10cm C-TRAMPA COFLEX PC-310 | $255.72 | — | sí |
-| 11 | 16 | 185048 | Coflex · PC-552 | COLADERA LINEAL ACERO INOX 60cm COFLEX PC-552 | $976.14 | — | sí |
-| 11 | 16 | 185049 | Coflex · PC-553 | COLADERA LINEAL ACERO INOX 80cm COFLEX PC-553 | $1,057.06 | — | sí |
-| 11 | 16 | 185050 | Coflex · PC-530 | COLADERA LINEAL PC-530 20cm C-ESPACIO P-INSERTO CERAMICO COFLEX | $1,039.20 | — | sí |
-| 11 | 16 | 192409 | Coflex · PC-320 | COLADERA REDONDA LATON CROMADO CLOFEX PC-320 | $331.95 | — | sí |
-| 12 | 16 | 144478 | Urrea · 144 | COLADERA PARA PISO CON CUPULA PARA AZOTEA URREA 144 | $1,168.56 | — | no |
-| 12 | 17 | 117774 | Rugo · 46-Z | RESUMIDERO CROMADO RUGO 4 X 4 46-Z | $103.23 | — | sí |
-| 12 | 17 | 489644 | Rugo Premium · P506G | RESUMIDERO CUADRADO 100X100MM ACERO INOX GUNME TA P506G RUGO PREMIUM | $181.56 | — | no |
-| 12 | 17 | 489645 | Rugo Premium · P506R | RESUMIDERO CUADRADO 100X100MM ACERO INOX ROSE G O P506R RUGO PREMIUM | $207.26 | — | no |
-| 13 | 17 | 489646 | Rugo Premium · P506Z | RESUMIDERO CUADRADO 100X100MM ACERO INOX ZIRCO NIO P506Z RUGO PREMIUM | $206.94 | — | no |
-| 13 | 17 | 490580 | Rugo · P505C | RESUMIDERO CUADRADO 150X150 ACERO INOX P505C RUGO | $316.32 | — | no |
-| 13 | 17 | 197386 | Rugo · 46-AIN | RESUMIDERO CUADRADO 6 X 6" 46-AIN NEGRO RUGO | $406.33 | — | sí |
-| 13 | 17 | 188455 | Rugo · 46-AIC | RESUMIDERO CUADRADO DE ACERO INOX. RUGO 46-AIC | $360.88 | — | sí |
-| 14 | 17 | 400598 | Urrea · 4005RC | RESUMIDERO CUADRADO LATON 4" URREA 4005RC | $299.79 | — | no |
-| 14 | 17 | 182062 | — | RESUMIDERO FIERRO VACIADO 4 C/TAPA* | $70.15 | — | no |
-| 14 | 18 | 489675 | Rugo Premium · P104R | MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A.INOX ROSE GOLD P104R RUGO PREMIUM | $887.88 | $1,044.00 | no |
-| 14 | 18 | 800003 | Rugo Premium · P104Z | MEZCLADORA MONOMANDO P-LAVABO ACERO INOX CORTA RUGO P104Z | $930.29 | $1,094.00 | no |
-| 15 | 18 | 489678 | Rugo Premium · P104G | MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A. INOX GUNMETAL P104G RUGO PREMIUM | $1,143.58 | $1,345.00 | no |
-| 15 | 18 | 489676 | Rugo Premium · P105C | MEZCLADORA MONOMANDO P-LAVABO ALTA REDONDA A.INOX CROMO P105C RUGO PREMIUM | $1,022.72 | $1,203.00 | no |
-| 15 | 18 | 489672 | Rugo Premium · P101N | MEZCLADORA MONOMANDO P-LAVABO ALTA DE A.INOX NEGRO P101N RUGO PREMIUM | $1,065.45 | $1,253.00 | no |
-| 15 | 18 | 800004 | Rugo Premium · P105Z | MEZCLADORA MONOMANDO P-LAVABO ACERO INOX CORTA RUGO P105Z | $1,145.95 | $1,348.00 | no |
-| 16 | 18 | 800001 | Rugo Premium · P101B | MEZCLADORA MONOMANDO P-LAVABO ACERO INOX P101B | $1,055.36 | $1,241.00 | no |
-| 16 | 18 | 489664 | Rugo Premium · 015FM | MEZCLADORA MONOMANDO P-FREG A. INOX P- RETRACTIL A CEPILLADO 015FM RUGO PREMIUM | $1,616.33 | $1,901.00 | sí |
-| 16 | 18 | 489665 | Rugo Premium · 09FMC | MEZCLADORA MONOMANDO P-FREG C/SPRAY Y MAN PALANCA CROMO 09FMC RUGO PREMIUM | $1,500.04 | $1,764.00 | sí |
-| 16 | 18 | 489669 | Rugo Premium · P002N | MEZCLADORA MONOMANDO P-FREG CPO LATON PICO A.INOX NEGRO P002N RUGO PREMIUM | $1,226.67 | $1,443.00 | no |
-| 17 | 18 | 489673 | Rugo Premium · P104C | MEZCLADORA MONOMANDO P-LAVABO CORTA REDONDA A.INOX CROMO P104C RUGO PREMIUM | $822.71 | $967.00 | no |
-| 17 | 18 | 489663 | Rugo Premium · 013FM | MEZCLADORA MONOMANDO P-FREG C/GRIFO RETRACTIL 013FM RUGO PREMIUM | $1,189.99 | $1,399.00 | sí |
-| 17 | 18 | 489668 | Rugo Premium · P002C | MEZCLADORA MONOMANDO P-FREG CPO DE LATON PICO A.INOX CROMO P002C RUGO PREMIUM | $1,225.99 | $1,442.00 | no |
-| 17 | 18 | 489670 | Rugo Premium · P003N | MEZCLADORA MONOMANDO P-FREG DE A. INOX NEGRO P003N RUGO PREMIUM | $1,065.45 | $1,253.00 | no |
-| 18 | 18 | 489671 | Rugo Premium · P005B | MEZCLADORA MONOMANDO P-FREG A.INOX BRUSH P005B RUGO PREMIUM | $869.17 | $1,022.00 | no |
-| 18 | 40 | 182027 | — | 1" PROTECTOR P-TUBO 1.83 M | $39.99 | — | no |
-| 18 | 40 | 182037 | — | 3/4" PROTECTOR P-TUBO 1.83 M | $29.99 | $36.00 | no |
-| 18 | 41 | 182040 | — | 1/2" PROTECTOR P-TUBO 1.83 M | $24.99 | $33.00 | no |
-| 19 | 41 | 182026 | — | 2" PROTECTOR P-TUBO 1.83 M | $114.99 | — | no |
-| 19 | 42 | 182025 | — | 1 1/2" PROTECTOR P-TUBO 1.83 M | $79.99 | — | no |
-| 19 | 42 | 182026 | — | 1 1/4" PROTECTOR P-TUBO 1.83 M | $69.99 | — | no |
-| 19 | 46 | 103779 | Truper · BOAP-1/2A2C | SISTEMA INTEGRAL 1/2 HP TRUPER 103779 (30 L/min) | $1,199.99 | $1,500.00 | sí |
-| 20 | 2 | 456817 | — | ESPEJO RECTANGULAR TOUCH 3 TONOS 37.5X52.5 | $267.89 | — | no |
-| 20 | 2 | 456815 | GYK · ES75 | ESPEJO LUZ LED TOUCH 60X60 CM 3 TONOS ES75 GYK CIRCULO | $387.40 | — | no |
-| 20 | 2 | 456816 | — | ESPEJO DECORATIVO TOUCH C-LED REDONDO 42X30CM | $249.99 | — | no |
-| 20 | 26 | 250088 | CATO · Ambar (roble tabaco) | AMBAR línea Minimalista Suspendido Compatible con lavabos Cuadrato,Miro, piazza, Dalia GABINETE AMBAR SUSPENDIDO ROBLE TABACO 52X40X48CM | $2,181.35 | $2,990.00 | no |
-| 21 | 26 | 250089 | CATO · Ambar (roble santana) | AMBAR línea Minimalista Suspendido Compatible con lavabos Cuadrato,Miro, piazza, Dalia GABINETE AMBAR SUSPENDIDO ROBLE SANTANA 52X40X48CM | $2,265.25 | $3,203.00 | sí |
-| 21 | 27 | 250087 | CATO · Gema (encino polar) | GEMA línea Minimalista Suspendido Compatible con lavabos NIZA GABINETE ENCINO POLAR 60x40x48 | $2,462.04 | $3,438.00 | sí |
-| 21 | 27 | 250101 | CATO · Cristal (roble tabaco) | CRISTAL línea Minimalista De piso Compatible con lavabos Cuadrato GABINETE CRISTAL ROBLE TABACO P-LAVABO CUADRATO | $2,707.61 | $3,250.00 | sí |
-| 21 | 27 | 250103 | CATO · Mistral + Tamayo | MISTRAL HUESO c/ Lavabo TAMAYO LAVABO SOBRE CUBIERTA TAMAYO NEGRO | $3,144.99 | $3,700.00 | no |
-| 22 | 29 | 103008 | CATO · Matiz Nebraska | MATIZ línea Clásica Nebraska MEDIDA 60X70CM ESPEJO MATIZ NEBRASKA 60X70CM | $762.47 | $1,090.00 | sí |
-| 22 | 35 | 250085 | CATO · Rubí Wengue + Marcela | WENGUE c/ Lavabo Marcela Gabinete Rubí Wengue Lavabo 4" Marcela Blanco Mezcladora Suchiate | $1,832.22 | $2,035.00 | no |
-| 22 | 35 | 250086 | CATO · Rubí Nórdico + Marcela | NORDICO c/ Lavabo Marcela Gabinete Rubí Nordico Lavabo 4" Marcela Blanco Mezcladora Suchiate | $1,889.99 | $2,100.00 | no |
-| 22 | 36 | 250105 | CATO · Cuadrato negro | línea Minimalista CUADRATO Sobreponer Para Gabinete Cristal o Gabinete flotante Ámbar LAVABO CUADRATO SOBREPONER NEGRO P/MONOMANDO | $1,169.99 | $1,300.00 | no |
-| 23 | 36 | 250081 | CATO · Cuadrato blanco | línea Minimalista CUADRATO Sobreponer Para Gabinete Cristal o Gabinete flotante Ámbar LAVABO CUADRATO SOBREPONER BLANCO P/MONOMANDO | $989.99 | $1,100.00 | sí |
-| 23 | 36 | 250080 | CATO · Cuadrato marfil | línea Minimalista CUADRATO Sobreponer Para Gabinete Cristal o Gabinete flotante Ámbar LAVABO CUADRATO SOBREPONER MARFIL P/MONOMANDO | $1,025.76 | $1,140.00 | no |
-| 23 | 45 | 250118 | CATO · Cardiel | línea Premium CARDIEL Alargado Blanco SANITARIO ONE PIECE blanco c/ boton superior 5 LPD trampa oculta | $3,059.99 | $3,400.00 | no |
-| 23 | 45 | 250104 | CATO · Ava negro | AVA línea Premium Alargada negro SANITARIO ONE PIECE NEGRO c/ manija lateral 4.8 LPD 3" Altura CONFORT PLUS | $3,144.99 | $3,700.00 | no |
-| 24 | 45 | 250034 | CATO · Tulipán redondo | TULIPÁN línea básica Redondo Blanco TAZA REDONDA PLUS BLANCO TANQUE BLANCO 4.8LPD 3" c/manija frontal Altura Confortable | $1,934.99 | $2,150.00 | sí |
-| 24 | 46 | 250052 | CATO · Fiore marfil | FIORE línea elite Alargada Marfil TAZA ALARGADA MARFIL 3.8 LPD TANQUE MARFIL 3.8LPD 3" c/ botón superior | $2,499.79 | $2,940.00 | no |
-| 24 | 46 | 250049 | CATO · Fiore blanco | FIORE línea elite Alargada Blanco TAZA ALARGADA BLANCO 3.8 LPD TANQUE BLANCO 3.8LPD 3" c/ botón superior | $2,174.74 | $2,558.00 | sí |
-| 25 | 29, 34 | 791098 | Impertermo | IMPERMEABILIZANTE 7 AÑOS IMPERTERMO 19 LTS FIBRATADO BLANCO | $849.99 | $950.00 | no |
-| 25 | 30, 31 | 171162 | Termomax | IMPERMEABILIZANTE TERMOMAX 5 AÑOS 19 L | $599.99 | $680.00 | no |
-| 25 | 30 | 639899 | Impac · Impac 5000 fibratado | IMPERMEABILIZANTE IMPAC 5000 ROJO TERRACOTA 19 LTS C/FIB | $1,349.99 | — | sí |
-| 25 | 32, 33 | 006399 | Impac | IMPERMEABILIZANTE 5 AÑOS IMPAC 19 LTS FIBRATADO BLANCO | $989.99 | $1,115.00 | no |
-| 26 | 32 | 6398 | — | GRATIS GALÓN 3.75 L EN LA COMPRA DE CUBETA DE 19 L | — | — | no |
-| 26 | 39 | 317164 | Truper · PCAY-P | PALA CARBONERA MANGO MADERA PUÑO Y MOD.TRUPER 17164 | $326.80 | $385.00 | sí |
-| 26 | 39 | 317161 | Truper · PCY-P | PALA CUADRADA PCY-P TRUPER 17161 | $235.21 | $307.00 | sí |
-| 26 | 44 | 328147 | Pretul · RECE-160P | REVOLVEDORA DE CEMENTO A GASOLNA 1/2 SACO PRETUL MOD. RECE-160P 28147 | $9,956.63 | — | sí |
-| 27 | 2, 25 | 322430 | Pretul · DES-25P | DESBROZADORA A GASOLINA 17" DES-25P PRETUL 22430 | $1,972.00 | $2,091.00 | sí |
-| 27 | 2 | 949791 | — | MOSQUETON LLAVERO GFCRB50 | $27.84 | — | no |
-| 27 | 2, 29 | 348235 | Foset · PAGA-4X | ESTUFA GAS 4 QUEMADORES ACER INOX FOSET 48235 PAGA-4X | $939.01 | $1,090.00 | sí |
-| 27 | 24 | 723837 | — | BOTE DE BASURA 15L DOBLE MECANISMO PEDAL ACERO INOX | $697.35 | $775.00 | no |
-| 28 | 24 | 723838 | — | BOTE DE BASURA GRANDE 50L C-TAPA BALANCIN | $579.13 | $643.00 | no |
-| 28 | 24 | 723840 | — | BOTE DE BASURA GRANDE CON TAPA Y RUEDA P-EXTERIOR 125LTS NEGRO | $934.99 | $1,038.00 | no |
-| 28 | 24 | 723836 | — | BOTE DE BASURA 42L NEGRO BALANCIN FRONTAL | $766.35 | $852.00 | no |
-| 28 | 24 | 723839 | — | BOTE PARA BASURA 14 L CHICO C-TAPA BALANCIN GRIS | $244.30 | $272.00 | no |
-| 29 | 25, 26 | 555588 | Afer | AFER CALENTADOR ELECTRICO CUARZO 800W AFER | $269.99 | $300.00 | no |
-| 29 | 25 | 296999 | Fenix · FNXN | CALENTADOR MOVIL FENIX PLEGABLE FNXN TANQUE GAS 9KG | $2,699.99 | $3,420.00 | no |
-| 29 | 37, 38 | 122199 | — | SILLA PLEGABLE BLANCA JM-X53 | $375.00 | $415.00 | no |
-| 29 | 37, 38 | 122195 | — | MESA PLEGABLE TIPO PORTAFOLIO BLANCA 1.80M | $785.00 | $979.00 | no |
-| 30 | 43 | 179588 | — | PUERTA LAMINADA 85cm X 2.13m MIXTA PARA EXTERIOR BLANCA | $2,346.39 | $2,607.00 | no |
-| 30 | 43 | 179563 | — | PUERTA LAMINADA 90cm X 2.13m 9 VENTANAS PARA EXTERIOR BLANCA | $3,967.37 | $4,408.00 | no |
-| 30 | 44 | 179581 | — | PUERTA MEDIA LUNA 90cm X 2.13m VENTANA PARA EXTERIOR BLANCA LAMINADA | $3,640.95 | $4,045.00 | no |
-| 31 | 47 | 140102 | — | 20 KG TANQUE DE GAS | $1,672.50 | $2,053.00 | no |
-| 31 | 47 | 401030 | — | 30 KG TANQUE DE GAS | $2,099.99 | $2,490.00 | no |
-| 31 | 48 | 401201 | — | 45 KG TANQUE DE GAS | $3,299.99 | $3,981.00 | no |
-| 31 | 48 | 401020 | — | TANQUE 120L ESTACIONARIO | $6,349.99 | $7,360.00 | no |
-| 32 | 48 | 401019 | — | TANQUE 180L ESTACIONARIO | $6,749.99 | $7,800.00 | no |
+| 4 | 23, 28 | 897689 | Rugo · CPI-08 | BOILER DE PASO 1 1/2 SERV. MOD. CPI-08 ALTA PRESIÓN GAS LP 1 ½ SERV. A LA VEZ | $2,799.99 | $3,200.00 | sí |
+| 4 | 23, 28 | 401191 | Rugo · CPI-12 | BOILER DE PASO 2 SERV MOD.CPI-12 ALTA PRESIÓN GAS LP 2 SERV. A LA VEZ | $4,339.99 | $4,800.00 | sí |
+| 4 | 23, 26 | 101825 | Rugo · CPI06 | BOILER DE PASO 1 SERV. MOD. CPI06 BAJA PRESIÓN GAS LP 1 SERV. A LA VEZ | $1,499.99 | $1,950.00 | sí |
+| 5 | 1 | 238574 | Rugo · 7-C | MEZCLADORA MONOMANDO P-FREG RUGO 7-C | $933.08 | $1,097.00 | sí |
+| 5 | 1 | 285196 | Rugo · 8-RBV | MEZCLADORA P-FREG 8-RBV RUGO | $505.21 | $594.00 | sí |
+| 5 | 1 | 197392 | Rugo · 8-N | MEZCLADORA P-FREGADERO NEGRO 8-N RUGO | $730.54 | $859.00 | sí |
+| 5 | 1 | 238577 | Rugo · 23-MNC | MEZCLADORA P-LAV MONOMANDO RUGO 23-MNC NEGRO | $976.78 | $1,149.00 | sí |
+| 6 | 1 | 197393 | Rugo · 24-N | MEZCLADORA P-LAVABO 24-N NEGRO RUGO | $640.59 | $753.00 | sí |
+| 6 | 4 | 117773 | Rugo · 46-AF | RESUMIDERO RUGO 4" 46-AF | $144.53 | — | sí |
+| 6 | 4 | 469873 | Rugo · 46-AR | RESUMIDERO RUGO ANTICUCARACHA 6" 46-AR | $263.79 | — | sí |
+| 6 | 16 | 185035 | Coflex · PC-301 | COLADERA ACERO 10cm X 10cm CUADRADA COFLEX PC-301 | $133.28 | — | sí |
+| 7 | 16 | 185037 | Coflex · PC-322 | COLADERA CUADRADA CROMADA DE 14cm COFLEX PC-322 | $804.77 | — | sí |
+| 7 | 16 | 192410 | Coflex · PC-321 | COLADERA CUADRADA LATON CROMADA COFLEX PC-321 | $480.53 | — | sí |
+| 7 | 16 | 185036 | Coflex · PC-310 | COLADERA LATON 10cm X 10cm C-TRAMPA COFLEX PC-310 | $255.72 | — | sí |
+| 7 | 16 | 185048 | Coflex · PC-552 | COLADERA LINEAL ACERO INOX 60cm COFLEX PC-552 | $976.14 | — | sí |
+| 8 | 16 | 185049 | Coflex · PC-553 | COLADERA LINEAL ACERO INOX 80cm COFLEX PC-553 | $1,057.06 | — | sí |
+| 8 | 16 | 185050 | Coflex · PC-530 | COLADERA LINEAL PC-530 20cm C-ESPACIO P-INSERTO CERAMICO COFLEX | $1,039.20 | — | sí |
+| 8 | 16 | 192409 | Coflex · PC-320 | COLADERA REDONDA LATON CROMADO CLOFEX PC-320 | $331.95 | — | sí |
+| 8 | 17 | 117774 | Rugo · 46-Z | RESUMIDERO CROMADO RUGO 4 X 4 46-Z | $103.23 | — | sí |
+| 9 | 17 | 197386 | Rugo · 46-AIN | RESUMIDERO CUADRADO 6 X 6" 46-AIN NEGRO RUGO | $406.33 | — | sí |
+| 9 | 17 | 188455 | Rugo · 46-AIC | RESUMIDERO CUADRADO DE ACERO INOX. RUGO 46-AIC | $360.88 | — | sí |
+| 9 | 18 | 489664 | Rugo Premium · 015FM | MEZCLADORA MONOMANDO P-FREG A. INOX P- RETRACTIL A CEPILLADO 015FM RUGO PREMIUM | $1,616.33 | $1,901.00 | sí |
+| 9 | 18 | 489665 | Rugo Premium · 09FMC | MEZCLADORA MONOMANDO P-FREG C/SPRAY Y MAN PALANCA CROMO 09FMC RUGO PREMIUM | $1,500.04 | $1,764.00 | sí |
+| 10 | 18 | 489663 | Rugo Premium · 013FM | MEZCLADORA MONOMANDO P-FREG C/GRIFO RETRACTIL 013FM RUGO PREMIUM | $1,189.99 | $1,399.00 | sí |
+| 10 | 46 | 103779 | Truper · BOAP-1/2A2C | SISTEMA INTEGRAL 1/2 HP TRUPER 103779 (30 L/min) | $1,199.99 | $1,500.00 | sí |
+| 11 | 26 | 250089 | CATO · Ambar (roble santana) | AMBAR línea Minimalista Suspendido Compatible con lavabos Cuadrato,Miro, piazza, Dalia GABINETE AMBAR SUSPENDIDO ROBLE SANTANA 52X40X48CM | $2,265.25 | $3,203.00 | sí |
+| 11 | 27 | 250087 | CATO · Gema (encino polar) | GEMA línea Minimalista Suspendido Compatible con lavabos NIZA GABINETE ENCINO POLAR 60x40x48 | $2,462.04 | $3,438.00 | sí |
+| 11 | 27 | 250101 | CATO · Cristal (roble tabaco) | CRISTAL línea Minimalista De piso Compatible con lavabos Cuadrato GABINETE CRISTAL ROBLE TABACO P-LAVABO CUADRATO | $2,707.61 | $3,250.00 | sí |
+| 11 | 29 | 103008 | CATO · Matiz Nebraska | MATIZ línea Clásica Nebraska MEDIDA 60X70CM ESPEJO MATIZ NEBRASKA 60X70CM | $762.47 | $1,090.00 | sí |
+| 12 | 36 | 250081 | CATO · Cuadrato blanco | línea Minimalista CUADRATO Sobreponer Para Gabinete Cristal o Gabinete flotante Ámbar LAVABO CUADRATO SOBREPONER BLANCO P/MONOMANDO | $989.99 | $1,100.00 | sí |
+| 12 | 45 | 250034 | CATO · Tulipán redondo | TULIPÁN línea básica Redondo Blanco TAZA REDONDA PLUS BLANCO TANQUE BLANCO 4.8LPD 3" c/manija frontal Altura Confortable | $1,934.99 | $2,150.00 | sí |
+| 12 | 46 | 250049 | CATO · Fiore blanco | FIORE línea elite Alargada Blanco TAZA ALARGADA BLANCO 3.8 LPD TANQUE BLANCO 3.8LPD 3" c/ botón superior | $2,174.74 | $2,558.00 | sí |
+| 13 | 30 | 639899 | Impac · Impac 5000 fibratado | IMPERMEABILIZANTE IMPAC 5000 ROJO TERRACOTA 19 LTS C/FIB | $1,349.99 | — | sí |
+| 13 | 39 | 317164 | Truper · PCAY-P | PALA CARBONERA MANGO MADERA PUÑO Y MOD.TRUPER 17164 | $326.80 | $385.00 | sí |
+| 13 | 39 | 317161 | Truper · PCY-P | PALA CUADRADA PCY-P TRUPER 17161 | $235.21 | $307.00 | sí |
+| 13 | 44 | 328147 | Pretul · RECE-160P | REVOLVEDORA DE CEMENTO A GASOLNA 1/2 SACO PRETUL MOD. RECE-160P 28147 | $9,956.63 | — | sí |
+| 14 | 2, 25 | 322430 | Pretul · DES-25P | DESBROZADORA A GASOLINA 17" DES-25P PRETUL 22430 | $1,972.00 | $2,091.00 | sí |
+| 14 | 2, 29 | 348235 | Foset · PAGA-4X | ESTUFA GAS 4 QUEMADORES ACER INOX FOSET 48235 PAGA-4X | $939.01 | $1,090.00 | sí |
 
 ## Fotografías y procedencia
 
@@ -201,7 +130,7 @@ Precio de oferta y precio anterior tal como los imprime el tabloide. "Pág. tabl
 
 ## Productos sin fotografía
 
-En la revista muestran una ilustración genérica de su tipo de producto (dibujo propio con los colores JG, rotulado "Imagen ilustrativa"). Nunca se usa la foto de un producto parecido.
+No aparecen en la revista ni tienen botón de pedido. Nunca se usa la foto de un producto parecido; con una foto oficial del modelo exacto en fichas.json vuelven a entrar.
 
 | SKU | Producto | Marca · modelo | Motivo |
 |---|---|---|---|

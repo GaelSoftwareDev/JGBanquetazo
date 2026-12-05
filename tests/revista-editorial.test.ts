@@ -26,7 +26,8 @@ describe('revista editorial', () => {
   });
 
   it('páginas por categoría en orden fijo, 4 productos por página', () => {
-    const lista = [...Array.from({ length: 5 }, (_, i) => prod(`10${i}`, 'Plomería', 10)), prod('200', 'Tinacos y cisternas', 10)];
+    // Solo entran los que tienen foto oficial
+    const lista = [...Array.from({ length: 5 }, (_, i) => prod(`10${i}`, 'Plomería', 10, undefined, true)), prod('200', 'Tinacos y cisternas', 10, undefined, true), prod('300', 'Plomería', 10)];
     expect(paginar(lista).map((p) => [p.categoria, p.n, p.total, p.productos.length])).toEqual([
       ['Tinacos y cisternas', 1, 1, 1],
       ['Plomería', 1, 2, 4],
@@ -44,7 +45,7 @@ describe('revista editorial', () => {
   });
 
   it('zonas: una por tarjeta con SKU, precios del tabloide y destacados por descuento; válidas para el esquema', () => {
-    const lista = [prod('1001', 'Plomería', 100, 200), prod('1002', 'Plomería', 100, 110), prod('6398', 'Construcción')];
+    const lista = [prod('1001', 'Plomería', 100, 200, true), prod('1002', 'Plomería', 100, 110, true), prod('6398', 'Construcción', undefined, undefined, true)];
     const s = secciones(paginar(lista), DIC, destacados(lista));
     expect(s.map((x) => [x.id, x.fuente.archivos])).toEqual([
       ['plomeria', ['jg/revista/plomeria-1.webp']],
@@ -58,7 +59,7 @@ describe('revista editorial', () => {
   });
 
   it('sin vigencia confirmada no se escriben precios', () => {
-    const s = secciones(paginar([prod('1001', 'Plomería', 100, 200)]), { ...DIC, confirmada: false }, new Set());
+    const s = secciones(paginar([prod('1001', 'Plomería', 100, 200, true)]), { ...DIC, confirmada: false }, new Set());
     expect(s[0]!.zonas[0]).not.toHaveProperty('precio');
     expect(s[0]!.zonas[0]).not.toHaveProperty('precioAntes');
   });
@@ -75,18 +76,5 @@ describe('revista editorial', () => {
       expect(!!f.foto !== !!f.sinFoto).toBe(true);
       if (f.foto) expect(f.foto.pagina.startsWith('https://')).toBe(true);
     }
-  });
-});
-
-describe('ilustraciones genéricas', () => {
-  it('cada producto sin foto oficial tiene ilustración de su tipo; un tipo desconocido detiene el build', async () => {
-    const { tipoDe } = await import('../scripts/revista/ilustraciones.ts');
-    const fichas = JSON.parse(readFileSync('content/fuentes/jg/fichas.json', 'utf8')).productos;
-    const productos = JSON.parse(readFileSync('content/fuentes/jg/productos.json', 'utf8')).productos as { id: string; descripcion: string }[];
-    for (const p of productos.filter((p) => !fichas[p.id].foto)) expect(tipoDe(p.descripcion)).toBeTruthy();
-    expect(tipoDe('CALENTADOR MOVIL FENIX PLEGABLE FNXN TANQUE GAS 9KG')).toBe('calentador');
-    expect(tipoDe('línea Minimalista CUADRATO Sobreponer Para Gabinete Cristal')).toBe('lavabo');
-    expect(tipoDe('TANQUE 120L ESTACIONARIO')).toBe('estacionario');
-    expect(() => tipoDe('ARTÍCULO DESCONOCIDO')).toThrow(/Sin ilustración/);
   });
 });
