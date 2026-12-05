@@ -171,6 +171,9 @@ const grupos = [
   <div class="lupa__lienzo" data-lupa-lienzo></div>
 </dialog>
 
+<!-- Lo que la página quiere entre el visor y la lista de productos (las promociones) -->
+<slot />
+
 {
   (grupos.length > 0 || manifiesto.pdfCompleto) && (
     <section class="wrap en-catalogo" aria-labelledby="en-catalogo-titulo">

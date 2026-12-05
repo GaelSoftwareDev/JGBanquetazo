@@ -1,0 +1,212 @@
+---
+/**
+ * Promociones vigentes (banners) agrupadas por campaña: carrusel de verticales y horizontales a lo ancho.
+ * Va entre el visor y la lista de productos, o sola si no hay revista.
+ */
+import Icono from './Icono.astro';
+import type { PromocionManifiesto } from '../../scripts/catalogo.ts';
+
+interface Props {
+  campanas: { campana: string; vigencia: string; ancla: string; verticales: PromocionManifiesto[]; horizontales: PromocionManifiesto[] }[];
+}
+const { campanas } = Astro.props;
+const srcset = (p: PromocionManifiesto) =>
+  Object.entries(p.src)
+    .map(([w, url]) => `${url} ${w}w`)
+    .join(', ');
+const anchoMenor = (p: PromocionManifiesto) => Math.min(...Object.keys(p.src).map(Number));
+const altoDe = (p: PromocionManifiesto, ancho: number) => Math.round((ancho * p.alto) / p.ancho);
+---
+
+{
+campanas.map((c) => (
+  <section id={c.ancla} class="promos" aria-labelledby={`${c.ancla}-titulo`} data-carrusel>
+    <div class="wrap promos__cabecera">
+      <h2 id={`${c.ancla}-titulo`}>Promociones {c.campana}</h2>
+      <p class="promos__vigencia">
+        <Icono nombre="calendario" />
+        Válidas {c.vigencia}
+      </p>
+      {c.verticales.length > 0 && (
+        <div class="promos__controles" data-carrusel-controles hidden>
+          <button type="button" class="promos__flecha" data-carrusel-ant aria-label="Promociones anteriores">
+            <Icono nombre="anterior" />
+          </button>
+          <button type="button" class="promos__flecha" data-carrusel-sig aria-label="Más promociones">
+            <Icono nombre="siguiente" />
+          </button>
+        </div>
+      )}
+    </div>
+    {c.verticales.length > 0 && (
+      <div class="promos__carrusel">
+        <ul class="promos__lista" data-carrusel-lista tabindex="0" aria-label={`Promociones ${c.campana}: desliza para ver más`}>
+          {c.verticales.map((p) => (
+            <li class="promo">
+              <img
+                src={p.src[anchoMenor(p)]}
+                srcset={srcset(p)}
+                sizes="(min-width: 752px) 200px, 42vw"
+                width={anchoMenor(p)}
+                height={altoDe(p, anchoMenor(p))}
+                alt={p.titulo}
+                loading="lazy"
+                decoding="async"
+              />
+              <a class="boton boton--whatsapp" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Preguntar por WhatsApp: ${p.titulo}`}>
+                <Icono nombre="whatsapp" />
+                Preguntar
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {c.horizontales.map((p) => (
+      <div class="wrap promo promo--horizontal">
+        <img
+          src={p.src[anchoMenor(p)]}
+          srcset={srcset(p)}
+          sizes="(min-width: 992px) 960px, calc(100vw - 2rem)"
+          width={anchoMenor(p)}
+          height={altoDe(p, anchoMenor(p))}
+          alt={p.titulo}
+          loading="lazy"
+          decoding="async"
+        />
+        <a class="boton boton--whatsapp" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Preguntar por WhatsApp: ${p.titulo}`}>
+          <Icono nombre="whatsapp" />
+          Preguntar por WhatsApp
+        </a>
+      </div>
+    ))}
+  </section>
+))
+        }
+
+<script>
+  import { iniciarCarruseles } from '../scripts/carrusel.ts';
+  iniciarCarruseles();
+</script>
+
+<style>
+  /* ── Promociones ── */
+  .promos {
+    padding-block: var(--space-8) var(--space-4);
+    scroll-margin-top: var(--space-4);
+  }
+
+  .promos__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+    margin-bottom: var(--space-2);
+  }
+
+  .promos h2 {
+    margin: 0;
+    color: var(--color-primary-deep);
+    font-size: var(--h2);
+  }
+
+  .promos__vigencia {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-1) var(--space-3);
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+  }
+
+  /* Desplazamiento nativo con imán; sin carrusel automático (DESIGN.md) */
+  .promos__lista {
+    --margen: max(var(--space-4), calc((100vw - 1200px) / 2));
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(42vw, 200px); /* celular: dos banners y el borde del tercero; el botón queda a la vista */
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-3) var(--margen) var(--space-4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margen);
+    list-style: none;
+  }
+
+  .promos__lista:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .promo {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    scroll-snap-align: start;
+  }
+
+  .promo img {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-1);
+  }
+
+  /* El banner 3:1 no domina la página: hasta 960 px de ancho */
+  .promo--horizontal {
+    width: min(100% - 2 * var(--space-4), 960px);
+    margin-top: var(--space-4);
+  }
+
+  .boton--whatsapp {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .boton--whatsapp:hover {
+    background: var(--color-primary-strong);
+  }
+
+  .promos__controles {
+    display: flex;
+    gap: var(--space-2);
+    margin-left: auto;
+  }
+
+  /* En celular se desliza con el dedo: las flechas solo en pantallas de escritorio */
+  .promos__controles[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 751.98px) {
+    .promos__controles {
+      display: none;
+    }
+  }
+
+  .promos__flecha {
+    display: grid;
+    place-items: center;
+    width: var(--touch-comodo);
+    height: var(--touch-comodo);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--color-primary-deep);
+    cursor: pointer;
+  }
+
+  .promos__flecha:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+
+  .promos__flecha:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+</style>
