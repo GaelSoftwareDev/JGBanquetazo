@@ -1,6 +1,6 @@
 # DESIGN.md — El Banquetazo Comercial 2026
 
-Versión final de Fase 0 (2026-12-04). Basada en el logotipo oficial y en las decisiones de identidad confirmadas por el cliente (§1). Los colores se muestrearon de `Recursos/LOGO BANQUETAZO.png`; los tonos derivados están marcados como tales. Contrastes calculados con la fórmula WCAG 2.x.
+Versión de Fase 3 (2026-12-04): componentes y experiencia móvil actualizados con lo construido. Basada en el logotipo oficial y en las decisiones de identidad confirmadas por el cliente (§1). Los colores se muestrearon de `Recursos/LOGO BANQUETAZO.png`; los tonos derivados están marcados como tales. Contrastes calculados con la fórmula WCAG 2.x.
 
 ## 1. Decisiones de identidad confirmadas
 
@@ -91,22 +91,22 @@ Todo vive en la única ruta `/` (alcance de `PRODUCT_BRIEF.md`).
 
 | Componente | Notas |
 |---|---|
-| Portada del evento | Fondo azul profundo con filete rojo, logo Banquetazo, edición, fechas, portada de la revista y CTA "Hojear catálogo"; sin imágenes de un solo comercio |
-| Barra del visor | Título del catálogo, indicador "Página n de N" (y comercio de la página), botones Miniaturas, Zoom, Pantalla completa, Descargar PDF; íconos con etiqueta accesible |
-| Visor de revista | page-flip: doble página en escritorio, una en celular; flechas a los lados (escritorio) o flotantes abajo (celular) |
-| Zona tocable | Invisible hasta hover/foco; pin azul "Pedir" con ícono de WhatsApp; foco visible |
-| Lupa (zoom) | `<dialog>` a pantalla completa, fondo azul profundo, botones −/+ y Cerrar; pellizcar en móvil |
-| Panel de miniaturas | Hoja inferior (móvil) o panel lateral (escritorio); cuadrícula de miniaturas con número de página, actual resaltada en azul con borde, no solo color |
-| "En este catálogo" | Lista agrupada por comercio: producto, precio (si confirmado) en rojo fuerte, página, enlace a WhatsApp y descarga de su PDF |
+| Portada del evento | Fondo azul profundo con filete rojo inferior. Logo, H1 con la edición como sello (blanco sobre rojo fuerte), entrada, datos con ícono (fechas, Sabinas, páginas y comercios, organizador si existe), CTA rojo "Hojear catálogo" y "Descargar PDF" en contorno. La página 1 de la revista aparece a la derecha (≥ 1024 px) **solo si es del organizador**. Celular: logo y título en una fila, lo demás debajo a todo el ancho. Sin revista: sin entrada ni CTA |
+| Barra del visor | Título del catálogo, indicador "Página n de N · Comercio" (`aria-live`), herramientas Ampliar, Compartir, PDF y Pantalla completa. Escritorio: arriba a la derecha, ícono + texto en fila. Celular: barra táctil bajo el indicador, ícono arriba y etiqueta abajo, 56 px de alto |
+| Visor de revista | page-flip: doble página desde 532 px, una en celular. Flechas circulares blancas a los lados (≥ 752 px) o debajo del libro con el indicador entre ellas (celular, al alcance del pulgar). Enlace directo `/?p=n` (la URL sigue a la página con `replaceState`). Compartir: Web Share; si no existe, copia el enlace y lo confirma con un aviso de 3.5 s; si copiar falla, muestra el enlace 10 s |
+| Zona tocable | Invisible hasta hover/foco; pin azul "Pedir" o pin rojo fuerte con el precio, ícono de WhatsApp; foco con anillo de 3 px |
+| Lupa (zoom) | `<dialog>` a pantalla completa, fondo azul profundo. Abre al nivel que llena el alto disponible (celular vertical: ~250–300 %, la página a lo alto y se recorre a lo ancho). −/+ en pasos de 50 % (100–400 %) con el nivel visible, Cerrar en rojo fuerte. Las zonas siguen tocables dentro |
+| Miniaturas | Tira horizontal desplazable bajo el libro (88 px en celular, 112 px en escritorio) con número de página; las visibles con borde blanco, fondo y número en negritas (no solo color). La tira sigue a la página actual sin mover la ventana |
+| "En este catálogo" | Agrupada por comercio (H3 + rango de páginas). Cada producto: título, precio en rojo fuerte (precio anterior tachado), "Pedir por WhatsApp" y botón "Pág. n" que lleva al visor. Descarga del PDF del comercio y del catálogo completo |
 | Atribución de comercio | Las páginas de cada comercio se identifican por su nombre en el indicador y en la lista ("Páginas de JG Ferretería") |
 | Insignias | "Vigente", "Termina hoy"; siempre con texto |
-| Estados | Vacío ("El catálogo se publicará pronto"), carga (página con proporción reservada, sin saltos), error de imagen (texto "No se pudo cargar la página n" + reintentar) |
+| Estados | Vacío ("El catálogo se publicará pronto", con ícono), carga (hoja azul tenue con indicador giratorio y aparición de 250 ms; proporción reservada, CLS 0), error de imagen ("No se pudo cargar la página n." con `role=alert` + Reintentar) |
 | Pie | Azul profundo: organizador (si se confirma), leyenda de precios, enlace al PDF |
 
 ## 7. Experiencia móvil y escritorio
 
-- **Móvil (prioridad):** portada compacta y el visor visible al primer desplazamiento; una página a la vez con deslizar; flechas flotantes al alcance del pulgar; miniaturas en hoja inferior; WhatsApp como acción principal de las zonas.
-- **Escritorio:** visor a doble página que ocupa el alto disponible; flechas laterales; miniaturas en panel lateral; teclado.
+- **Móvil (prioridad):** portada compacta y la primera página visible sin desplazarse (390×844); una página a la vez con deslizar; flechas e indicador bajo el libro al alcance del pulgar; miniaturas en tira; la lupa es la forma de leer páginas horizontales 3:2 en un teléfono vertical. Celular girado: el libro usa todo el alto. Controles principales de 48 px (`--touch-comodo`).
+- **Escritorio:** visor a doble página dentro de la pantalla al pulsar "Hojear catálogo"; flechas laterales; miniaturas en tira; teclado.
 - Objetivos táctiles ≥ 44 px con 8 px de separación; nada depende de hover.
 
 ## 8. Reglas de uso de recursos por comercio

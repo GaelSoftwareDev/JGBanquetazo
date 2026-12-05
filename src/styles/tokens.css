@@ -43,6 +43,7 @@
   --shadow-2: 0 8px 24px rgb(26 31 94 / 0.18);
 
   --touch-min: 44px;
+  --touch-comodo: 48px; /* objetivo táctil de Android (48 dp): controles principales en celular */
   --dur-fast: 150ms;
   --dur-base: 250ms;
 }

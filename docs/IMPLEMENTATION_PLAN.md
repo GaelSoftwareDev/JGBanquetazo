@@ -31,7 +31,7 @@ Identidad confirmada, alcance de una sola ruta y decisiones D1–D8 aprobadas.
 ### Fase 1 — Base del proyecto ✅ aprobada (2026-12-04, `docs/VALIDACION_FASE_1.md`)
 Repo, Astro, TS estricto, esquema Zod, CI, Vercel, página `/` mínima con portada del evento y estado vacío.
 
-### Fase 2 — Motor de revista digital ✅ entregada, en revisión (2026-12-04, `docs/VALIDACION_FASE_2.md`)
+### Fase 2 — Motor de revista digital ✅ aprobada (2026-12-04, commit `2dabc2e`, `docs/VALIDACION_FASE_2.md`)
 La autorización de Fase 2 unió el pipeline y el visor (antes Fases 2 y 3). Entregado: pipeline de ambos flujos, visor page-flip con miniaturas, lupa, teclado, táctil, reducción de movimiento, zonas por CSS generado y escenarios de QA. Pendiente de la antigua Fase 3: `#p=n`, compartir y prueba en Android real.
 
 #### Plan original — Pipeline de páginas
@@ -45,7 +45,10 @@ La autorización de Fase 2 unió el pipeline y el visor (antes Fases 2 y 3). Ent
 - **Gate:** probado en Android real desde WhatsApp; JS ≤ 35 KB gzip; teclado y lector de pantalla en zoom y miniaturas.
 - Herramientas: Playwright, `impeccable`, `ui-ux-pro-max`, `code-review`.
 
-### Fase 4 — Diseño e identidad
+### Fase 3 (autorizada 2026-12-04) — Refinamiento visual y experiencia ✅ entregada, en revisión (`docs/VALIDACION_FASE_3.md`)
+Cubre la antigua Fase 4 más lo pendiente del visor: portada, barra y controles del visor, miniaturas, lupa, estados de carga/error, experiencia móvil, `/?p=n`, compartir con alternativa de copiar enlace. Capturas en `docs/capturas/fase-3/`.
+
+### Plan original — Diseño e identidad
 - Tokens del Banquetazo (`DESIGN.md`), portada del evento, barra del visor, estados vacío/carga/error, favicons y Open Graph derivados del logo.
 - **Gate:** revisión visual del cliente en celular y escritorio; contrastes verificados.
 

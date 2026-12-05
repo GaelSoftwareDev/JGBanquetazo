@@ -119,9 +119,10 @@ export async function generarEscenarios(base = 'qa/escenarios', recursosJG = '..
       evento: evento('PDF único'),
       revista: revista({ pdfCompleto: 'revista.pdf' }),
       secciones: [
-        { id: 'comercio-prueba-a', propietario: { tipo: 'comercio', nombre: 'Comercio de prueba A', whatsapp: WHATSAPP_PRUEBA(1) }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [1, 4] }, vigencia: VIGENCIA, zonas: [...zonasCatalogo(1, Z1, (i) => (i === 0 ? { precio: 1299, precioAntes: 1499 } : { descuento: 15 })), ...zonasCatalogo(3, Z1)] },
-        { id: 'comercio-prueba-b', propietario: { tipo: 'comercio', nombre: 'Comercio de prueba B', whatsapp: WHATSAPP_PRUEBA(2) }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [5, 8] }, vigencia: VIGENCIA, zonas: zonasCatalogo(2, Z1) },
-        { id: 'organizador', propietario: { tipo: 'evento' }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [9, 12] }, vigencia: VIGENCIA, zonas: [] },
+        { id: 'portada', propietario: { tipo: 'evento' }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [1, 1] }, vigencia: VIGENCIA, zonas: [] },
+        { id: 'comercio-prueba-a', propietario: { tipo: 'comercio', nombre: 'Comercio de prueba A', whatsapp: WHATSAPP_PRUEBA(1) }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [2, 5] }, vigencia: VIGENCIA, zonas: [...zonasCatalogo(1, Z1, (i) => (i === 0 ? { precio: 1299, precioAntes: 1499 } : { descuento: 15 })), ...zonasCatalogo(3, Z1)] },
+        { id: 'comercio-prueba-b', propietario: { tipo: 'comercio', nombre: 'Comercio de prueba B', whatsapp: WHATSAPP_PRUEBA(2) }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [6, 9] }, vigencia: VIGENCIA, zonas: zonasCatalogo(2, Z1) },
+        { id: 'organizador', propietario: { tipo: 'evento' }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [10, 12] }, vigencia: VIGENCIA, zonas: [] },
         // Vencida y con precio: el build debe omitirla (no publicar precios vencidos)
         { id: 'comercio-vencido', propietario: { tipo: 'comercio', nombre: 'Comercio vencido', whatsapp: WHATSAPP_PRUEBA(3) }, fuente: { tipo: 'pdf', archivo: 'revista.pdf', paginas: [1, 2] }, vigencia: { inicio: '2026-11-13', fin: '2026-11-17', confirmada: true }, zonas: zonasCatalogo(1, Z2, () => ({ precio: 999 })) },
       ],

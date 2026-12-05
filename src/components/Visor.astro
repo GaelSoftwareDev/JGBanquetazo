@@ -1,11 +1,12 @@
 ---
 /**
- * Visor de la revista sobre el manifiesto de scripts/catalogo.ts: page-flip, miniaturas, lupa, teclado y zonas.
- * Sin JavaScript las páginas se ven una debajo de otra y las zonas siguen funcionando.
+ * Visor de la revista sobre el manifiesto de scripts/catalogo.ts: page-flip, miniaturas, lupa, teclado, zonas,
+ * enlace a página (?p=n) y compartir. Sin JavaScript las páginas se ven una debajo de otra y las zonas funcionan.
  * CSP: sin style= ni <script> en línea. Proporción y zonas vienen de /catalogo/catalogo.css (generado);
  * el script se empaqueta como archivo y page-flip solo escribe estilos por CSSOM (permitido).
  */
 import '../styles/page-flip.css';
+import Icono from './Icono.astro';
 import type { Manifiesto } from '../../scripts/catalogo.ts';
 import { ANCHO_MINIATURA, ANCHO_PAGINA, ANCHO_ZOOM } from '../../scripts/catalogo.ts';
 
@@ -19,9 +20,11 @@ const { paginas, zonas, secciones, lienzo } = manifiesto;
 const total = paginas.length;
 const img = (clave: string, ancho: number) => `/catalogo/p/${clave}-${ancho}.webp`;
 const alto = (ancho: number) => Math.round((ancho * lienzo.alto) / lienzo.ancho);
-const nombreSeccion = (p: { propietario: string | null }) => p.propietario ?? 'El Banquetazo Comercial';
+const ORGANIZADOR = 'El Banquetazo Comercial';
+const nombre = (p: { propietario: string | null }) => p.propietario ?? ORGANIZADOR;
 const pesos = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
-const etiquetaZona = (z: Manifiesto['zonas'][number]) =>
+type Zona = Manifiesto['zonas'][number];
+const etiquetaZona = (z: Zona) =>
   [
     z.titulo,
     z.precio !== undefined && `${pesos.format(z.precio)}${z.precioAntes !== undefined ? ` (antes ${pesos.format(z.precioAntes)})` : ''}`,
@@ -30,80 +33,91 @@ const etiquetaZona = (z: Manifiesto['zonas'][number]) =>
   ]
     .filter(Boolean)
     .join(', ');
-const destino = (z: Manifiesto['zonas'][number]) =>
-  z.href.startsWith('https://wa.me/') ? 'abre WhatsApp' : 'abre en otra pestaña';
+const destino = (z: Zona) => (z.href.startsWith('https://wa.me/') ? 'abre WhatsApp' : 'abre en otra pestaña');
+const externo = (z: Zona) => (z.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+const rango = (d: number, h: number) => (d === h ? `Página ${d}` : `Páginas ${d}–${h}`);
+// "En este catálogo" agrupado por comercio (DESIGN.md §6): solo secciones con productos o PDF propio
+const grupos = secciones
+  .map((s) => ({ ...s, zonas: zonas.filter((z) => z.seccion === s.id) }))
+  .filter((g) => g.zonas.length > 0 || g.pdf);
 ---
 
-<section class="visor" data-visor data-ancho={lienzo.ancho} data-alto={lienzo.alto} aria-label={`Revista: ${titulo}`}>
-  <div class="visor__barra">
-    <p class="visor__indicador" data-indicador aria-live="polite">Página 1 de {total} · {nombreSeccion(paginas[0]!)}</p>
-    <div class="visor__herramientas">
-      <button type="button" class="visor__herr" data-zoom aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"></path></svg>
-        <span>Ampliar</span>
-      </button>
-      <button type="button" class="visor__herr" data-pantalla hidden aria-label="Pantalla completa" title="Pantalla completa">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
-      </button>
-    </div>
+<section id="revista" class="visor" data-visor data-ancho={lienzo.ancho} data-alto={lienzo.alto} aria-labelledby="revista-titulo">
+  <h2 id="revista-titulo" class="visor__titulo">{titulo}</h2>
+  <p class="visor__indicador" data-indicador aria-live="polite">
+    <span class="visor__pagina" data-indicador-pagina>Página 1 de {total}</span>
+    <span class="sr-only">, </span>
+    <span class="visor__comercio" data-indicador-comercio>{nombre(paginas[0]!)}</span>
+  </p>
+
+  <div class="visor__herramientas" role="group" aria-label="Herramientas de la revista">
+    <button type="button" class="herramienta" data-zoom aria-haspopup="dialog">
+      <Icono nombre="ampliar" /><span>Ampliar</span>
+    </button>
+    <button type="button" class="herramienta" data-compartir>
+      <Icono nombre="compartir" /><span>Compartir</span>
+    </button>
+    {
+      manifiesto.pdfCompleto && (
+        <a class="herramienta" href={manifiesto.pdfCompleto} download aria-label="Descargar el catálogo completo (PDF)">
+          <Icono nombre="descargar" />
+          <span>PDF</span>
+        </a>
+      )
+    }
+    <button type="button" class="herramienta herramienta--icono" data-pantalla hidden aria-label="Pantalla completa" title="Pantalla completa">
+      <Icono nombre="pantalla" /><span class="herramienta__movil" aria-hidden="true">Completa</span>
+    </button>
   </div>
 
-  <div class="visor__escenario">
-    <button type="button" class="visor__flecha visor__flecha--ant" data-ant aria-label="Página anterior" disabled>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
-    </button>
-    <div class="visor__libro" data-libro>
-      {
-        paginas.map((p, i) => (
-          <div class="hoja" data-n={p.n} data-density={i === 0 || i === total - 1 ? 'hard' : 'soft'}>
-            <img
-              src={img(p.clave, ANCHO_PAGINA)}
-              srcset={`${img(p.clave, ANCHO_PAGINA)} ${ANCHO_PAGINA}w, ${img(p.clave, ANCHO_ZOOM)} ${ANCHO_ZOOM}w`}
-              sizes="(min-width: 752px) 50vw, 100vw"
-              width={ANCHO_PAGINA}
-              height={alto(ANCHO_PAGINA)}
-              alt={`Página ${p.n} de ${total}, ${nombreSeccion(p)}`}
-              loading={i < 2 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : 'auto'}
-              decoding="async"
-              draggable="false"
-            />
-            {zonas
-              .filter((z) => z.n === p.n)
-              .map((z) => (
-                <a
-                  class={`zona zona--${z.id}`}
-                  href={z.href}
-                  target={z.externo ? '_blank' : undefined}
-                  rel={z.externo ? 'noopener noreferrer' : undefined}
-                  aria-label={`${etiquetaZona(z)} (${destino(z)})`}
-                >
-                  <span class="zona__pin" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"></path></svg>
-                    {z.precio !== undefined ? pesos.format(z.precio) : 'Pedir'}
-                  </span>
-                </a>
-              ))}
-          </div>
-        ))
-      }
-    </div>
-    <button type="button" class="visor__flecha visor__flecha--sig" data-sig aria-label="Página siguiente" disabled={total < 2}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
-    </button>
+  <button type="button" class="visor__flecha visor__flecha--ant" data-ant aria-label="Página anterior" disabled>
+    <Icono nombre="anterior" />
+  </button>
+  <div class="visor__libro" data-libro>
+    {
+      paginas.map((p, i) => (
+        <div class="hoja" data-n={p.n} data-comercio={nombre(p)} data-density={i === 0 || i === total - 1 ? 'hard' : 'soft'}>
+          <img
+            src={img(p.clave, ANCHO_PAGINA)}
+            srcset={`${img(p.clave, ANCHO_PAGINA)} ${ANCHO_PAGINA}w, ${img(p.clave, ANCHO_ZOOM)} ${ANCHO_ZOOM}w`}
+            sizes="(min-width: 532px) 50vw, 100vw"
+            width={ANCHO_PAGINA}
+            height={alto(ANCHO_PAGINA)}
+            alt={`Página ${p.n} de ${total}, ${nombre(p)}`}
+            loading={i < 2 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            decoding="async"
+            draggable="false"
+          />
+          {zonas
+            .filter((z) => z.n === p.n)
+            .map((z) => (
+              <a class={`zona zona--${z.id}`} href={z.href} {...externo(z)} aria-label={`${etiquetaZona(z)} (${destino(z)})`}>
+                <span class:list={['zona__pin', { 'zona__pin--precio': z.precio !== undefined }]} aria-hidden="true">
+                  <Icono nombre="whatsapp" />
+                  {z.precio !== undefined ? pesos.format(z.precio) : 'Pedir'}
+                </span>
+              </a>
+            ))}
+        </div>
+      ))
+    }
   </div>
+  <button type="button" class="visor__flecha visor__flecha--sig" data-sig aria-label="Página siguiente" disabled={total < 2}>
+    <Icono nombre="siguiente" />
+  </button>
 
   <nav class="miniaturas" aria-label="Páginas de la revista">
     <ol>
       {
         paginas.map((p, i) => (
           <li>
-            <button type="button" class="miniatura" data-ir={p.n} aria-current={i === 0 ? 'page' : undefined}>
+            <button type="button" class="miniatura" data-ir={p.n} aria-current={i === 0 ? 'page' : undefined} title={nombre(p)}>
               <img src={img(p.clave, ANCHO_MINIATURA)} width={ANCHO_MINIATURA} height={alto(ANCHO_MINIATURA)} alt="" loading="lazy" decoding="async" />
-              <span>
+              <span class="miniatura__n">
                 <span class="sr-only">Ir a la página </span>
                 {p.n}
-                <span class="sr-only">, {nombreSeccion(p)}</span>
+                <span class="sr-only">, {nombre(p)}</span>
               </span>
             </button>
           </li>
@@ -111,63 +125,80 @@ const destino = (z: Manifiesto['zonas'][number]) =>
       }
     </ol>
   </nav>
+
+  <p class="aviso" data-aviso role="status"></p>
 </section>
 
 <dialog class="lupa" data-lupa aria-labelledby="lupa-titulo">
   <div class="lupa__barra">
-    <p id="lupa-titulo" data-lupa-titulo>Página ampliada</p>
-    <button type="button" class="visor__herr" data-lupa-menos aria-label="Alejar">−</button>
-    <button type="button" class="visor__herr" data-lupa-mas aria-label="Acercar">+</button>
-    <button type="button" class="visor__herr visor__herr--acento" data-lupa-cerrar>Cerrar</button>
+    <p id="lupa-titulo" class="lupa__titulo" data-lupa-titulo>Página ampliada</p>
+    <div class="lupa__niveles" role="group" aria-label="Zoom">
+      <button type="button" class="herramienta herramienta--icono" data-lupa-menos aria-label="Alejar"><Icono nombre="menos" /></button>
+      <output class="lupa__nivel" data-lupa-nivel aria-live="polite">100 %</output>
+      <button type="button" class="herramienta herramienta--icono" data-lupa-mas aria-label="Acercar"><Icono nombre="mas" /></button>
+    </div>
+    <button type="button" class="herramienta herramienta--cerrar" data-lupa-cerrar>
+      <Icono nombre="cerrar" /><span>Cerrar</span>
+    </button>
   </div>
   <div class="lupa__lienzo" data-lupa-lienzo></div>
 </dialog>
 
 {
-  (zonas.length > 0 || manifiesto.pdfCompleto || secciones.some((s) => s.pdf)) && (
+  (grupos.length > 0 || manifiesto.pdfCompleto) && (
     <section class="wrap en-catalogo" aria-labelledby="en-catalogo-titulo">
-      <h3 id="en-catalogo-titulo">En este catálogo</h3>
-      {zonas.length > 0 && (
-        <ul class="en-catalogo__lista">
-          {zonas.map((z) => (
-            <li>
-              <a href={z.href} target={z.externo ? '_blank' : undefined} rel={z.externo ? 'noopener noreferrer' : undefined}>
-                <span class="en-catalogo__titulo">{z.titulo}</span>
-                {z.propietario && <span class="en-catalogo__comercio">{z.propietario}</span>}
-                {z.precio !== undefined && (
-                  <span class="en-catalogo__precio">
-                    {pesos.format(z.precio)}
-                    {z.precioAntes !== undefined && <s>{pesos.format(z.precioAntes)}</s>}
-                  </span>
-                )}
-                {z.descuento !== undefined && <span class="en-catalogo__precio">{z.descuento} % de descuento</span>}
-                <span class="sr-only"> ({destino(z)})</span>
-              </a>
-              <button type="button" class="en-catalogo__ir" data-ir={z.n}>
-                Ver página {z.n}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <ul class="descargas">
-        {manifiesto.pdfCompleto && (
-          <li>
-            <a href={manifiesto.pdfCompleto} download>
-              Descargar el catálogo completo (PDF)
+      <h2 id="en-catalogo-titulo">En este catálogo</h2>
+      {grupos.map((g) => (
+        <section class="grupo" aria-labelledby={`grupo-${g.id}`}>
+          <div class="grupo__cabecera">
+            <h3 id={`grupo-${g.id}`}>{g.propietario ?? ORGANIZADOR}</h3>
+            <p>{rango(g.desde, g.hasta)}</p>
+          </div>
+          {g.zonas.length > 0 && (
+            <ul class="grupo__lista">
+              {g.zonas.map((z) => (
+                <li class="producto">
+                  <a class="producto__enlace" href={z.href} {...externo(z)}>
+                    <span class="producto__titulo">{z.titulo}</span>
+                    {z.precio !== undefined && (
+                      <span class="producto__precio">
+                        {pesos.format(z.precio)}
+                        {z.precioAntes !== undefined && (
+                          <s>
+                            <span class="sr-only">antes </span>
+                            {pesos.format(z.precioAntes)}
+                          </s>
+                        )}
+                      </span>
+                    )}
+                    {z.descuento !== undefined && <span class="producto__precio">{z.descuento} % de descuento</span>}
+                    <span class="producto__accion">
+                      <Icono nombre="whatsapp" />
+                      {z.href.startsWith('https://wa.me/') ? 'Pedir por WhatsApp' : 'Ver oferta'}
+                    </span>
+                  </a>
+                  <button type="button" class="producto__ir" data-ir={z.n}>
+                    <span class="sr-only">Ver en la revista, página </span>
+                    <span aria-hidden="true">Pág.</span> {z.n}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {g.pdf && (
+            <a class="boton boton--claro" href={g.pdf} download>
+              <Icono nombre="descargar" />
+              Descargar PDF de {g.propietario ?? ORGANIZADOR}
             </a>
-          </li>
-        )}
-        {secciones
-          .filter((s) => s.pdf)
-          .map((s) => (
-            <li>
-              <a href={s.pdf} download>
-                Descargar PDF de {s.propietario ?? 'El Banquetazo Comercial'}
-              </a>
-            </li>
-          ))}
-      </ul>
+          )}
+        </section>
+      ))}
+      {manifiesto.pdfCompleto && (
+        <a class="boton boton--primario en-catalogo__pdf" href={manifiesto.pdfCompleto} download>
+          <Icono nombre="descargar" />
+          Descargar el catálogo completo (PDF)
+        </a>
+      )}
     </section>
   )
 }
@@ -178,108 +209,234 @@ const destino = (z: Manifiesto['zonas'][number]) =>
 </script>
 
 <style>
+  /* ── Escenario: una rejilla que se reacomoda. Celular: libro arriba y controles al alcance del pulgar ── */
   .visor {
-    --alto-libro: min(calc((100vw - 2 * var(--space-4)) / var(--proporcion, 1.5)), 70dvh);
-    padding: var(--space-4) var(--space-4) var(--space-6);
+    --alto-libro: calc((100vw - 2 * var(--space-2)) / var(--proporcion, 1.5));
+    display: grid;
+    grid-template-columns: var(--touch-min) minmax(0, 1fr) var(--touch-min);
+    grid-template-areas:
+      'titulo titulo titulo'
+      'libro  libro  libro'
+      'ant    ind    sig'
+      'herr   herr   herr'
+      'mini   mini   mini';
+    align-items: center;
+    gap: var(--space-3) var(--space-2);
+    padding: var(--space-4) var(--space-2) var(--space-6);
     background: var(--color-primary-deep);
     color: var(--color-white);
+    scroll-margin-top: 0;
   }
 
   /* Doble página (page-flip pasa a landscape con ≥ 500 px de contenedor) */
   @media (min-width: 532px) {
     .visor {
-      --alto-libro: min(calc((100vw - 2 * var(--space-4)) / (2 * var(--proporcion, 1.5))), calc(100dvh - 220px));
+      --alto-libro: calc((100vw - 2 * var(--space-2)) / (2 * var(--proporcion, 1.5)));
     }
   }
 
-  /* Con flechas a los lados */
+  /* Escritorio: título, indicador y herramientas arriba; flechas a los lados del libro */
   @media (min-width: 752px) {
     .visor {
-      --alto-libro: min(calc((min(100vw, 1500px) - 2 * var(--space-16)) / (2 * var(--proporcion, 1.5))), calc(100dvh - 220px));
-      padding-inline: var(--space-4);
+      --alto-libro: min(
+        calc((min(100vw, 1532px) - 2 * var(--space-4) - 2 * 52px - 2 * var(--space-3)) / (2 * var(--proporcion, 1.5))),
+        calc(100dvh - 250px)
+      );
+      grid-template-columns: 52px minmax(0, 1fr) auto 52px;
+      grid-template-areas:
+        'titulo titulo herr herr'
+        'ind    ind    herr herr'
+        'ant    libro  libro sig'
+        'mini   mini   mini  mini';
+      gap: var(--space-1) var(--space-3);
+      padding: var(--space-6) max(var(--space-4), (100% - 1500px) / 2) var(--space-6);
+    }
+
+    .visor__libro {
+      margin-top: var(--space-4);
+    }
+
+    .miniaturas {
+      margin-top: var(--space-4);
+    }
+  }
+
+  /* Celular girado: el libro usa todo el alto de la pantalla */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .visor {
+      --alto-libro: min(calc((100vw - 2 * var(--space-2)) / (2 * var(--proporcion, 1.5))), calc(100dvh - 2 * var(--space-4)));
+    }
+  }
+
+  @media (max-height: 500px) and (orientation: landscape) and (min-width: 752px) {
+    .visor {
+      --alto-libro: min(
+        calc((100vw - 2 * var(--space-4) - 2 * 52px - 2 * var(--space-3)) / (2 * var(--proporcion, 1.5))),
+        calc(100dvh - 2 * var(--space-4))
+      );
     }
   }
 
   .visor:fullscreen {
-    --alto-libro: calc(100dvh - 210px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    --alto-libro: min(calc((100vw - 2 * var(--space-2)) / var(--proporcion, 1.5)), calc(100dvh - 330px));
+    align-content: center;
+    overflow: auto;
   }
 
-  .visor__barra {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2) var(--space-4);
-    max-width: 1500px;
-    margin: 0 auto var(--space-3);
+  @media (min-width: 752px) {
+    .visor:fullscreen {
+      --alto-libro: min(calc((100vw - 2 * var(--space-4) - 2 * 52px - 2 * var(--space-3)) / (2 * var(--proporcion, 1.5))), calc(100dvh - 220px));
+    }
+  }
+
+  .visor__titulo {
+    grid-area: titulo;
+    margin: 0;
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    letter-spacing: -0.01em;
   }
 
   .visor__indicador {
+    grid-area: ind;
+    display: grid;
     margin: 0;
-    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
   }
 
+  @media (min-width: 752px) {
+    .visor__indicador {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-2);
+      text-align: left;
+    }
+
+    .visor__comercio::before {
+      content: '·';
+      margin-right: var(--space-2);
+      color: rgb(255 255 255 / 0.6);
+    }
+  }
+
+  .visor__pagina {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .visor__comercio {
+    color: rgb(255 255 255 / 0.82);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  @media (min-width: 752px) {
+    .visor__comercio {
+      font-size: inherit;
+    }
+  }
+
+  /* ── Herramientas ── */
   .visor__herramientas {
+    grid-area: herr;
     display: flex;
     gap: var(--space-2);
   }
 
-  .visor__herr {
+  /* Celular: barra táctil, ícono arriba y etiqueta abajo; todas se reparten el ancho */
+  .visor__herramientas .herramienta {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 3px;
+    width: auto;
+    min-height: 56px;
+    padding: var(--space-1);
+    font-size: 0.8125rem;
+  }
+
+  @media (min-width: 752px) {
+    .visor__herramientas {
+      justify-content: end;
+    }
+
+    .visor__herramientas .herramienta {
+      flex: none;
+      flex-direction: row;
+      gap: var(--space-2);
+      min-height: var(--touch-comodo);
+      padding: 0 var(--space-4);
+      font-size: var(--text-sm);
+    }
+
+    .visor__herramientas .herramienta--icono {
+      width: var(--touch-comodo);
+      padding: 0;
+    }
+  }
+
+  .herramienta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    min-width: var(--touch-min);
-    min-height: var(--touch-min);
-    padding: 0 var(--space-3);
-    border: 1px solid rgb(255 255 255 / 0.5);
+    min-width: var(--touch-comodo);
+    min-height: var(--touch-comodo);
+    padding: 0 var(--space-4);
+    border: 1px solid rgb(255 255 255 / 0.4);
     border-radius: var(--radius-btn);
-    background: rgb(255 255 255 / 0.08);
-    color: inherit;
-    font: 700 var(--text-md) / 1 var(--font-sans);
+    background: rgb(255 255 255 / 0.06);
+    color: var(--color-white);
+    font: 700 var(--text-sm) / 1 var(--font-sans);
+    text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--dur-fast) ease;
+    transition:
+      background-color var(--dur-fast) ease-out,
+      border-color var(--dur-fast) ease-out;
   }
 
-  .visor__herr:hover {
-    background: rgb(255 255 255 / 0.18);
+  .herramienta:hover {
+    border-color: var(--color-white);
+    background: rgb(255 255 255 / 0.16);
   }
 
-  .visor__herr--acento {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
+  .herramienta:active {
+    background: rgb(255 255 255 / 0.24);
   }
 
-  .visor__herr--acento:hover {
+  .herramienta:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .herramienta[hidden] {
+    display: none;
+  }
+
+  .herramienta--icono {
+    flex: none;
+    width: var(--touch-comodo);
+    padding: 0;
+  }
+
+  @media (min-width: 752px) {
+    .herramienta__movil {
+      display: none;
+    }
+  }
+
+  .herramienta--cerrar {
+    border-color: var(--color-accent-strong);
     background: var(--color-accent-strong);
   }
 
-  .visor__herr svg,
-  .visor__flecha svg {
-    width: 1.4rem;
-    height: 1.4rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .herramienta--cerrar:hover {
+    border-color: var(--color-white);
+    background: var(--color-accent-strong);
   }
 
-  .visor__escenario {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-    max-width: 1500px;
-    margin-inline: auto;
-  }
-
+  /* ── Libro ── */
   .visor__libro {
-    flex: 1;
+    grid-area: libro;
     min-width: 0;
     height: var(--alto-libro);
   }
@@ -301,7 +458,7 @@ const destino = (z: Manifiesto['zonas'][number]) =>
   .hoja {
     position: relative;
     overflow: hidden;
-    background: var(--color-white);
+    background: var(--color-primary-soft);
   }
 
   .hoja img {
@@ -309,54 +466,116 @@ const destino = (z: Manifiesto['zonas'][number]) =>
     width: 100%;
     height: 100%;
     user-select: none;
+    transition: opacity var(--dur-base) ease-out;
   }
 
+  /* Carga: la hoja reserva su proporción y muestra un indicador hasta que llega la imagen */
+  .hoja:global(.hoja--cargando) img {
+    opacity: 0;
+  }
+
+  .hoja:global(.hoja--cargando)::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border: 3px solid rgb(50 57 157 / 0.2);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: girar 800ms linear infinite;
+  }
+
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .hoja :global(.hoja__error) {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    color: var(--color-ink);
+    text-align: center;
+  }
+
+  .hoja :global(.hoja__error p) {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .hoja :global(.hoja__error button) {
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border: 0;
+    border-radius: var(--radius-btn);
+    background: var(--color-primary);
+    color: var(--color-white);
+    font: 700 var(--text-sm) var(--font-sans);
+    cursor: pointer;
+  }
+
+  /* ── Flechas ── */
   .visor__flecha {
     display: inline-flex;
-    flex: none;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    padding: 0;
     border: 0;
     border-radius: 50%;
     background: var(--color-white);
     color: var(--color-primary);
     box-shadow: var(--shadow-2);
+    font-size: 1.25rem;
     cursor: pointer;
+    transition:
+      transform var(--dur-fast) ease-out,
+      background-color var(--dur-fast) ease-out;
+  }
+
+  .visor__flecha--ant {
+    grid-area: ant;
+  }
+
+  .visor__flecha--sig {
+    grid-area: sig;
+  }
+
+  .visor__flecha:hover:not(:disabled) {
+    background: var(--color-primary-soft);
+  }
+
+  .visor__flecha:active:not(:disabled) {
+    transform: scale(0.94);
   }
 
   .visor__flecha:disabled {
-    opacity: 0.35;
+    background: rgb(255 255 255 / 0.25);
+    color: rgb(255 255 255 / 0.6);
+    box-shadow: none;
     cursor: default;
   }
 
-  /* En celular las flechas flotan sobre los bordes de la hoja para no quitarle ancho */
-  @media (max-width: 751.98px) {
+  @media (min-width: 752px) {
     .visor__flecha {
-      position: absolute;
-      z-index: 2;
-      width: var(--touch-min);
-      height: var(--touch-min);
-      opacity: 0.92;
-    }
-
-    .visor__flecha--ant {
-      left: calc(-1 * var(--space-2));
-    }
-
-    .visor__flecha--sig {
-      right: calc(-1 * var(--space-2));
-    }
-
-    .visor__flecha:disabled {
-      visibility: hidden;
+      width: 52px;
+      height: 52px;
     }
   }
 
+  /* ── Miniaturas ── */
   .miniaturas {
-    max-width: 1500px;
-    margin: var(--space-4) auto 0;
+    grid-area: mini;
+    min-width: 0;
   }
 
   .miniaturas ol {
@@ -368,6 +587,7 @@ const destino = (z: Manifiesto['zonas'][number]) =>
     overflow-x: auto;
     scroll-snap-type: x proximity;
     overscroll-behavior-x: contain;
+    scrollbar-color: rgb(255 255 255 / 0.35) transparent;
   }
 
   .miniatura {
@@ -375,36 +595,72 @@ const destino = (z: Manifiesto['zonas'][number]) =>
     position: relative;
     display: grid;
     gap: var(--space-1);
-    width: 96px;
-    padding: var(--space-1);
+    width: 88px;
+    padding: 3px;
     border: 2px solid transparent;
     border-radius: 10px;
     background: transparent;
-    color: inherit;
-    font: 600 var(--text-sm) var(--font-sans);
+    color: rgb(255 255 255 / 0.82);
+    font: 600 var(--text-sm) / 1.2 var(--font-sans);
     cursor: pointer;
     scroll-snap-align: center;
+    transition:
+      border-color var(--dur-fast) ease-out,
+      background-color var(--dur-fast) ease-out;
   }
 
   @media (min-width: 752px) {
     .miniatura {
-      width: 120px;
+      width: 112px;
     }
   }
 
   .miniatura img {
     width: 100%;
     height: auto;
-    border-radius: 6px;
-    background: var(--color-white);
+    border-radius: 5px;
+    background: var(--color-primary-soft);
   }
 
+  .miniatura:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  /* Actual: borde blanco grueso, fondo y número en negritas (no solo color) */
   .miniatura[aria-current='page'] {
-    border-color: var(--color-accent);
-    background: rgb(255 255 255 / 0.12);
+    border-color: var(--color-white);
+    background: rgb(255 255 255 / 0.14);
+    color: var(--color-white);
+    font-weight: 800;
   }
 
-  /* Zonas tocables: posición en % de la hoja (catalogo.css), así siguen en su lugar al redimensionar y en la lupa */
+  /* ── Aviso (enlace copiado, etc.) ── */
+  .aviso {
+    position: fixed;
+    inset: auto var(--space-4) max(var(--space-4), env(safe-area-inset-bottom)) var(--space-4);
+    z-index: 10;
+    width: fit-content;
+    max-width: min(32rem, 100% - 2 * var(--space-4));
+    margin: 0 auto;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-btn);
+    background: var(--color-white);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-2);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    transition:
+      opacity var(--dur-base) ease-out,
+      transform var(--dur-base) ease-out;
+  }
+
+  .aviso:empty {
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+  }
+
+  /* ── Zonas tocables: posición en % de la hoja (catalogo.css); no se mueven al redimensionar ni en la lupa ── */
   .zona {
     position: absolute;
     z-index: 1;
@@ -412,14 +668,14 @@ const destino = (z: Manifiesto['zonas'][number]) =>
     outline: 2px dashed transparent;
     outline-offset: -2px;
     transition:
-      background-color var(--dur-fast) ease,
-      outline-color var(--dur-fast) ease;
+      background-color var(--dur-fast) ease-out,
+      outline-color var(--dur-fast) ease-out;
   }
 
   .zona:hover,
   .zona:focus-visible {
     background: rgb(50 57 157 / 0.12);
-    outline-color: var(--color-primary);
+    outline: 3px solid var(--color-primary);
   }
 
   .zona__pin {
@@ -431,22 +687,26 @@ const destino = (z: Manifiesto['zonas'][number]) =>
     gap: 4px;
     padding: 4px 9px 4px 7px;
     border-radius: 999px;
-    background: var(--color-accent-strong);
+    background: var(--color-primary);
     color: var(--color-white);
-    font: 700 clamp(0.7rem, 0.6rem + 0.4vw, 0.9rem) / 1 var(--font-sans);
+    font: 800 clamp(0.6875rem, 0.6rem + 0.35vw, 0.875rem) / 1 var(--font-sans);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    box-shadow: var(--shadow-1);
+    box-shadow: 0 2px 6px rgb(26 31 94 / 0.35);
     /* page-flip solo deja pasar el clic si el destino es el <a>: el pin no debe capturarlo */
     pointer-events: none;
   }
 
-  .zona__pin svg {
-    width: 1.1em;
-    height: 1.1em;
-    fill: currentColor;
+  .zona__pin--precio {
+    background: var(--color-accent-strong);
   }
 
-  /* Lupa: hoja(s) en alta resolución con sus zonas; --nivel lo fija el script por CSSOM */
+  .zona__pin :global(.icono) {
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  /* ── Lupa: hoja(s) en alta resolución con sus zonas; --nivel lo fija el script por CSSOM ── */
   .lupa {
     width: 100vw;
     max-width: 100vw;
@@ -469,16 +729,48 @@ const destino = (z: Manifiesto['zonas'][number]) =>
   }
 
   .lupa__barra {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'titulo titulo titulo'
+      'niveles . cerrar';
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid rgb(255 255 255 / 0.15);
+  }
+
+  @media (min-width: 640px) {
+    .lupa__barra {
+      grid-template-columns: 1fr auto auto;
+      grid-template-areas: 'titulo niveles cerrar';
+      padding-left: var(--space-4);
+    }
+  }
+
+  .lupa__titulo {
+    grid-area: titulo;
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .herramienta--cerrar {
+    grid-area: cerrar;
+  }
+
+  .lupa__niveles {
+    grid-area: niveles;
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    padding: var(--space-2) var(--space-4);
   }
 
-  .lupa__barra p {
-    flex: 1;
-    margin: 0;
+  .lupa__nivel {
+    min-width: 4.5ch;
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
   }
 
   .lupa__lienzo {
@@ -489,24 +781,31 @@ const destino = (z: Manifiesto['zonas'][number]) =>
     padding: var(--space-2);
     overflow: auto;
     overscroll-behavior: contain;
+    scrollbar-color: rgb(255 255 255 / 0.35) transparent;
   }
 
   .lupa__lienzo .hoja {
     flex: none;
-    width: calc((100vw - 2 * var(--space-2)) * var(--nivel) / var(--hojas, 1));
-    height: auto;
+    width: calc((100vw - 2 * var(--space-2) - (var(--hojas, 1) - 1) * var(--space-2)) * var(--nivel) / var(--hojas, 1));
+    height: auto; /* la proporción viene de .hoja en catalogo.css */
     margin: auto;
   }
 
   .lupa__lienzo .hoja img {
-    height: auto;
+    height: 100%;
   }
 
+  /* ── Sin JavaScript: páginas apiladas, enlaces funcionando ── */
   @media (scripting: none) {
+    .visor {
+      display: block;
+    }
+
     .visor__libro {
       display: grid !important;
       gap: var(--space-4);
       height: auto;
+      margin-top: var(--space-4);
     }
 
     .visor__libro .hoja {
@@ -514,121 +813,153 @@ const destino = (z: Manifiesto['zonas'][number]) =>
       height: auto !important;
     }
 
-    .visor__barra,
+    .visor__indicador,
     .visor__flecha,
-    .miniaturas {
+    .miniaturas,
+    .visor__herramientas button {
       display: none !important;
+    }
+
+    .producto__ir {
+      display: none;
     }
   }
 
+  /* ── En este catálogo ── */
   .en-catalogo {
-    padding-block: var(--space-8) 0;
+    display: grid;
+    gap: var(--space-8);
+    padding-block: var(--space-12) var(--space-16);
   }
 
-  .en-catalogo h3 {
-    margin: 0 0 var(--space-4);
+  .en-catalogo > h2 {
+    margin: 0;
     font-size: var(--h2);
     color: var(--color-primary);
   }
 
-  .en-catalogo__lista,
-  .descargas {
+  .grupo {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-4);
+  }
+
+  .grupo__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--color-primary-soft);
+  }
+
+  .grupo h3 {
+    margin: 0;
+    font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    line-height: 1.2;
+  }
+
+  .grupo__cabecera p {
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .grupo__lista {
+    display: grid;
+    gap: var(--space-3);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (min-width: 768px) {
-    .en-catalogo__lista {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: 640px) {
+    .grupo__lista {
+      grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
     }
   }
 
-  @media (min-width: 1100px) {
-    .en-catalogo__lista {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .en-catalogo__lista li {
+  .producto {
     display: flex;
-    align-items: stretch;
     border-radius: var(--radius-card);
     background: var(--color-white);
     box-shadow: var(--shadow-1);
     overflow: hidden;
   }
 
-  .en-catalogo__lista a {
+  .producto__enlace {
     flex: 1;
     display: grid;
-    gap: 2px;
-    min-height: var(--touch-min);
-    padding: var(--space-3) var(--space-4);
+    align-content: start;
+    gap: var(--space-1);
+    min-height: var(--touch-comodo);
+    padding: var(--space-4);
     color: var(--color-ink);
     text-decoration: none;
   }
 
-  .en-catalogo__lista a:hover .en-catalogo__titulo {
-    text-decoration: underline;
+  .producto__enlace:focus-visible {
+    outline-offset: -3px;
   }
 
-  .en-catalogo__titulo {
+  .producto__titulo {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .producto__precio {
+    color: var(--color-accent-strong);
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .producto__precio s {
+    margin-left: var(--space-2);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .producto__accion {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    color: var(--color-primary);
+    font-size: var(--text-sm);
     font-weight: 700;
   }
 
-  .en-catalogo__comercio {
-    color: var(--color-ink-2);
-    font-size: var(--text-sm);
+  .producto__enlace:hover .producto__accion {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
-  .en-catalogo__precio {
-    color: var(--color-accent-strong);
-    font-weight: 800;
-  }
-
-  .en-catalogo__precio s {
-    margin-left: var(--space-2);
-    color: var(--color-ink-2);
-    font-weight: 500;
-  }
-
-  .en-catalogo__ir {
-    min-width: var(--touch-min);
+  .producto__ir {
+    flex: none;
+    min-width: 64px;
     padding: 0 var(--space-3);
     border: 0;
     border-left: 1px solid var(--color-primary-soft);
     background: var(--color-primary-soft);
     color: var(--color-primary);
     font: 700 var(--text-sm) var(--font-sans);
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
+    transition: background-color var(--dur-fast) ease-out;
   }
 
-  @media (scripting: none) {
-    .en-catalogo__ir {
-      display: none;
-    }
+  .producto__ir:hover {
+    background: color-mix(in srgb, var(--color-primary-soft), var(--color-primary) 10%);
   }
 
-  .descargas {
-    margin-top: var(--space-6);
+  .producto__ir:focus-visible {
+    outline-offset: -3px;
   }
 
-  .descargas a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch-min);
-    padding: 0 var(--space-6);
-    border-radius: var(--radius-btn);
-    background: var(--color-primary);
-    color: var(--color-white);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .descargas a:hover {
-    background: var(--color-primary-strong);
+  .grupo .boton,
+  .en-catalogo__pdf {
+    justify-self: start;
   }
 </style>

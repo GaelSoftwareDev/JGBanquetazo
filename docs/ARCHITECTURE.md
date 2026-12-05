@@ -30,7 +30,7 @@ El pipeline (`scripts/catalogo.ts`) corre con Node directamente (eliminación de
 | Zonas tocables con pin y WhatsApp prellenado | `[slug].astro`, `lib/catalogos.ts`, `lib/banners.ts` | El número sale del comercio dueño de la página |
 | Lista "En este catálogo" | `[slug].astro` | Agrupada por comercio, con precio confirmado opcional |
 | **Miniaturas** | — | **Nuevo:** panel con imágenes de ~200 px, salta con `flip.flip(i)` |
-| **Enlace profundo `#p=n` y compartir** | — | **Nuevo** |
+| **Enlace directo `/?p=n` y compartir** | — | **Nuevo** (Fase 3) |
 | Portada del evento | — | **Nuevo**, con identidad del Banquetazo |
 
 ## 3. Modelo de datos (fuente única de verdad)
@@ -75,7 +75,7 @@ banquetazo-2026/
 ├─ src/
 │  ├─ assets/evento/         # logo Banquetazo y derivados (única identidad global)
 │  ├─ components/            # Portada, BarraVisor, Miniaturas, Lupa, EnEsteCatalogo, Icono (.astro)
-│  ├─ scripts/visor.ts       # page-flip, zoom, miniaturas, teclado, #p=n
+│  ├─ scripts/visor.ts       # page-flip, zoom, miniaturas, teclado, ?p=n, compartir
 │  ├─ lib/                   # esquema.ts, whatsapp.ts, vigencia.ts, formato.ts
 │  ├─ styles/                # tokens.css, global.css
 │  └─ pages/
@@ -95,7 +95,9 @@ Los recursos de un comercio (banners Mega Fin, mascota de JG) **no existen como 
 ## 5. Rendering
 
 - `index.astro` es HTML estático: portada, visor con todas las páginas como `<img>` (lazy), lista "En este catálogo".
-- Un único script (`src/scripts/visor.ts`, empaquetado por Astro desde `src/components/Visor.astro`) activa page-flip, lupa, miniaturas, teclado y pantalla completa. Medido: 45 KB, 11 KB gzip (presupuesto ≤ 35 KB gzip). `#p=n` y compartir siguen pendientes.
+- Un único script (`src/scripts/visor.ts`, empaquetado por Astro desde `src/components/Visor.astro`) activa page-flip, lupa, miniaturas, teclado, pantalla completa, enlace directo y compartir. Medido: 48 KB, 12 KB gzip (presupuesto ≤ 35 KB gzip).
+- Enlace directo: `/?p=n` (query y no `#`, porque WhatsApp y otras apps conservan mejor la query). Se valida (`src/lib/enlace.ts`: entero entre 1 y el total) y se usa como `startPage` de page-flip. Al pasar página la URL se actualiza con `replaceState`, así Atrás sale del catálogo en vez de recorrerlo. La canónica sigue siendo `/`.
+- Compartir: `navigator.share` si existe (cancelar no hace nada); si no, `navigator.clipboard.writeText` con aviso `role=status`; si el portapapeles falla, el aviso muestra el enlace.
 - `index.astro` solo lee `public/catalogo/paginas.json`: el pipeline copia ahí el evento ya validado, así los escenarios de QA (`BANQUETAZO_CONTENIDO`) se construyen igual que el contenido real.
 - Sin JS: páginas apiladas y enlaces funcionando.
 - Vigencias se evalúan en build. Un redeploy diario (GitHub Actions `schedule` → Deploy Hook de Vercel guardado como secreto de GitHub) retira secciones vencidas. Si el evento dura pocos días, basta un redeploy manual.
