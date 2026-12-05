@@ -25,7 +25,8 @@ import sharp, { type OverlayOptions } from 'sharp';
 sharp.cache(false); // Windows: no retener archivos abiertos
 
 const DIR = 'content/fuentes/jg';
-const POR_PAGINA = 6;
+// 4 por página (2×2): letra grande, legible en celular
+export const POR_PAGINA = 4;
 const DESTACADOS = 8;
 export const CATEGORIAS = ['Tinacos y cisternas', 'Calentadores y boilers', 'Plomería', 'Baño', 'Construcción', 'Hogar y jardín', 'Puertas', 'Tanques de gas'];
 
@@ -111,7 +112,7 @@ const pesos = (n: number) => `$${n.toLocaleString('es-MX', { minimumFractionDigi
 const escapar = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Retícula de tarjetas en unidades del lienzo (1296×864). */
-export const RETICULA = { x: 32, y: 120, ancho: 1232, alto: 700, columnas: 3, filas: 2, separacion: 20 };
+export const RETICULA = { x: 32, y: 120, ancho: 1232, alto: 700, columnas: 2, filas: 2, separacion: 20 };
 export function tarjeta(i: number) {
   const { x, y, ancho, alto, columnas, filas, separacion } = RETICULA;
   const w = (ancho - separacion * (columnas - 1)) / columnas;
@@ -199,15 +200,19 @@ const svg = (contenido: string, ancho: number, alto: number) =>
 
 async function dibujarTarjeta(p: Producto, caja: ReturnType<typeof tarjeta>, capas: OverlayOptions[]) {
   const { x, y, ancho, alto } = caja;
-  const m = 14;
-  const fotoAlto = 186;
+  const m = 16;
+  // Foto a la izquierda, datos a la derecha
+  const foto = { x: x + m, y: y + m, ancho: 260, alto: alto - 2 * m };
+  const tx = foto.x + foto.ancho + 20;
+  const tAncho = x + ancho - m - tx;
+  const dibujo = Math.min(foto.ancho, foto.alto) - 60;
   capas.push({
     input: svg(
-      `<rect x="1" y="1" width="${ancho - 2}" height="${alto - 2}" rx="12" fill="${COLOR.blanco}" stroke="${COLOR.borde}" stroke-width="2"/>` +
+      `<rect x="1" y="1" width="${ancho - 2}" height="${alto - 2}" rx="14" fill="${COLOR.blanco}" stroke="${COLOR.borde}" stroke-width="2"/>` +
         (p.ficha.foto
           ? ''
-          : `<rect x="${m}" y="${m}" width="${ancho - 2 * m}" height="${fotoAlto}" rx="8" fill="${COLOR.tenue}"/>` +
-            `<svg x="${(ancho - (fotoAlto - 36)) / 2}" y="${m + 12}" width="${fotoAlto - 36}" height="${fotoAlto - 36}" viewBox="0 0 120 120">${ilustracion(p.descripcion)}</svg>`),
+          : `<rect x="${m}" y="${m}" width="${foto.ancho}" height="${foto.alto}" rx="10" fill="${COLOR.tenue}"/>` +
+            `<svg x="${m + (foto.ancho - dibujo) / 2}" y="${m + 20}" width="${dibujo}" height="${dibujo}" viewBox="0 0 120 120">${ilustracion(p.descripcion)}</svg>`),
       ancho,
       alto,
     ),
@@ -219,40 +224,40 @@ async function dibujarTarjeta(p: Producto, caja: ReturnType<typeof tarjeta>, cap
   const ruta = join(DIR, 'fotos', `${p.id}.webp`);
   if (p.ficha.foto) {
     if (!existsSync(ruta)) throw new Error(`Falta la foto ${ruta}: ejecuta con --descargar`);
-    const img = await sharp(ruta)
-      .resize(px(ancho - 2 * m), px(fotoAlto), { fit: 'contain', background: COLOR.blanco })
-      .toBuffer();
-    capas.push({ input: img, left: px(x + m), top: px(y + m) });
+    const img = await sharp(ruta).resize(px(foto.ancho), px(foto.alto), { fit: 'contain', background: COLOR.blanco }).toBuffer();
+    capas.push({ input: img, left: px(foto.x), top: px(foto.y) });
   } else {
-    const aviso = await texto('Imagen ilustrativa', LETRA.normal, 13, COLOR.tinta2);
-    capas.push({ input: aviso.data, left: px(x + (ancho - aviso.ancho) / 2), top: px(y + m + fotoAlto - 22) });
+    const aviso = await texto('Imagen ilustrativa', LETRA.normal, 15, COLOR.tinta2);
+    capas.push({ input: aviso.data, left: px(foto.x + (foto.ancho - aviso.ancho) / 2), top: px(foto.y + foto.alto - aviso.alto - 14) });
   }
 
-  let cy = y + m + fotoAlto + 10;
+  let cy = y + m + 2;
   const etiqueta = [p.ficha.marca, p.ficha.modelo].filter(Boolean).join(' · ');
   if (etiqueta) {
-    const t = await textoAjustado(etiqueta.toUpperCase(), LETRA.texto, [13], COLOR.azul, ancho - 2 * m, 1);
-    capas.push({ input: t.data, left: px(x + m), top: px(cy) });
+    const t = await textoAjustado(etiqueta.toUpperCase(), LETRA.texto, [18, 16], COLOR.azul, tAncho, 1);
+    capas.push({ input: t.data, left: px(tx), top: px(cy) });
+    cy += t.alto + 6;
   }
-  cy += 20;
-  const nombre = await textoAjustado(p.descripcion, LETRA.texto, [16, 15, 14], COLOR.tinta, ancho - 2 * m, 2);
-  capas.push({ input: nombre.data, left: px(x + m), top: px(cy) });
+  if (p.sku) {
+    const sku = await texto(`SKU ${p.sku}`, LETRA.normal, 16, COLOR.tinta2);
+    capas.push({ input: sku.data, left: px(tx), top: px(cy) });
+    cy += sku.alto + 8;
+  }
+  const nombre = await textoAjustado(p.descripcion, LETRA.texto, [24, 22, 20], COLOR.tinta, tAncho, 4);
+  capas.push({ input: nombre.data, left: px(tx), top: px(cy) });
 
   // Precio: amarillo con texto marino (9.4:1); el anterior, tachado, solo si el tabloide lo imprime sin contradicción
   const base = y + alto - m;
-  const precio = await texto(p.precio !== undefined ? escapar(pesos(p.precio)) : 'Promoción', LETRA.titulo, 36, COLOR.marino);
-  const etiquetaAncho = precio.ancho + 24;
-  const etiquetaAlto = 50;
-  capas.push({ input: svg(`<rect width="${etiquetaAncho}" height="${etiquetaAlto}" rx="8" fill="${COLOR.amarillo}"/>`, etiquetaAncho, etiquetaAlto), left: px(x + m), top: px(base - etiquetaAlto) });
-  capas.push({ input: precio.data, left: px(x + m + 12), top: px(base - etiquetaAlto + (etiquetaAlto - precio.alto) / 2) });
-  const derecha = x + m + etiquetaAncho + 12;
+  const cifra = p.precio !== undefined ? escapar(pesos(p.precio)) : 'Promoción';
+  let precio = await texto(cifra, LETRA.titulo, 52, COLOR.marino);
+  for (const tam of [46, 40]) if (precio.ancho > tAncho - 28) precio = await texto(cifra, LETRA.titulo, tam, COLOR.marino);
+  const etiquetaAlto = 70;
+  const etiquetaAncho = Math.min(tAncho, precio.ancho + 28);
+  capas.push({ input: svg(`<rect width="${etiquetaAncho}" height="${etiquetaAlto}" rx="10" fill="${COLOR.amarillo}"/>`, etiquetaAncho, etiquetaAlto), left: px(tx), top: px(base - etiquetaAlto) });
+  capas.push({ input: precio.data, left: px(tx + 14), top: px(base - etiquetaAlto + (etiquetaAlto - precio.alto) / 2) });
   if (p.precioAntes !== undefined) {
-    const antes = await texto(`Antes <s>${escapar(pesos(p.precioAntes))}</s>`, LETRA.normal, 15, COLOR.tinta2);
-    capas.push({ input: antes.data, left: px(derecha), top: px(base - etiquetaAlto + 4) });
-  }
-  if (p.sku) {
-    const sku = await texto(`SKU ${p.sku}`, LETRA.normal, 13, COLOR.tinta2);
-    capas.push({ input: sku.data, left: px(derecha), top: px(base - sku.alto - 2) });
+    const antes = await texto(`Antes <s>${escapar(pesos(p.precioAntes))}</s>`, LETRA.normal, 20, COLOR.tinta2);
+    capas.push({ input: antes.data, left: px(tx), top: px(base - etiquetaAlto - antes.alto - 6) });
   }
 }
 

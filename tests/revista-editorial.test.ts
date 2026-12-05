@@ -25,20 +25,20 @@ describe('revista editorial', () => {
     expect(() => unir(base, { 1001: { sinFoto: 'x' }, 9999: { sinFoto: 'x' } })).toThrow(/Sin producto: 9999/);
   });
 
-  it('páginas por categoría en orden fijo, 6 productos por página', () => {
-    const lista = [...Array.from({ length: 7 }, (_, i) => prod(`10${i}`, 'Plomería', 10)), prod('200', 'Tinacos y cisternas', 10)];
+  it('páginas por categoría en orden fijo, 4 productos por página', () => {
+    const lista = [...Array.from({ length: 5 }, (_, i) => prod(`10${i}`, 'Plomería', 10)), prod('200', 'Tinacos y cisternas', 10)];
     expect(paginar(lista).map((p) => [p.categoria, p.n, p.total, p.productos.length])).toEqual([
       ['Tinacos y cisternas', 1, 1, 1],
-      ['Plomería', 1, 2, 6],
+      ['Plomería', 1, 2, 4],
       ['Plomería', 2, 2, 1],
     ]);
     expect(CATEGORIAS[0]).toBe('Tinacos y cisternas');
   });
 
   it('las tarjetas caben en la retícula y no se enciman', () => {
-    const t = Array.from({ length: 6 }, (_, i) => tarjeta(i));
-    expect(t[5]!.x + t[5]!.ancho).toBeCloseTo(RETICULA.x + RETICULA.ancho);
-    expect(t[5]!.y + t[5]!.alto).toBeCloseTo(RETICULA.y + RETICULA.alto);
+    const t = Array.from({ length: 4 }, (_, i) => tarjeta(i));
+    expect(t[3]!.x + t[3]!.ancho).toBeCloseTo(RETICULA.x + RETICULA.ancho);
+    expect(t[3]!.y + t[3]!.alto).toBeCloseTo(RETICULA.y + RETICULA.alto);
     expect(t[1]!.x).toBeGreaterThan(t[0]!.x + t[0]!.ancho);
   });
 

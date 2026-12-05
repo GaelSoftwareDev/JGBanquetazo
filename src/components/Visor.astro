@@ -524,6 +524,11 @@ const grupos = [
     background: var(--color-primary-soft);
   }
 
+  /* Con page-flip activo cada hoja es absoluta dentro del libro: si no, la que gira se dibuja debajo, fuera del libro */
+  .hoja:global(.stf__item) {
+    position: absolute;
+  }
+
   .hoja img {
     display: block;
     width: 100%;
